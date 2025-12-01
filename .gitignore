@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyd
+*.Python
+.Python
+
+# Virtual Environment
+venv/
+env/
+.venv/
+thesis/
+thesis/Lib/site-packages/
+thesis/*/site-packages/ # More general rule for site-packages within thesis if structure varies
+
+# Data and Logs
+*.csv
+*.parquet
+*.joblib
+*.log
+data/
+logs/
+
+# IDE and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Jupyter Notebook files
+.ipynb_checkpoints/
+
+# Models
+models/xgboost_url_model.joblib
+models/distilbert_phishing_lora/checkpoints/
