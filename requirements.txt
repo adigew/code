@@ -1,13 +1,22 @@
+# Core Data Science
 pandas
-matplotlib
-seaborn
-beautifulsoup4
-lxml
+numpy
+scikit-learn
+
+# Machine Learning Models
+xgboost
+joblib
+
+# Deep Learning Framework
+torch
+
+# Hugging Face Ecosystem for LLMs
 transformers
 datasets
-torch
-scikit-learn
-xgboost
 peft
-evaluate
-streamlit
+trl
+bitsandbytes
+accelerate
+
+# Utility for environment variables (.env file method)
+python-dotenv

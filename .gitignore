@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 *.pyd
 *.Python
-.Python
 
 # Virtual Environment
 venv/
@@ -11,15 +10,28 @@ env/
 .venv/
 thesis/
 thesis/Lib/site-packages/
-thesis/*/site-packages/ # More general rule for site-packages within thesis if structure varies
+thesis/*/site-packages/
 
 # Data and Logs
-*.csv
+# Explicitly ignore large data files generated/used during the project
+meajor_preprocessed.csv
+synthetic_phishing_data_tr.csv
+*.csv  # General rule for other CSVs
 *.parquet
-*.joblib
 *.log
 data/
 logs/
+
+# Model Output and Checkpoints
+_archive/           # The archive folder
+models_v3/          # New models directory
+models/             # Old models directory (will be empty, but good to keep ignored)
+models_v2/          # Old models directory (will be empty, but good to keep ignored)
+*.joblib            # General rule for joblib files
+*.bin               # Common for model weights
+*.safetensors       # Common for model weights
+*.pt                # Common for PyTorch checkpoints
+*.pth               # Common for PyTorch checkpoints
 
 # IDE and OS files
 .DS_Store
@@ -29,6 +41,5 @@ logs/
 # Jupyter Notebook files
 .ipynb_checkpoints/
 
-# Models
-models/xgboost_url_model.joblib
-models/distilbert_phishing_lora/checkpoints/
+# Hugging Face Token (if using .env file)
+.env
