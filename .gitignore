@@ -1,45 +1,24 @@
-# Python
+# Python cache
 __pycache__/
-*.pyc
-*.pyd
-*.Python
 
 # Virtual Environment
-venv/
-env/
-.venv/
 thesis/
-thesis/Lib/site-packages/
-thesis/*/site-packages/
 
-# Data and Logs
-# Explicitly ignore large data files generated/used during the project
-meajor_preprocessed.csv
-synthetic_phishing_data_tr.csv
-*.csv  # General rule for other CSVs
-*.parquet
+# Large Data Files & Logs
+*.csv
 *.log
-data/
-logs/
+*.parquet
 
 # Model Output and Checkpoints
-_archive/           # The archive folder
-models_v3/          # New models directory
-models/             # Old models directory (will be empty, but good to keep ignored)
-models_v2/          # Old models directory (will be empty, but good to keep ignored)
-*.joblib            # General rule for joblib files
-*.bin               # Common for model weights
-*.safetensors       # Common for model weights
-*.pt                # Common for PyTorch checkpoints
-*.pth               # Common for PyTorch checkpoints
+models_v3/
+*.joblib
+*.bin
+*.safetensors
+*.pt
+*.pth
 
-# IDE and OS files
-.DS_Store
+# Environment & IDE specific
+.env
 .vscode/
 .idea/
-
-# Jupyter Notebook files
-.ipynb_checkpoints/
-
-# Hugging Face Token (if using .env file)
-.env
+.DS_Store
