@@ -8,8 +8,24 @@ from transformers import (
     BitsAndBytesConfig,
     TrainingArguments,
 )
-from peft import LoraConfig
+from peft import LoraConfig, AutoPeftModelForCausalLM
 from trl import SFTTrainer
+
+import requests
+from huggingface_hub import configure_http_backend
+
+from meajor_data_loader import MeajorDataLoader
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+# Configure Hugging Face Hub to disable SSL verification
+# This creates a custom HTTP backend that uses a requests.Session with verify=False.
+# This is a temporary workaround for corporate proxy SSL issues.
+def backend_factory() -> requests.Session:
+    session = requests.Session()
+    session.verify = False  # Disable SSL verification
+    return session
+
+configure_http_backend(backend_factory=backend_factory)
 
 # --- Script Configuration ---
 # Model to be fine-tuned
@@ -22,21 +38,26 @@ SYNTHETIC_DATA_PATH = "synthetic_phishing_data_tr.csv"
 OUTPUT_DIR = "models_v3/llama3-8b-phishing-detector-qlora"
 
 
-def load_and_combine_data():
+def load_and_combine_data(sample_size=None):
     """
     Loads real and synthetic data, combines them, and returns a Hugging Face Dataset.
+    If sample_size is provided, the dataset is sampled to that size.
     """
     # Load real data
     print("Loading real data...")
     try:
-        from phishing_data_loader import load_and_prepare_data
-        _, llama_data_real = load_and_prepare_data()
-        if llama_data_real is None:
-            raise ImportError("Failed to load real data.")
-        # We only need the text and label
-        llama_data_real = llama_data_real[['full_text', 'label']]
+        from meajor_data_loader import MeajorDataLoader
+        loader = MeajorDataLoader()
+        df_real = loader.load_data()
+        
+        if df_real is None:
+            raise ValueError("Failed to load real data using MeajorDataLoader.")
+        
+        # We need 'full_text' and 'label' columns for LLM.
+        # Assuming 'body' column in meajor_preprocessed.csv serves as 'full_text'.
+        llama_data_real = df_real[['body', 'label']].rename(columns={'body': 'full_text'})
         print(f"Loaded {len(llama_data_real)} real data samples.")
-    except ImportError as e:
+    except Exception as e:
         print(f"Error loading real data: {e}")
         return None
 
@@ -55,31 +76,34 @@ def load_and_combine_data():
     
     # Shuffle the dataset to ensure random distribution of real/synthetic samples
     combined_data = combined_data.sample(frac=1, random_state=42).reset_index(drop=True)
+    
+    if sample_size:
+        print(f"Sampling dataset down to {sample_size} records.")
+        combined_data = combined_data.head(sample_size)
+
     print(f"Total combined dataset size: {len(combined_data)}")
     
     # Convert pandas DataFrame to Hugging Face Dataset
     return Dataset.from_pandas(combined_data)
 
 
-def create_instruction_prompt(examples):
+def create_instruction_prompt(example): # Changed 'examples' to 'example'
     """
     Formats the input data into the instruction-following format for Llama-3.
     This function is used by the SFTTrainer.
     """
-    prompts = []
-    for i in range(len(examples['full_text'])):
-        system_prompt = "You are a phishing detection expert. Classify the following email content as either 'Phishing' or 'Legitimate'."
-        email_content = examples['full_text'][i]
-        label = "Phishing" if examples['label'][i] == 1 else "Legitimate"
-        
-        # Llama-3 Instruct prompt format
-        prompt = (
-            f"<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n{system_prompt}<|eot_id|>"
-            f"<|start_header_id|>user<|end_header_id|>\n\nEmail Content:\n{email_content}<|eot_id|>"
-            f"<|start_header_id|>assistant<|end_header_id|>\n\nClassification: {label}<|eot_id|>"
-        )
-        prompts.append(prompt)
-    return prompts
+    system_prompt = "You are a phishing detection expert. Classify the following email content as either 'Phishing' or 'Legitimate'."
+    email_content = example['full_text'] # Access directly
+    label_value = example['label'] # Access directly
+    label = "Phishing" if label_value == 1.0 else "Legitimate" 
+    
+    # Llama-3 Instruct prompt format
+    prompt = (
+        f"<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n{system_prompt}<|eot_id|>"
+        f"<|start_header_id|>user<|end_header_id|>\n\nEmail Content:\n{email_content}<|eot_id|>"
+        f"<|start_header_id|>assistant<|end_header_id|>\n\nClassification: {label}<|eot_id|>"
+    )
+    return prompt # Return a single prompt, not a list
 
 
 def fine_tune_llama3():
@@ -87,7 +111,7 @@ def fine_tune_llama3():
     The main function to perform QLoRA fine-tuning on the Llama-3 model.
     """
     # 1. Load the dataset
-    dataset = load_and_combine_data()
+    dataset = load_and_combine_data(sample_size=5000)
     if dataset is None:
         return
 
@@ -127,20 +151,11 @@ def fine_tune_llama3():
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
         num_train_epochs=1, # For large datasets, 1-3 epochs are usually enough.
-        per_device_train_batch_size=4, # Lower this if you run out of memory
+        per_device_train_batch_size=1, # Lower this if you run out of memory
         gradient_accumulation_steps=2,
         optim="paged_adamw_32bit",
+        gradient_checkpointing=True, # Enable gradient checkpointing for memory efficiency
         save_steps=100,
-        logging_steps=10,
-        learning_rate=2e-4,
-        weight_decay=0.001,
-        fp16=False, # Must be False for 4-bit training
-        bf16=True,  # Use bfloat16 for faster training if your GPU supports it (Ampere or newer)
-        max_grad_norm=0.3,
-        max_steps=-1,
-        warmup_ratio=0.03,
-        group_by_length=True,
-        lr_scheduler_type="constant",
     )
 
     # 6. Initialize the Trainer
@@ -149,8 +164,6 @@ def fine_tune_llama3():
         train_dataset=dataset,
         peft_config=lora_config,
         formatting_func=create_instruction_prompt,
-        max_seq_length=1024,  # Lower this if you run out of memory
-        tokenizer=tokenizer,
         args=training_args,
     )
 
@@ -165,7 +178,125 @@ def fine_tune_llama3():
     # The tokenizer is also saved automatically
     print("Model saved successfully.")
 
+
+def evaluate_model(model_id: str, adapter_path: str, loader: 'MeajorDataLoader', num_test_samples: int = 100):
+    """
+    Evaluates the fine-tuned model on a subset of the real data.
+
+    Args:
+        model_id (str): The ID of the base model (e.g., "meta-llama/Meta-Llama-3-8B-Instruct").
+        adapter_path (str): Path to the saved LoRA adapters.
+        loader (MeajorDataLoader): An instance of the data loader to get real data.
+        num_test_samples (int): Number of samples to use for evaluation.
+    """
+    print(f"\n--- Starting Evaluation of Model {model_id} with adapters from {adapter_path} ---")
+
+    # Load tokenizer
+    tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+    tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "right"
+
+    # Load the base model with quantization config
+    quantization_config = BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_quant_type="nf4",
+        bnb_4bit_compute_dtype=torch.bfloat16
+    )
+    base_model = AutoModelForCausalLM.from_pretrained(
+        model_id,
+        quantization_config=quantization_config,
+        device_map="auto",
+    )
+
+    # Load the fine-tuned adapter
+    model = AutoPeftModelForCausalLM.from_pretrained(adapter_path, device_map="auto", torch_dtype=torch.bfloat16)
+    model = model.merge_and_unload() # Merge LoRA layers with base model for inference
+
+    # Prepare test data (take a fresh sample from real data)
+    df_real = loader.load_data()
+    df_test = df_real[['body', 'label']].rename(columns={'body': 'full_text'}).sample(n=num_test_samples, random_state=42)
+    
+    true_labels = []
+    predictions = []
+
+    model.eval() # Set model to evaluation mode
+    for index, row in df_test.iterrows():
+        email_content = row['full_text']
+        true_label = row['label']
+
+        # Create the prompt for inference (similar to training but without assistant's answer)
+        system_prompt = "You are a phishing detection expert. Classify the following email content as either 'Phishing' or 'Legitimate'."
+        prompt = (
+            f"<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n{system_prompt}<|eot_id|>"
+            f"<|start_header_id|>user<|end_header_id|>\n\nEmail Content:\n{email_content}<|eot_id|>"
+            f"<|start_header_id|>assistant<|end_header_id|>\n\nClassification:" # Model will complete this
+        )
+
+        inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+
+        with torch.no_grad():
+            outputs = model.generate(
+                **inputs,
+                max_new_tokens=10, # Generate a short response (e.g., "Phishing" or "Legitimate")
+                num_return_sequences=1,
+                pad_token_id=tokenizer.eos_token_id,
+                do_sample=False # For consistent output
+            )
+        
+        # Decode the output and extract the classification
+        decoded_output = tokenizer.decode(outputs[0][inputs.input_ids.shape[1]:], skip_special_tokens=True).strip().lower()
+        
+        predicted_label = -1 # Default to -1 for unclassified
+        if "phishing" in decoded_output:
+            predicted_label = 1
+        elif "legitimate" in decoded_output:
+            predicted_label = 0
+        
+        true_labels.append(true_label)
+        predictions.append(predicted_label)
+    
+    # Calculate metrics
+    from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+    
+    # Filter out unclassified predictions (if any) for metric calculation
+    filtered_true_labels = []
+    filtered_predictions = []
+    for t, p in zip(true_labels, predictions):
+        if p != -1: # Only include classified examples
+            filtered_true_labels.append(t)
+            filtered_predictions.append(p)
+
+    if not filtered_predictions:
+        print("No classified predictions to evaluate.")
+        return
+
+    accuracy = accuracy_score(filtered_true_labels, filtered_predictions)
+    precision = precision_score(filtered_true_labels, filtered_predictions, zero_division=0)
+    recall = recall_score(filtered_true_labels, filtered_predictions, zero_division=0)
+    f1 = f1_score(filtered_true_labels, filtered_predictions, zero_division=0)
+
+    print(f"\nEvaluation Results (on {len(filtered_true_labels)} classified samples):")
+    print(f"Accuracy: {accuracy:.4f}")
+    print(f"Precision: {precision:.4f}")
+    print(f"Recall: {recall:.4f}")
+    print(f"F1-Score: {f1:.4f}")
+    print("\n--- Evaluation Complete ---")
+
+
 if __name__ == "__main__":
     # Ensure you are logged in to Hugging Face and have access to Llama-3
     # huggingface-cli login
+    
     fine_tune_llama3()
+
+    # After fine-tuning, evaluate the model
+    # We need to re-import MeajorDataLoader here for the evaluation function
+    from meajor_data_loader import MeajorDataLoader
+    loader = MeajorDataLoader() # Create an instance for evaluation data loading
+
+    evaluate_model(
+        model_id=BASE_MODEL_ID,
+        adapter_path=OUTPUT_DIR,
+        loader=loader,
+        num_test_samples=100 # Evaluate on a small sample of 100 real data records
+    )

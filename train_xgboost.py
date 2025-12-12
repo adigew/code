@@ -5,11 +5,11 @@ from sklearn.metrics import accuracy_score, classification_report
 import joblib
 import os
 
-# Step 1: Import the data loading function from our first script
+# Step 1: Import the new data loading class
 try:
-    from phishing_data_loader import load_and_prepare_data
+    from meajor_data_loader import MeajorDataLoader
 except ImportError:
-    print("Error: 'phishing_data_loader.py' not found.")
+    print("Error: 'meajor_data_loader.py' not found.")
     print("Please ensure the data loader script is in the same directory.")
     exit()
 
@@ -17,19 +17,44 @@ def train_xgboost_model():
     """
     Loads data, trains an XGBoost classifier, evaluates it, and saves the model.
     """
-    # 2. Load Data for XGBoost
+    # 2. Load Data using MeajorDataLoader
     print("Loading data for XGBoost training...")
-    # We only need the XGBoost data, so we can ignore the Llama data by using '_'
-    xgb_data, _ = load_and_prepare_data()
+    loader = MeajorDataLoader()
+    df = loader.load_data()
 
-    if xgb_data is None:
+    if df is None:
         print("Data loading failed. Exiting XGBoost training.")
         return
 
+    # For the XGBoost model, we'll use a subset of numerical and categorical features.
+    # Text-heavy features like 'body', 'subject' are excluded for this model.
+    # URL-based features and attachment info are good candidates as per the README.
+    
+    feature_columns = [
+        'url_count', 
+        'url_length_max', 
+        'url_length_avg', 
+        'url_subdom_max', 
+        'url_subdom_avg', 
+        'attachment_count', 
+        'has_attachments'
+    ]
+    
+    # Convert selected feature columns to numeric, coercing errors
+    for col in feature_columns:
+        df[col] = pd.to_numeric(df[col], errors='coerce')
+        
+    # Fill any NaNs that might have been introduced by the coercion
+    df[feature_columns] = df[feature_columns].fillna(0)
+
     # 3. Prepare Data for Training
     print("Preparing data for training...")
-    X = xgb_data.drop('label', axis=1)
-    y = xgb_data['label']
+    X = df[feature_columns]
+    y = df['label']
+
+    # The original script loaded pre-split data. Here we load the full dataframe.
+    # We will use the loader's split method if available, or just use train_test_split directly.
+    # The loader's split method is a simple wrapper, so using train_test_split is fine.
 
     # Splitting the dataset into training and testing sets
     X_train, X_test, y_train, y_test = train_test_split(
@@ -50,6 +75,7 @@ def train_xgboost_model():
         subsample=0.8,
         colsample_bytree=0.8,
         random_state=42,
+        early_stopping_rounds=50
         # Enable GPU acceleration if available (optional, requires properly configured environment)
         # tree_method='gpu_hist' 
     )
@@ -57,7 +83,6 @@ def train_xgboost_model():
     # Use early stopping to prevent overfitting and find the optimal number of trees
     xgb_classifier.fit(
         X_train, y_train,
-        early_stopping_rounds=50,
         eval_set=[(X_test, y_test)],
         verbose=False
     )
