@@ -16,9 +16,7 @@ def load_and_prepare_data(file_path="meajor_preprocessed.csv"):
     """
     print(f"Loading data from {file_path}...")
     try:
-        # It's a large file, so read_csv might take a while.
-        # If memory becomes an issue, consider using Dask or chunking.
-        df = pd.read_csv(file_path)
+        df = pd.read_csv(file_path, low_memory=False)
     except FileNotFoundError:
         print(f"Error: File not found at {file_path}")
         return None, None
@@ -29,29 +27,27 @@ def load_and_prepare_data(file_path="meajor_preprocessed.csv"):
     print(f"Data loaded. Total rows: {df.shape[0]}, Total columns: {df.shape[1]}")
 
     # --- Basic Cleaning and Preprocessing ---
-    # Drop unnamed index column if it exists
     if df.columns[0] == 'Unnamed: 0':
         df = df.drop(columns=[df.columns[0]])
         print("Dropped 'Unnamed: 0' column.")
 
-    # Handle missing values for critical text fields by replacing with empty strings
     df['subject'] = df['subject'].fillna('')
     df['body'] = df['body'].fillna('')
     print("Filled NaN values in 'subject' and 'body' with empty strings.")
 
     # Ensure 'label' column is numerical (0 for legitimate, 1 for phishing)
-    # The current label format in the CSV is assumed to be 0 or 1.
-    # If it contains string labels like 'legitimate'/'phishing', they should be mapped here.
-    if df['label'].dtype == 'object':
-        print("Warning: 'label' column is not numeric. Attempting to convert to int.")
-        df['label'] = pd.to_numeric(df['label'], errors='coerce')
-        # Drop rows where label conversion failed
-        initial_rows = df.shape[0]
-        df = df.dropna(subset=['label'])
-        if df.shape[0] < initial_rows:
-            print(f"Dropped {initial_rows - df.shape[0]} rows due to invalid 'label' values.")
+    # Convert to numeric, coercing errors to NaN
+    df['label'] = pd.to_numeric(df['label'], errors='coerce')
+    
+    # Drop rows where 'label' is NaN after coercion
+    initial_rows = df.shape[0]
+    df = df.dropna(subset=['label'])
+    if df.shape[0] < initial_rows:
+        print(f"Dropped {initial_rows - df.shape[0]} rows due to invalid or missing 'label' values.")
+        
+    # After dropping NaNs, convert to integer
     df['label'] = df['label'].astype(int)
-    print("Ensured 'label' column is integer type (0 or 1).")
+    print("Ensured 'label' column is integer type (0 or 1) and dropped rows with invalid labels.")
 
     # --- Prepare data for XGBoost ---
     # Selected numerical features for the XGBoost layer.

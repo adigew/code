@@ -1,0 +1,32 @@
+TIME ESTIMATION FOR FULL DATASET FINE-TUNING
+============================================
+
+Based on the pilot runs, here is the estimated time to fine-tune Qwen2.5-3B on the full dataset.
+
+1. OBSERVED PERFORMANCE
+-----------------------
+- **Speed**: ~10.1 seconds per step (measured during 5000-sample run).
+- **Configuration**: Batch Size 1, Gradient Accumulation 4 (Effective Batch Size = 4).
+
+2. FULL RUN PROJECTION
+----------------------
+- **Total Samples**: 146,808
+- **Training Set (90%)**: ~132,127 samples
+- **Effective Batch Size**: 8 (Recommended for stability).
+- **Total Steps**: 132,127 / 8 = 16,516 steps.
+
+3. CALCULATION
+--------------
+- Est. Time Per Step (with Grad Accum 8): ~20.2 seconds (Double the observed 10.1s).
+- Total Time: 16,516 steps * 20.2s = 333,623 seconds.
+
+4. FINAL ESTIMATE
+-----------------
+**~92.7 HOURS (approx. 3.9 DAYS)**
+
+5. RECOMMENDATION
+-----------------
+To reduce this time, consider:
+1.  **Reducing Epochs**: Fine-tune for fewer steps (e.g., 0.5 epochs).
+2.  **Pruning Dataset**: Use a high-quality subset (e.g., 50k samples) instead of all 146k.
+3.  **Hardware**: This estimate is based on the current hardware. A stronger GPU would be significantly faster.

@@ -1,0 +1,11 @@
+FINAL EVALUATION RESULTS (Medium Scale Model)
+=============================================
+Sample Size: 500
+Accuracy:  0.9440
+Precision: 0.9873
+Recall:    0.9031
+F1-Score:  0.9433
+
+Confusion Matrix:
+[[239   3]
+ [ 25 233]]
