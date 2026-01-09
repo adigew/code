@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-def load_and_prepare_data(file_path="meajor_preprocessed.csv"):
+def load_and_prepare_data(file_path="meajor_merged.csv"):
     """
     Loads the preprocessed email dataset, cleans it, and prepares it for
     both the XGBoost model and the Llama-3 fine-tuning.

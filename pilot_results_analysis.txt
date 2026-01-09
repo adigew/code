@@ -81,3 +81,16 @@ The model is **highly effective** and **safe** for deployment.
 
 **Recommendation:** 
 This model (`models_v3/qwen2.5-3b-phishing-detector-qlora_medium`) is ready for integration into the Hybrid System. Further training on the full 146k dataset would likely push Recall from 90% to 95-98%, but the current model is already a strong candidate.
+
+
+==================================================
+GEMMA 3 4B TURKISH EVALUATION REPORT
+Date: Thu Jan  1 23:28:56 2026
+Training Duration: 10003.14s
+==================================================
+Metric          | Base (TR)       | Fine-Tuned (TR) | Delta          
+-----------------------------------------------------------------
+Accuracy        | 0.6250          | 0.9091          | +0.2841
+F1-Score        | 0.7391          | 0.9143          | +0.1752
+Precision       | 0.6071          | 0.9412          | +0.3340
+Recall          | 0.9444          | 0.8889          | -0.0556
