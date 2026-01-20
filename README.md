@@ -1,34 +1,80 @@
-# Phishing Email Detection with Ensemble Models
+# Turkish Phishing Email Detection & Synthetic Data Generation
 
-This repository explores an ensemble modeling approach for robust phishing email detection, combining fine-tuned Large Language Models (LLMs) with classical Machine Learning (ML) techniques.
+This repository houses the code for my master's thesis on **Privacy-Preserving and Robust Phishing Detection for Low-Resource Languages (Turkish)**. It explores a hybrid approach combining fine-tuned Large Language Models (LLMs) with classical Machine Learning to detect phishing emails, specifically focusing on the Turkish language.
 
-## Project Goals:
+## Thesis Overview
 
-1.  **Superior Content-Based Detection:** Demonstrate that fine-tuned lightweight transformer/LLMs achieve higher content-based detection success compared to classical ML solutions (e.g., TF-IDF + SVM, XGBoost on URL features).
-2.  **Robustness against Adversarial Phishing:** Enhance resilience against adversarial (LLM-generated) phishing attempts by fine-tuning LLMs with LoRA (Low-Rank Adaptation) and ensembling them.
-3.  **Performance Improvement with URL Features:** Show that model-level ensemble combining text-based models with an optional URL-based model significantly improves performance, especially when URL information is available, compared to using only text models.
+**Title:** Privacy-Preserving and Robust Phishing Detection for Low-Resource Languages (Turkish) using Hybrid LLM Ensembles
 
-## Approach:
+**Abstract:**
+This thesis addresses the gap in effective phishing detection for low-resource languages, specifically Turkish, and the rising threat of AI-generated phishing attacks. It proposes a robust, hybrid detection system that combines the speed of classical machine learning (XGBoost on URL features) with the strong semantic understanding of fine-tuned Small Language Models (SLMs) like **Qwen 2.5** and **Gemma 3**.
 
-The system integrates two main pipelines:
+To overcome the challenge of data scarcity in Turkish, the research introduces a novel **Synthetic Data Generation** pipeline. This pipeline leverages **Llama-3** to create high-quality, diverse phishing emails based on **Cialdini’s principles of persuasion** (e.g., Authority, Scarcity). The final system is deployed as an interactive application with **Explainable AI (XAI)** features, ensuring both high accuracy and user trust while maintaining data privacy through efficient, local model execution (QLoRA).
 
-*   **Text-Based Models:** Multiple fine-tuned LLMs (e.g., DistilBERT with LoRA) analyze the email content. Their output scores are then fed into a meta-classifier (e.g., Logistic Regression or XGBoost).
-*   **URL-Based Model (Optional):** An XGBoost model trained on engineered URL features (extracted by `extract_url_features.py`) provides an additional layer of classification. This model is treated as an optional module.
+## Project Highlights
 
-### Ensemble Strategy:
+*   **Synthetic Data Generation:** A robust pipeline using **Llama-3** to generate high-quality, synthetic Turkish phishing emails based on Cialdini's principles of persuasion (Authority, Scarcity, etc.).
+*   **LLM Fine-Tuning:** Fine-tuning scripts for state-of-the-art open-source models:
+    *   **Qwen 2.5 (3B Instruct)**
+    *   **Gemma 3**
+    *   **Meta Llama 3**
+*   **Hybrid Ensemble Model:** A tiered prediction system that combines lightweight classical models (XGBoost on URL features) with powerful LLMs for accurate and efficient detection.
+*   **Interactive Web App:** A **Streamlit** application (`app.py`) for real-time email analysis, providing phishing probability scores and XAI (Explainable AI) insights.
 
-The project utilizes a model-level ensemble approach:
-*   Scores from several text models are combined.
-*   If a URL model is present, its output is also incorporated into the meta-classifier.
-*   If URL information is absent, a neutral imputation strategy will be tested to maintain pipeline integrity.
+## Repository Structure
 
-**Note:** Given that URL/meta information might be sparse, the URL-model is designed as an optional module. The training process will accommodate both examples with and without URLs to ensure broad applicability.
+### 1. Data Generation & Preprocessing
+*   **`generate_synthetic_data.py`**: Uses **Meta-Llama-3-8B-Instruct** to create synthetic Turkish phishing emails. It iterates through persuasion principles (e.g., "Scarcity", "Social Proof") to ensure diversity.
+*   **`clean_and_merge_datasets.py`**: Handles cleaning of raw text data and merging of real (`meajor`) and synthetic datasets.
+*   **`extract_url_features.py`**: Extracts engineering features from URLs (length, suspicious characters, etc.) for the classical ML model.
 
-## Repository Structure:
+### 2. Model Training (Fine-Tuning)
+All fine-tuning scripts incorporate **QLoRA (Quantized Low-Rank Adaptation)** for memory-efficient training on consumer hardware.
+*   **`finetune_qwen.py`**: Main script for fine-tuning **Qwen/Qwen2.5-3B-Instruct**. Includes comprehensive evaluation metrics (Accuracy, Precision, Recall, F1).
+*   **`finetune_gemma3.py`**: Script adapted for fine-tuning **Google's Gemma 3** models.
+*   **`finetune_llama3.py`**: Script for fine-tuning **Meta Llama 3**.
+*   **`train_xgboost.py`**: Trains the classical XGBoost model on extracted URL features.
 
-*   `dataset_analyzer.py`: Script for initial Exploratory Data Analysis (EDA) of the dataset.
-*   `preprocess_data.py`: Handles cleaning and preprocessing of raw text data.
-*   `extract_url_features.py`: Extracts and engineers features from URLs present in the dataset.
-*   `train_url_model.py`: Trains a classical ML model (XGBoost) using URL features.
-*   `train_llm.py`: Fine-tunes a pre-trained LLM (e.g., DistilBERT) using LoRA for text-based classification.
-*   `requirements.txt`: Lists all necessary Python dependencies.
+### 3. Inference & Application
+*   **`app.py`**: The main user interface build with **Streamlit**. Allows users to paste email text and see the classification result, decision tier, and explainability report.
+*   **`predictor.py`**: Contains the `HybridPredictor` class, which orchestrates the ensemble logic (Tier 1: Fast URL check -> Tier 2: Deep LLM analysis).
+*   **`xai_analyzer.py`**: Provides Explainable AI capabilities, highlighting which parts of the email contributed most to the "Phishing" verdict.
+
+### 4. Analysis & Utilities
+*   **`analyze_datasets.py`**: Exploratory Data Analysis (EDA) scripts to visualize class distributions and data characteristics.
+*   **`evaluate_model.py`**: Standalone script for evaluating trained model checkpoints on test sets.
+
+## Getting Started
+
+### Prerequisites
+*   Python 3.8+
+*   PyTorch with CUDA support (recommended for LLM fine-tuning)
+*   Hugging Face Token (for accessing gated models like Llama-3)
+
+### Installation
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/yourusername/your-repo.git
+    cd code
+    ```
+2.  Install dependencies:
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+### Usage
+
+**1. Generate Synthetic Data:**
+```bash
+python generate_synthetic_data.py
+```
+
+**2. Fine-tune Qwen Model:**
+```bash
+python finetune_qwen.py
+```
+
+**3. Run the Web App:**
+```bash
+streamlit run app.py
+```
