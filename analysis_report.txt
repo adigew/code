@@ -1,0 +1,54 @@
+Loading meajor_clean.csv...
+Total Rows: 173394
+Columns: ['sender', 'subject', 'body', 'label', 'language', 'source']
+
+--- Analysis: label ---
+label
+1    91437
+0    81957
+Name: count, dtype: int64
+
+--- Analysis: language ---
+Unique: 260
+language
+en       109385
+tr        28743
+en;en     26089
+ru         1979
+ja         1189
+zh          599
+de          589
+uk          556
+es          519
+fr          481
+Name: count, dtype: int64
+
+--- Analysis: source ---
+source
+trec5              57048
+trec7              54724
+vesta_synthetic    18305
+trec6              17435
+nazario            11520
+nigerian_fraud      3947
+Name: count, dtype: int64
+
+--- Analysis: sender ---
+Unique: 66747
+sender
+Unknown                                                             18305
+2a0c86a8fa25e09e3702b5442b2a35f7b59011badd551e2933f54a159adb4cd1     2062
+67223241bc12e6f54ae6df73ddc1183766c611c325055fdd0f9cefc9795f2f38     1107
+cdbd10bb2b0e956fd974e13760e5caa2b9409aa2072e6728d8bd44aa306776b0      753
+ef1ce51898ba0c7fbb61e46b04be1b5939e3069b5ac5bcb9aefda957a0768315      677
+Name: count, dtype: int64
+
+--- Analysis: subject ---
+Mean Length: 34.3
+Min: 0, Max: 3645
+Empty Count: 22554
+
+--- Analysis: body ---
+Mean Length: 2063.6
+Min: 1, Max: 30000
+Empty Count: 0

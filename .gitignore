@@ -11,6 +11,7 @@ thesis/
 
 # Model Output and Checkpoints
 models_v3/
+vesta/
 *.joblib
 *.bin
 *.safetensors
