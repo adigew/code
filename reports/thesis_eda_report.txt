@@ -1,0 +1,75 @@
+=== THESIS DATASET EXPLORATORY DATA ANALYSIS (EDA) ===
+
+Dataset: meajor_clean.csv
+Total Rows: 173394
+Total Columns: 6
+
+--- 1. Class Distribution (Target Variable) ---
+label
+1    91437
+0    81957
+Name: count, dtype: int64
+Phishing Ratio: 52.73%
+Legitimate Ratio: 47.27%
+
+Saved plot: plots/class_distribution.png
+
+--- 2. Language Distribution ---
+language
+en       109385
+tr        28743
+en;en     26089
+ru         1979
+ja         1189
+zh          599
+de          589
+uk          556
+es          519
+fr          481
+Name: count, dtype: int64
+
+Specific Language Check:
+Turkish (Broad Match 'tr'): 29067 (16.8%)
+English (Broad Match 'en'): 136757 (78.9%)
+
+Saved plot: plots/language_distribution.png
+
+--- 3. Data Source Distribution ---
+source
+trec5              57048
+trec7              54724
+vesta_synthetic    18305
+trec6              17435
+nazario            11520
+Unknown            10415
+nigerian_fraud      3947
+Name: count, dtype: int64
+
+Saved plot: plots/source_distribution.png
+
+--- 4. Text Length Analysis (Characters) ---
+Subject Length Statistics:
+         count       mean        std  min   25%   50%   75%     max
+label                                                              
+0      81957.0  32.521835  27.898196  1.0  14.0  28.0  43.0  3645.0
+1      91437.0  38.938471  56.285781  1.0  12.0  23.0  40.0  1001.0
+
+Body Length Statistics:
+         count         mean          std  min    25%    50%     75%      max
+label                                                                       
+0      81957.0  1587.170284  3032.319386  1.0  332.0  724.0  1548.0  30293.0
+1      91437.0  2476.556777  4382.140933  1.0  376.0  882.0  2850.0  30064.0
+Saved plot: plots/body_length_distribution.png
+
+--- 5. Missing Values Summary ---
+sender         0
+subject        0
+body           0
+label          0
+language       0
+source         0
+subject_len    0
+body_len       0
+dtype: int64
+
+=== END OF REPORT ===

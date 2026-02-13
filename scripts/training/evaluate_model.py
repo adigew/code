@@ -17,55 +17,39 @@ import matplotlib.pyplot as plt
 
 # --- CONFIGURATION ---
 BASE_MODEL_ID = "Qwen/Qwen2.5-3B-Instruct"
-REAL_DATA_PATH = "meajor_preprocessed.csv"
-SYNTHETIC_DATA_PATH = "synthetic_phishing_data_tr.csv"
+DATA_PATH = "datasets/final/meajor_clean.csv"
 ADAPTER_MODEL_PATH = "models_v3/qwen2.5-3b-phishing-detector-qlora_medium"
 
 def load_and_split_data(sample_size=None, test_size=0.1):
     """
-    Loads real and optionally synthetic data, combines them, splits into train/eval sets.
+    Loads clean merged data from DATA_PATH.
     MUST USE SAME SETTINGS AS TRAINING to ensure separate test set.
     """
-    # Load real data
-    print(f"Loading real data from {REAL_DATA_PATH}...")
+    print(f"Loading data from {DATA_PATH}...")
     try:
-        df_real = pd.read_csv(REAL_DATA_PATH, low_memory=False)
-        if 'Unnamed: 0' in df_real.columns:
-            df_real = df_real.drop(columns=['Unnamed: 0'])
-            
-        df_real['subject'] = df_real['subject'].fillna('')
-        df_real['body'] = df_real['body'].fillna('')
-        df_real['full_text'] = df_real['subject'] + " " + df_real['body']
+        df = pd.read_csv(DATA_PATH, low_memory=False)
+    except FileNotFoundError:
+        print(f"Error: File not found at {DATA_PATH}.")
+        return None
         
-        df_real['label'] = pd.to_numeric(df_real['label'], errors='coerce')
-        df_real.dropna(subset=['label'], inplace=True)
-        df_real['label'] = df_real['label'].astype(int)
-
-        qwen_data_real = df_real[['full_text', 'label']]
-    except Exception as e:
-        print(f"Error loading data: {e}")
-        return None, None
-
-    # Load synthetic (if it was used in training, logic kept for consistency)
-    combined_data = qwen_data_real
-    if os.path.exists(SYNTHETIC_DATA_PATH):
-        try:
-            qwen_data_synthetic = pd.read_csv(SYNTHETIC_DATA_PATH)
-            qwen_data_synthetic = qwen_data_synthetic[['full_text', 'label']]
-            combined_data = pd.concat([combined_data, qwen_data_synthetic], ignore_index=True)
-        except:
-            pass
+    df['subject'] = df['subject'].fillna('')
+    df['body'] = df['body'].fillna('')
+    df['full_text'] = df['subject'] + " " + df['body']
+    
+    df['label'] = pd.to_numeric(df['label'], errors='coerce')
+    df.dropna(subset=['label'], inplace=True)
+    df['label'] = df['label'].astype(int)
     
     # Shuffle
-    combined_data = combined_data.sample(frac=1, random_state=42).reset_index(drop=True)
+    df = df.sample(frac=1, random_state=42).reset_index(drop=True)
     
     # Sample Down (MATCHING TRAINING LOGIC)
     if sample_size:
         print(f"Sampling dataset down to {sample_size} records (same as training).")
-        combined_data = combined_data.head(sample_size)
+        df = df.head(sample_size)
 
     # Split (MATCHING TRAINING LOGIC)
-    train_df, eval_df = train_test_split(combined_data, test_size=test_size, random_state=42, stratify=combined_data['label'])
+    train_df, eval_df = train_test_split(df, test_size=test_size, random_state=42, stratify=df['label'])
     
     print(f"Evaluation Set Size: {len(eval_df)}")
     return Dataset.from_pandas(eval_df)

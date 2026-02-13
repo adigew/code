@@ -29,9 +29,9 @@ configure_http_backend(backend_factory=backend_factory)
 # --- Script Configuration ---
 # Using Gemma 2 2B Instruct (Fallback from Gemma 3)
 BASE_MODEL_ID = "google/gemma-2-2b-it" 
-DATA_PATH = "meajor_merged.csv"
+DATA_PATH = "datasets/final/meajor_clean.csv"
 OUTPUT_DIR = "models_v3/gemma-2-2b-phishing-detector-qlora"
-RESULTS_FILE = "pilot_results_analysis.txt"
+RESULTS_FILE = "reports/pilot_results_analysis.txt"
 
 def load_and_split_data(sample_size=None, test_size=0.1):
     """

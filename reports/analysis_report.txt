@@ -30,13 +30,14 @@ trec7              54724
 vesta_synthetic    18305
 trec6              17435
 nazario            11520
+Unknown            10415
 nigerian_fraud      3947
 Name: count, dtype: int64
 
 --- Analysis: sender ---
 Unique: 66747
 sender
-Unknown                                                             18305
+Unknown                                                             45192
 2a0c86a8fa25e09e3702b5442b2a35f7b59011badd551e2933f54a159adb4cd1     2062
 67223241bc12e6f54ae6df73ddc1183766c611c325055fdd0f9cefc9795f2f38     1107
 cdbd10bb2b0e956fd974e13760e5caa2b9409aa2072e6728d8bd44aa306776b0      753
@@ -44,9 +45,9 @@ ef1ce51898ba0c7fbb61e46b04be1b5939e3069b5ac5bcb9aefda957a0768315      677
 Name: count, dtype: int64
 
 --- Analysis: subject ---
-Mean Length: 34.3
-Min: 0, Max: 3645
-Empty Count: 22554
+Mean Length: 35.9
+Min: 1, Max: 3645
+Empty Count: 0
 
 --- Analysis: body ---
 Mean Length: 2063.6

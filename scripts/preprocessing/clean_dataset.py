@@ -42,17 +42,29 @@ def main():
     df_clean['label'] = df_clean['label'].astype(int)
 
     # 4. Fill NaNs in other text columns with empty string
-    fill_cols = ['subject', 'sender', 'language', 'source']
+    # UPDATE: For Subject, use explicit placeholder as requested
+    df_clean['subject'] = df_clean['subject'].fillna("[NO SUBJECT]")
+    df_clean['subject'] = df_clean['subject'].replace('', "[NO SUBJECT]")
+    
+    fill_cols = ['sender', 'language', 'source']
     for c in fill_cols:
         if c in df_clean.columns:
-            df_clean[c] = df_clean[c].fillna("")
+            df_clean[c] = df_clean[c].fillna("Unknown")
+
+    # 4.5 Clean newlines/tabs in text to prevent CSV breakage
+    # Replacing \n and \r with space makes it safer for simple CSV parsers, 
+    # though strict CSV quoting should handle it. Let's do both for safety.
+    for col in ['subject', 'body', 'sender']:
+        if col in df_clean.columns:
+            df_clean[col] = df_clean[col].astype(str).str.replace(r'[\r\n]+', ' ', regex=True)
 
     print(f"Final shape: {df_clean.shape}")
     print("Label distribution:")
     print(df_clean['label'].value_counts())
 
-    # 5. Save
-    df_clean.to_csv(OUTPUT_FILE, index=False)
+    # 5. Save with strict quoting
+    import csv
+    df_clean.to_csv(OUTPUT_FILE, index=False, quoting=csv.QUOTE_ALL, escapechar='\\')
     print(f"Saved to {OUTPUT_FILE}")
 
 if __name__ == "__main__":

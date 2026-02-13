@@ -1,25 +1,43 @@
-# Python cache
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
 
 # Virtual Environment
+.venv/
+venv/
+env/
 thesis/
 
-# Large Data Files & Logs
-*.csv
-*.log
-*.parquet
-
-# Model Output and Checkpoints
-models_v3/
-vesta/
-*.joblib
-*.bin
-*.safetensors
-*.pt
-*.pth
-
-# Environment & IDE specific
-.env
+# IDE
 .vscode/
 .idea/
-.DS_Store
+
+# Dataset Files (Exclude large raw files)
+datasets/
+*.csv
+*.parquet
+*.pkl
+
+# Keep the final dataset for reproducibility (optional, but good for reference if small enough)
+# !datasets/final/meajor_clean.csv
+
+# Models & Checkpoints
+models_v3/
+*.bin
+*.pt
+*.pth
+*.safetensors
+adapter_model.bin
+adapter_config.json
+
+# Reports & Logs (Keep analysis reports, ignore temp logs)
+*.log
+tmp/
+wandb/
+
+# Thesis Assets (Keep plots)
+# !thesis_assets/
+
+# Environment Variables
+.env
