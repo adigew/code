@@ -1,0 +1,90 @@
+[
+  {
+    "Type": "Encoder Only",
+    "Model": "BERTurk ",
+    "Link": "dbmdz/bert-base-turkish-cased",
+    "Results": NaN,
+    "Notes": "Best Turkish monolingual encoder\nTurkish-only",
+    "Parameters": "110M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "DistilBERT-Turkish",
+    "Link": "dbmdz/distilbert-base-turkish-cased",
+    "Results": NaN,
+    "Notes": "DistilBERTurk was trained on 7GB of the original training data that was used for training BERTurk, using the cased version of BERTurk as teacher model.\n",
+    "Parameters": "68.1M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "XLM-RoBERTa-Base",
+    "Link": "FacebookAI/xlm-roberta-base",
+    "Results": NaN,
+    "Notes": "Standard multilingual baseline\nXLM-RoBERTa model pre-trained on 2.5TB of filtered CommonCrawl data containing 100 languages.\n",
+    "Parameters": "270M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "SindBERT-base",
+    "Link": "SindBERT/SindBERT_base",
+    "Results": NaN,
+    "Notes": "SindBERT is a family of RoBERTa-based Turkish language models pre-trained from scratch on ~312 GB of Turkish text from mC4, OSCAR23, and Wikipedia. \n",
+    "Parameters": "126M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "SindBERT-large",
+    "Link": "SindBERT/SindBERT_large",
+    "Results": NaN,
+    "Notes": "SindBERT is a family of RoBERTa-based Turkish language models pre-trained from scratch on ~312 GB of Turkish text from mC4, OSCAR23, and Wikipedia. \n",
+    "Parameters": " 357M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "mDeBERTa-v3",
+    "Link": "microsoft/mdeberta-v3-base",
+    "Results": NaN,
+    "Notes": "Best multilingual encoder for classification",
+    "Parameters": "278M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "ModernBERT-Base",
+    "Link": "answerdotai/ModernBERT-base",
+    "Results": NaN,
+    "Notes": "State-of-the-art encoder (Dec 2024)",
+    "Parameters": "149M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "ModernBERT-Large",
+    "Link": "answerdotai/ModernBERT-large",
+    "Results": NaN,
+    "Notes": "Strongest encoder for English emails",
+    "Parameters": "395M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "TabiBERT",
+    "Link": "boun-tabilab/TabiBERT",
+    "Results": NaN,
+    "Notes": "TabiBERT is a modernized encoder-only Transformer model (BERT-style) based on the ModernBERT-base architecture. TabiBERT is pre-trained on 1 trillion tokens of a diverse dataset including Turkish, English, Code, Math with a native context length of up to 8,192 tokens.\n",
+    "Parameters": "~400M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "mmBERT-Base",
+    "Link": "jhu-clsp/mmBERT-base",
+    "Results": NaN,
+    "Notes": "Ideal for Turkish low-resource setting\n mmBERT, a state-of-the-art massively multilingual encoder model trained on 3T+ tokens of text in over 1800 languages.\n mmBERT builds upon ModernBERT for a blazingly fast architecture, and adds novel components to enable efficient multilingual learning.\n",
+    "Parameters": "307M"
+  },
+  {
+    "Type": "Encoder Only",
+    "Model": "mmBERT-small",
+    "Link": "jhu-clsp/mmBERT-small",
+    "Results": NaN,
+    "Notes": "Ideal for Turkish low-resource setting\n mmBERT, a state-of-the-art massively multilingual encoder model trained on 3T+ tokens of text in over 1800 languages.\n mmBERT builds upon ModernBERT for a blazingly fast architecture, and adds novel components to enable efficient multilingual learning.\n",
+    "Parameters": "140M"
+  }
+]
