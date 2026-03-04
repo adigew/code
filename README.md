@@ -46,19 +46,34 @@ This dataset combines:
 ### 3. Usage
 
 #### Fine-Tuning Models
-To train the specialized Turkish Phishing Detection models (e.g., Gemma 3 or Qwen 2.5):
+The codebase maintains independent Fine-Tuning and Evaluation scripts for **15 Decoder-Only** and **11 Encoder-Only** LLMs.
 
+**Encoder-Only Models (Sequence Classification):**
+Located in `scripts/training/encoder_only/fine_tune/`
 ```bash
-# Train Gemma 3 (Recommended)
-python scripts/training/finetune_gemma3.py
+python scripts/training/encoder_only/fine_tune/finetune_berturk_.py
 ```
 
+**Decoder-Only Models (Unsloth + LoRA):**
+Located in `scripts/training/decoder_only/fine_tune/`
 ```bash
-# Train Qwen 2.5
-python scripts/training/finetune_qwen.py
+python scripts/training/decoder_only/fine_tune/finetune_gemma_3_270m_it.py
 ```
 
-*Note: Results will be saved to `reports/pilot_results_analysis.txt`.*
+#### Evaluation Framework
+Evaluation scripts natively iterate and produce discrete test metrics for both `test_mixed.csv` (Multilingual) and `test_turkish.csv` (Turkish Language) datasets.
+
+**Zero-Shot Decoder Evaluation:**
+```bash
+python scripts/evaluation/decoder_only/base/evaluate_gemma_3_270m_it_zeroshot.py
+```
+
+**Fine-Tuned Evaluaton:**
+```bash
+python scripts/evaluation/encoder_only/fine_tune/evaluate_berturk__finetuned.py
+```
+
+*Note: JSON results will automatically be saved to their corresponding nested directories within `reports/evaluation/`.*
 
 #### Visualization & Analysis
 To generate the thesis plots (Dashboard, KDE Analysis, etc.):
