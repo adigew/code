@@ -1,0 +1,14 @@
+{
+    "model_id": "unsloth/gemma-3-270m-it",
+    "dataset": "mixed",
+    "quantization_4bit": false,
+    "metrics": {
+        "accuracy": 0.5068897045550274,
+        "f1_score": 0.6452534522315051,
+        "format_errors": 721
+    },
+    "performance": {
+        "total_inference_time_sec": 10200.582494020462,
+        "max_vram_allocated_gb": 22.62612819671631
+    }
+}

@@ -1,4 +1,5 @@
 import os
+os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
 import time
 import json
 import torch
@@ -13,21 +14,21 @@ def generate_prompt(text):
 Provide ONLY the number 1 or 0 as your response.
 
 Email:
-{{text}}
+{text}
 
 Prediction: """
 
 def evaluate_lora():
     base_model_id = "unsloth/granite-4.0-350m-GGUF"
     lora_weights_dir = "models_v3/decoder_only/fine_tune/granite_4_0_350m_lora"
-    datasets = {{
+    datasets = {
         "mixed": "datasets/final/test_mixed.csv",
         "turkish": "datasets/final/test_turkish.csv"
-    }}
+    }
     output_dir = "reports/evaluation/decoder_only/fine_tune"
     use_4bit = False
     
-    print(f"Loading Base Model {{base_model_id}}...")
+    print(f"Loading Base Model {base_model_id}...")
     
     tokenizer = AutoTokenizer.from_pretrained(base_model_id, trust_remote_code=True)
     
@@ -44,14 +45,14 @@ def evaluate_lora():
         print("Loading Base in native 16-bit precision...")
         base_model = AutoModelForCausalLM.from_pretrained(base_model_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
     
-    print(f"Loading LoRA Adapters from {{lora_weights_dir}}...")
+    print(f"Loading LoRA Adapters from {lora_weights_dir}...")
     model = PeftModel.from_pretrained(base_model, lora_weights_dir)
     model.eval()
     
     os.makedirs(output_dir, exist_ok=True)
 
     for ds_name, dataset_path in datasets.items():
-        print(f"\n--- Evaluating on {{ds_name}} dataset ---")
+        print(f"\n--- Evaluating on {ds_name} dataset ---")
         start_time = time.time()
         df = pd.read_csv(dataset_path)
         y_true = df['label'].tolist()
@@ -85,20 +86,20 @@ def evaluate_lora():
         
         max_memory_allocated = torch.cuda.max_memory_allocated() / (1024 ** 3) if torch.cuda.is_available() else 0
         
-        results = {{
+        results = {
             "model_id": base_model_id,
             "lora_weights": lora_weights_dir,
             "dataset": ds_name,
             "quantization_4bit": use_4bit,
-            "metrics": {{"accuracy": accuracy, "f1_score": f1, "format_errors": len(df) - len(valid_indices)}},
-            "performance": {{"total_inference_time_sec": end_time - start_time, "max_vram_allocated_gb": max_memory_allocated}}
-        }}
+            "metrics": {"accuracy": accuracy, "f1_score": f1, "format_errors": len(df) - len(valid_indices)},
+            "performance": {"total_inference_time_sec": end_time - start_time, "max_vram_allocated_gb": max_memory_allocated}
+        }
         
-        out_file = os.path.join(output_dir, f"granite_4_0_350m_finetuned_{{ds_name}}.json")
+        out_file = os.path.join(output_dir, f"granite_4_0_350m_finetuned_{ds_name}.json")
         with open(out_file, "w") as f:
             json.dump(results, f, indent=4)
             
-        print(f"F1 Score ({{ds_name}}): {{f1:.4f}} | Accuracy: {{accuracy:.4f}} | VRAM: {{max_memory_allocated:.2f}} GB")
+        print(f"F1 Score ({ds_name}): {f1:.4f} | Accuracy: {accuracy:.4f} | VRAM: {max_memory_allocated:.2f} GB")
 
 if __name__ == "__main__":
     evaluate_lora()

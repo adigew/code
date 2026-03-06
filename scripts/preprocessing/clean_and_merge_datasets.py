@@ -2,6 +2,7 @@
 import pandas as pd
 import numpy as np
 import os
+os.environ['HF_HUB_DISABLE_SSL_VERIFY'] = '1'
 
 def clean_turkish_phishing(file_path):
     print(f"Processing {file_path}...")

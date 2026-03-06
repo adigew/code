@@ -3,6 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
+os.environ['HF_HUB_DISABLE_SSL_VERIFY'] = '1'
 
 def analyze_file(file_path):
     print(f"\n{'='*20}\nAnalyzing: {file_path}\n{'='*20}")

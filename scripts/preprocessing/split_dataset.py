@@ -1,6 +1,7 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 import os
+os.environ['HF_HUB_DISABLE_SSL_VERIFY'] = '1'
 
 def format_text(row):
     sender = str(row['sender']) if pd.notna(row['sender']) else ""

@@ -1,4 +1,5 @@
 import os
+os.environ['HF_HUB_DISABLE_SSL_VERIFY'] = '1'
 import torch
 import pandas as pd
 from datasets import Dataset

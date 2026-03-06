@@ -1,6 +1,7 @@
 
 import pandas as pd
 import os
+os.environ['HF_HUB_DISABLE_SSL_VERIFY'] = '1'
 
 MAIN_DATASET = 'meajor_merged.csv'
 VESTA_DATASET = 'vesta_merged_ready.csv'

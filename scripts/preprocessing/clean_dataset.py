@@ -1,6 +1,7 @@
 
 import pandas as pd
 import os
+os.environ['HF_HUB_DISABLE_SSL_VERIFY'] = '1'
 
 INPUT_FILE = 'meajor_merged_v2.csv'
 OUTPUT_FILE = 'meajor_clean.csv'

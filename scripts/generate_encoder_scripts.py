@@ -18,6 +18,7 @@ os.makedirs(ft_eval_dir, exist_ok=True)
 # FINE-TUNING SCRIPT TEMPLATE FOR ENCODERS
 # ---------------------------------------------------------
 ENCODER_FINETUNE_TEMPLATE = """import os
+os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
 import time
 import torch
 import pandas as pd
@@ -38,8 +39,8 @@ OUTPUT_DIR = "models_v3/encoder_only/fine_tune/%s"
 MAX_SEQ_LENGTH = 512 # Standard for BERT-based models
 
 # Custom class mapping
-id2label = {{0: "LEGITIMATE", 1: "PHISHING"}}
-label2id = {{"LEGITIMATE": 0, "PHISHING": 1}}
+id2label = {0: "LEGITIMATE", 1: "PHISHING"}
+label2id = {"LEGITIMATE": 0, "PHISHING": 1}
 
 # Metric loader
 metric = evaluate.load("f1", "accuracy")
@@ -53,10 +54,10 @@ def compute_metrics(eval_pred):
     precision, recall, f1, _ = precision_recall_fscore_support(labels, predictions, average='binary', zero_division=0)
     acc = accuracy_score(labels, predictions)
     
-    return {{"accuracy": acc, "f1": f1, "precision": precision, "recall": recall}}
+    return {"accuracy": acc, "f1": f1, "precision": precision, "recall": recall}
 
 def finetune_encoder():
-    print(f"Initializing {{MODEL_ID}} for Sequence Classification...")
+    print(f"Initializing {MODEL_ID} for Sequence Classification...")
     
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
     
@@ -113,9 +114,9 @@ def finetune_encoder():
     print("Starting Training...")
     start_time = time.time()
     trainer.train()
-    print(f"Training Complete! Time Taken: {{time.time() - start_time:.2f}}s")
+    print(f"Training Complete! Time Taken: {time.time() - start_time:.2f}s")
 
-    print(f"Saving Fine-Tuned Model to {{OUTPUT_DIR}}...")
+    print(f"Saving Fine-Tuned Model to {OUTPUT_DIR}...")
     trainer.save_model(OUTPUT_DIR)
     print("Done!")
 
@@ -127,6 +128,7 @@ if __name__ == "__main__":
 # EVALUATION SCRIPT TEMPLATE FOR ENCODERS
 # ---------------------------------------------------------
 ENCODER_EVAL_TEMPLATE = """import os
+os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
 import time
 import json
 import torch
@@ -140,12 +142,12 @@ def evaluate_encoder():
     finetuned_model_dir = "models_v3/encoder_only/fine_tune/%s"
     output_dir = "reports/evaluation/encoder_only/fine_tune"
     
-    datasets = {{
+    datasets = {
         "mixed": "datasets/final/test_mixed.csv",
         "turkish": "datasets/final/test_turkish.csv"
-    }}
+    }
     
-    print(f"Loading Fine-tuned model from {{finetuned_model_dir}}...")
+    print(f"Loading Fine-tuned model from {finetuned_model_dir}...")
     
     # Load tokenizer from base to ensure special tokens match
     tokenizer = AutoTokenizer.from_pretrained(base_model_id, trust_remote_code=True)
@@ -165,7 +167,7 @@ def evaluate_encoder():
     os.makedirs(output_dir, exist_ok=True)
 
     for ds_name, dataset_path in datasets.items():
-        print(f"\\n--- Evaluating on {{ds_name}} dataset ---")
+        print(f"\\n--- Evaluating on {ds_name} dataset ---")
         start_time = time.time()
         
         df = pd.read_csv(dataset_path)
@@ -173,7 +175,7 @@ def evaluate_encoder():
         texts = df['text'].tolist()
         y_pred = []
         
-        print(f"Starting Inference on {{len(texts)}} samples...")
+        print(f"Starting Inference on {len(texts)} samples...")
         
         # We run the pipeline in batches
         BATCH_SIZE = 32
@@ -192,7 +194,7 @@ def evaluate_encoder():
             elif predict_str == "LEGITIMATE" or predict_str == "LABEL_0":
                 y_pred.append(0)
             else:
-                print(f"Unknown label predicted: {{predict_str}}")
+                print(f"Unknown label predicted: {predict_str}")
                 y_pred.append(-1) # Safety fallback
                 
         end_time = time.time()
@@ -206,19 +208,19 @@ def evaluate_encoder():
         
         max_memory_allocated = torch.cuda.max_memory_allocated() / (1024 ** 3) if torch.cuda.is_available() else 0
         
-        results = {{
+        results = {
             "model_id": base_model_id,
             "finetuned_path": finetuned_model_dir,
             "dataset": ds_name,
-            "metrics": {{"accuracy": accuracy, "f1_score": f1, "format_errors": len(df) - len(valid_indices)}},
-            "performance": {{"total_inference_time_sec": end_time - start_time, "max_vram_allocated_gb": max_memory_allocated}}
-        }}
+            "metrics": {"accuracy": accuracy, "f1_score": f1, "format_errors": len(df) - len(valid_indices)},
+            "performance": {"total_inference_time_sec": end_time - start_time, "max_vram_allocated_gb": max_memory_allocated}
+        }
         
-        out_file = os.path.join(output_dir, f"%s_finetuned_{{ds_name}}.json")
+        out_file = os.path.join(output_dir, f"%s_finetuned_{ds_name}.json")
         with open(out_file, "w") as f:
             json.dump(results, f, indent=4)
             
-        print(f"F1 Score ({{ds_name}}): {{f1:.4f}} | Accuracy: {{accuracy:.4f}} | VRAM: {{max_memory_allocated:.2f}} GB")
+        print(f"F1 Score ({ds_name}): {f1:.4f} | Accuracy: {accuracy:.4f} | VRAM: {max_memory_allocated:.2f} GB")
 
 if __name__ == "__main__":
     evaluate_encoder()

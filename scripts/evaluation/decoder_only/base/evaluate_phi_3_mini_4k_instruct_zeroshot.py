@@ -1,4 +1,5 @@
 import os
+os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
 import time
 import json
 import torch
@@ -12,20 +13,20 @@ def generate_prompt(text):
 Provide ONLY the number 1 or 0 as your response.
 
 Email:
-{{text}}
+{text}
 
 Prediction: """
 
 def evaluate_model():
     model_id = "unsloth/Phi-3-mini-4k-instruct"
-    datasets = {{
+    datasets = {
         "mixed": "datasets/final/test_mixed.csv",
         "turkish": "datasets/final/test_turkish.csv"
-    }}
+    }
     output_dir = "reports/evaluation/decoder_only/base"
     use_4bit = False
     
-    print(f"Loading {{model_id}}...")
+    print(f"Loading {model_id}...")
     
     tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
     
@@ -46,7 +47,7 @@ def evaluate_model():
     os.makedirs(output_dir, exist_ok=True)
 
     for ds_name, dataset_path in datasets.items():
-        print(f"\n--- Evaluating on {{ds_name}} dataset ---")
+        print(f"\n--- Evaluating on {ds_name} dataset ---")
         start_time = time.time()
         df = pd.read_csv(dataset_path)
         y_true = df['label'].tolist()
@@ -80,19 +81,19 @@ def evaluate_model():
         
         max_memory_allocated = torch.cuda.max_memory_allocated() / (1024 ** 3) if torch.cuda.is_available() else 0
         
-        results = {{
+        results = {
             "model_id": model_id,
             "dataset": ds_name,
             "quantization_4bit": use_4bit,
-            "metrics": {{"accuracy": accuracy, "f1_score": f1, "format_errors": len(df) - len(valid_indices)}},
-            "performance": {{"total_inference_time_sec": end_time - start_time, "max_vram_allocated_gb": max_memory_allocated}}
-        }}
+            "metrics": {"accuracy": accuracy, "f1_score": f1, "format_errors": len(df) - len(valid_indices)},
+            "performance": {"total_inference_time_sec": end_time - start_time, "max_vram_allocated_gb": max_memory_allocated}
+        }
         
-        out_file = os.path.join(output_dir, f"phi_3_mini_4k_instruct_zeroshot_{{ds_name}}.json")
+        out_file = os.path.join(output_dir, f"phi_3_mini_4k_instruct_zeroshot_{ds_name}.json")
         with open(out_file, "w") as f:
             json.dump(results, f, indent=4)
             
-        print(f"F1 Score ({{ds_name}}): {{f1:.4f}} | Accuracy: {{accuracy:.4f}} | VRAM: {{max_memory_allocated:.2f}} GB")
+        print(f"F1 Score ({ds_name}): {f1:.4f} | Accuracy: {accuracy:.4f} | VRAM: {max_memory_allocated:.2f} GB")
 
 if __name__ == "__main__":
     evaluate_model()

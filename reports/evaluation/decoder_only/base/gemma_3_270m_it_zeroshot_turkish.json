@@ -1,0 +1,14 @@
+{
+    "model_id": "unsloth/gemma-3-270m-it",
+    "dataset": "turkish",
+    "quantization_4bit": false,
+    "metrics": {
+        "accuracy": 0.527926004980434,
+        "f1_score": 0.6835201526353446,
+        "format_errors": 58
+    },
+    "performance": {
+        "total_inference_time_sec": 1078.5880677700043,
+        "max_vram_allocated_gb": 22.62612819671631
+    }
+}

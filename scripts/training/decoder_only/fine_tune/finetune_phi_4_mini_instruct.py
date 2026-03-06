@@ -1,4 +1,5 @@
 import os
+os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
 import torch
 import pandas as pd
 from datasets import Dataset
@@ -17,13 +18,13 @@ def formatting_prompts_func(examples):
     labels = examples["label"]
     formatted_texts = []
     for text, label in zip(texts, labels):
-        prompt = f"""Analyze the following email and determine if it is Phishing (1) or Legitimate (0).\nProvide ONLY the number 1 or 0 as your response.\n\nEmail:\n{{text}}\n\nPrediction: {{label}}"""
+        prompt = f"""Analyze the following email and determine if it is Phishing (1) or Legitimate (0).\nProvide ONLY the number 1 or 0 as your response.\n\nEmail:\n{text}\n\nPrediction: {label}"""
         prompt += FastLanguageModel.tokenizer._eos_token
         formatted_texts.append(prompt)
-    return {{"formatted_prompt": formatted_texts}}
+    return {"formatted_prompt": formatted_texts}
 
 def finetune_model():
-    print(f"Initializing {{MODEL_ID}} via Unsloth... (4-bit: {{USE_4BIT}})")
+    print(f"Initializing {MODEL_ID} via Unsloth... (4-bit: {USE_4BIT})")
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=MODEL_ID, max_seq_length=MAX_SEQ_LENGTH, dtype=torch.bfloat16, load_in_4bit=USE_4BIT
     )

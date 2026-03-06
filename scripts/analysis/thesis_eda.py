@@ -3,6 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
+os.environ['HF_HUB_DISABLE_SSL_VERIFY'] = '1'
 
 # Configuration
 DATA_FILE = 'meajor_clean.csv'

@@ -1,4 +1,5 @@
 import os
+os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
 import time
 import torch
 import pandas as pd
@@ -19,8 +20,8 @@ OUTPUT_DIR = "models_v3/encoder_only/fine_tune/tabibert"
 MAX_SEQ_LENGTH = 512 # Standard for BERT-based models
 
 # Custom class mapping
-id2label = {{0: "LEGITIMATE", 1: "PHISHING"}}
-label2id = {{"LEGITIMATE": 0, "PHISHING": 1}}
+id2label = {0: "LEGITIMATE", 1: "PHISHING"}
+label2id = {"LEGITIMATE": 0, "PHISHING": 1}
 
 # Metric loader
 metric = evaluate.load("f1", "accuracy")
@@ -34,10 +35,10 @@ def compute_metrics(eval_pred):
     precision, recall, f1, _ = precision_recall_fscore_support(labels, predictions, average='binary', zero_division=0)
     acc = accuracy_score(labels, predictions)
     
-    return {{"accuracy": acc, "f1": f1, "precision": precision, "recall": recall}}
+    return {"accuracy": acc, "f1": f1, "precision": precision, "recall": recall}
 
 def finetune_encoder():
-    print(f"Initializing {{MODEL_ID}} for Sequence Classification...")
+    print(f"Initializing {MODEL_ID} for Sequence Classification...")
     
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
     
@@ -94,9 +95,9 @@ def finetune_encoder():
     print("Starting Training...")
     start_time = time.time()
     trainer.train()
-    print(f"Training Complete! Time Taken: {{time.time() - start_time:.2f}}s")
+    print(f"Training Complete! Time Taken: {time.time() - start_time:.2f}s")
 
-    print(f"Saving Fine-Tuned Model to {{OUTPUT_DIR}}...")
+    print(f"Saving Fine-Tuned Model to {OUTPUT_DIR}...")
     trainer.save_model(OUTPUT_DIR)
     print("Done!")
 
