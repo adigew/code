@@ -1,0 +1,19 @@
+{
+    "model_id": "unsloth/gemma-3-270m-it",
+    "lora_weights": "models_v3/decoder_only/fine_tune/gemma_3_270m_it_lora",
+    "dataset": "turkish",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.9654932032066922,
+        "precision": 0.9822368421052632,
+        "recall": 0.9539936102236422,
+        "f1_score": 0.9679092382495948,
+        "format_errors": 0,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 878.1234803199768,
+        "avg_inference_time_ms": 306.07301509932967,
+        "max_vram_allocated_gb": 22.502511024475098
+    }
+}

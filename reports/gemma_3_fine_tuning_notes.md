@@ -25,14 +25,14 @@ Eğitim sürecinde `max_seq_length` değeri **768** olarak güncellenmiştir. Bu
 Veri setinin büyüklüğü (138k örnek) göz önüne alınarak eğitim **1 epoch** ile sınırlandırılmıştır. 
 *   **Rasyonel:** Büyük veri setlerinde modeller genellikle ilk epoch sonunda ana örüntüleri öğrenir. Ekstra epochlar, küçük modellerde (270M) aşırı öğrenme (overfitting) riskini artırabilir.
 
-## 4. Unsloth ve Windows/Triton Kısıtlamaları
+## 4. Unsloth ve Windows Deneyimi & Karar
 
-Eğitim sürecinde Unsloth kütüphanesinin (hızlı eğitim kütüphanesi) kullanılmamasının teknik ve akademik sebepleri aşağıda detaylandırılmıştır:
+Eğitim sürecinde Unsloth kütüphanesinin (hızlı eğitim kütüphanesi) kullanımı üzerine yapılan kapsamlı denemeler sonucunda aşağıdaki karar verilmiştir:
 
-*   **Triton Çekirdek Bağımlılığı (Core Dependency):** Unsloth, model ağırlıklarını ve gradyanları hızlandırmak için NVIDIA GPU üzerinde düşük seviyeli işlemler yapan `triton` kütüphanesine doğrudan bağımlıdır.
-*   **İşletim Sistemi Uyumsuzluğu:** Triton kütüphanesi yerel olarak Linux için geliştirilmiştir. Windows üzerindeki destek "deneysel" (experimental) aşamadadır. Yapılan denemelerde `AttrsDescriptor` ve `AttributeError` gibi çekirdek seviyesinde (kernel level) hatalar alınmıştır.
-*   **Bilimsel Tekrarlanabilirlik (Reproducibility):** Tezin farklı ortamlarda (farklı GPU veya işletim sistemleri) tekrarlanabilirliğini sağlamak adına, deneysel ve kararsız yamalar (patches) yerine, endüstri standardı olan **Hugging Face Transformers** ve **PEFT** kütüphaneleri tercih edilmiştir.
-*   **Donanım Uyumu:** RTX 4090 güçlü bir donanım olmasına rağmen, yazılım katmanındaki (Triton) kısıtlamalar nedeniyle standart kütüphanelerin kullanımı stabilite ve doğruluk açısından daha güvenli bulunmuştur.
+*   **Teknik Engel:** Resmi Unsloth Windows/Conda rehberi takip edilmesine rağmen, `triton` kütüphanesinin Windows çekirdek uyumsuzluğu (`AttrsDescriptor` hatası) aşılamamıştır. Bu, Windows ekosistemindeki Unsloth/Triton paketlerinin güncel sürüm uyumsuzluklarından kaynaklanan kalıcı bir kısıttır.
+*   **Stratejik Karar:** Eğitimin güvenilirliğini ve tezin bilimsel doğruluğunu tehlikeye atmamak adına, deneysel yamalar yerine endüstri standardı olan **Native Transformers/PEFT** stack'ine geri dönülmüştür.
+*   **Optimizasyon:** Unsloth'un yokluğunu telafi etmek için eğitim **1 epoch**'a düşürülmüş ve **768 dizi uzunluğu** ile stabilize edilmiştir. Bu sayede RTX 4090 üzerinde paging sorunu yaşanmadan güvenli ilerleme sağlanmıştır.
+
 
 ## 3. Özet İstatistikler (Gemma 3 Tokenizer)
 *   **Mean Length:** 785
