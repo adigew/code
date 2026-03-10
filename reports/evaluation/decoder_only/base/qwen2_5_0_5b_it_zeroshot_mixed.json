@@ -1,0 +1,15 @@
+{
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "dataset": "mixed",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.5178611380416138,
+        "f1_score": 0.0040055461408103525,
+        "format_errors": 3931,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 3750.491622209549,
+        "max_vram_allocated_gb": 0.9074821472167969
+    }
+}

@@ -1,5 +1,8 @@
 import os
+import time
 os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
+# Enabled to skip network checks since model is downloaded
+os.environ["TRANSFORMERS_OFFLINE"] = "1" 
 import torch
 import pandas as pd
 from datasets import Dataset
@@ -10,19 +13,17 @@ from peft import LoraConfig, get_peft_model
 # --- Configuration Constants ---
 MODEL_ID = "ibm-granite/granite-4.0-h-350m"
 OUTPUT_DIR = "models_v3/decoder_only/fine_tune/granite_4_0_h_350m_lora"
-MAX_SEQ_LENGTH = 768
+MAX_SEQ_LENGTH = 384
 
-def formatting_prompts_func(examples, tokenizer):
+def formatting_prompts_func(examples):
     texts = examples["text"]
     labels = examples["label"]
     formatted_texts = []
     for text, label in zip(texts, labels):
         # Professional Phishing Instruction Prompt
         prompt = f"""Analyze the following email and determine if it is Phishing (1) or Legitimate (0).\nProvide ONLY the number 1 or 0 as your response.\n\nEmail:\n{text}\n\nPrediction: {label}"""
-        if tokenizer.eos_token:
-            prompt += tokenizer.eos_token
         formatted_texts.append(prompt)
-    return {"formatted_prompt": formatted_texts}
+    return {"text": formatted_texts} # Rename to 'text' for standard processing
 
 def finetune_model():
     print(f"Initializing {MODEL_ID} (Hybrid Mamba-2 + Transformer)...")
@@ -41,16 +42,22 @@ def finetune_model():
     )
 
     # 3. Load Model
+    print(f"Loading weights for {MODEL_ID} (Using proven debug settings)...")
+    start_time = time.time()
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_ID,
         quantization_config=bnb_config,
-        device_map="auto",
-        trust_remote_code=True
+        device_map={"": 0}, # Explicitly use GPU 0, worked in debug
+        trust_remote_code=True,
+        local_files_only=True # We know it's downloaded now
     )
+    print(f"Model weights loaded in {time.time() - start_time:.2f}s")
+    
+    print("Enabling gradient checkpointing...")
     model.gradient_checkpointing_enable()
 
     # 4. LoRA Config
-    # Targeting common linear layers in Granite-H
+    print("Applying LoRA adapters...")
     lora_config = LoraConfig(
         r=16,
         lora_alpha=16,
@@ -60,30 +67,53 @@ def finetune_model():
         task_type="CAUSAL_LM"
     )
     model = get_peft_model(model, lora_config)
+    print("LoRA adapters applied successfully.")
 
-    # 5. Load and Format Dataset
-    print("Loading dataset...")
+    # 5. Load and Tokenize Dataset
+    print("Loading full dataset...")
     train_df = pd.read_csv("datasets/final/train.csv")
-    train_dataset = Dataset.from_pandas(train_df).map(
-        lambda x: formatting_prompts_func(x, tokenizer), 
-        batched=True
+    dataset = Dataset.from_pandas(train_df)
+    
+    print(f"Phase 1/2: Formatting {len(dataset)} samples...")
+    dataset = dataset.map(
+        formatting_prompts_func,
+        batched=True,
+        batch_size=2000,
+        remove_columns=dataset.column_names
     )
+    
+    print(f"Phase 2/2: Tokenizing {len(dataset)} samples (This handles truncation/padding offline)...")
+    def tokenize_function(examples):
+        return tokenizer(
+            examples["text"],
+            truncation=True,
+            max_length=MAX_SEQ_LENGTH,
+            padding=False # Padding will be handled by data collator
+        )
+    
+    train_dataset = dataset.map(
+        tokenize_function,
+        batched=True,
+        batch_size=2000,
+        remove_columns=["text"],
+        num_proc=1 # Safe for Windows
+    )
+    print("Dataset pre-tokenization complete.")
 
-    # 6. Initialize Trainer
+    print("Initializing SFTTrainer (Pre-tokenized mode)...")
     trainer = SFTTrainer(
         model=model,
         train_dataset=train_dataset,
         processing_class=tokenizer,
         args=SFTConfig(
-            dataset_text_field="formatted_prompt",
             max_length=MAX_SEQ_LENGTH,
             per_device_train_batch_size=2,
             gradient_accumulation_steps=16,
             warmup_steps=100,
             num_train_epochs=1,
             learning_rate=2e-4,
-            bf16=True, # RTX 4090 support
-            logging_steps=50,
+            bf16=True, 
+            logging_steps=20, 
             optim="paged_adamw_8bit",
             weight_decay=0.01,
             lr_scheduler_type="linear",
@@ -93,9 +123,13 @@ def finetune_model():
             save_steps=1000,
             save_total_limit=2,
             remove_unused_columns=False,
+            dataloader_num_workers=0,
+            report_to="none",
+            push_to_hub=False,
             gradient_checkpointing=True,
         ),
     )
+    print("Trainer initialized successfully.")
 
     # 7. Execute Training
     print("Starting training (Hybrid Model Trial/Run)...")

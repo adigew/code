@@ -18,36 +18,34 @@ Email:
 Prediction: """
 
 def evaluate_model():
-    model_id = "unsloth/granite-4.0-350m-GGUF"
+    model_id = "ibm-granite/granite-4.0-350m"
     datasets = {
         "mixed": "datasets/final/test_mixed.csv",
         "turkish": "datasets/final/test_turkish.csv"
     }
     output_dir = "reports/evaluation/decoder_only/base"
-    use_4bit = False
     
-    print(f"Loading {model_id}...")
+    print(f"Loading {model_id} (Standard Transformer - Zero-Shot Baseline)...")
     
     tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
     
-    if use_4bit:
-        print("Applying 4-bit Quantization...")
-        quant_config = BitsAndBytesConfig(
-            load_in_4bit=True,
-            bnb_4bit_compute_dtype=torch.bfloat16,
-            bnb_4bit_use_double_quant=True,
-            bnb_4bit_quant_type="nf4"
-        )
-        model = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=quant_config, device_map="auto", trust_remote_code=True)
-    else:
-        print("Loading in native 16-bit precision...")
-        model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
+    # Using 4-bit for consistency and speed
+    print("Applying 4-bit Quantization...")
+    quant_config = BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_compute_dtype=torch.bfloat16,
+        bnb_4bit_use_double_quant=True,
+        bnb_4bit_quant_type="nf4"
+    )
+    model = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=quant_config, device_map="auto", trust_remote_code=True)
     
     model.eval()
     os.makedirs(output_dir, exist_ok=True)
 
     for ds_name, dataset_path in datasets.items():
-        print(f"\n--- Evaluating on {ds_name} dataset ---")
+        print(f"\n--- Evaluating on {ds_name} dataset (Zero-Shot Baseline) ---")
         start_time = time.time()
         df = pd.read_csv(dataset_path)
         y_true = df['label'].tolist()
@@ -55,7 +53,7 @@ def evaluate_model():
         
         for index, row in tqdm(df.iterrows(), total=len(df)):
             prompt = generate_prompt(row['text'])
-            inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+            inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=768).to(model.device)
             
             with torch.no_grad():
                 outputs = model.generate(**inputs, max_new_tokens=5, pad_token_id=tokenizer.eos_token_id, do_sample=False)
@@ -76,17 +74,28 @@ def evaluate_model():
         y_true_valid = [y_true[i] for i in valid_indices]
         y_pred_valid = [y_pred[i] for i in valid_indices]
         
-        precision, recall, f1, _ = precision_recall_fscore_support(y_true_valid, y_pred_valid, average='binary', zero_division=0)
-        accuracy = accuracy_score(y_true_valid, y_pred_valid)
-        
+        if len(y_true_valid) > 0:
+            precision, recall, f1, _ = precision_recall_fscore_support(y_true_valid, y_pred_valid, average='binary', zero_division=0)
+            accuracy = accuracy_score(y_true_valid, y_pred_valid)
+        else:
+            precision, recall, f1, accuracy = 0, 0, 0, 0
+            
         max_memory_allocated = torch.cuda.max_memory_allocated() / (1024 ** 3) if torch.cuda.is_available() else 0
         
         results = {
             "model_id": model_id,
             "dataset": ds_name,
-            "quantization_4bit": use_4bit,
-            "metrics": {"accuracy": accuracy, "f1_score": f1, "format_errors": len(df) - len(valid_indices)},
-            "performance": {"total_inference_time_sec": end_time - start_time, "max_vram_allocated_gb": max_memory_allocated}
+            "quantization_4bit": True,
+            "metrics": {
+                "accuracy": accuracy, 
+                "f1_score": f1, 
+                "format_errors": len(df) - len(valid_indices),
+                "total_samples": len(df)
+            },
+            "performance": {
+                "total_inference_time_sec": end_time - start_time, 
+                "max_vram_allocated_gb": max_memory_allocated
+            }
         }
         
         out_file = os.path.join(output_dir, f"granite_4_0_350m_zeroshot_{ds_name}.json")
