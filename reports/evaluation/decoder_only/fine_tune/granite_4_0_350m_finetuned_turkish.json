@@ -1,0 +1,17 @@
+{
+    "model_id": "ibm-granite/granite-4.0-350m",
+    "adapter_path": "models_v3/decoder_only/fine_tune/granite_4_0_350m_lora",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9716133668702839,
+        "f1_score": 0.974038777522182,
+        "precision": 0.9906417112299465,
+        "recall": 0.957983193277311,
+        "format_errors": 86,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 950.0724244117737,
+        "max_vram_allocated_gb": 0.6443209648132324
+    }
+}

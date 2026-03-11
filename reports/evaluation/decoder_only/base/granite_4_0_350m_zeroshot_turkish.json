@@ -1,0 +1,15 @@
+{
+    "model_id": "ibm-granite/granite-4.0-350m",
+    "dataset": "turkish",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.45260580622595314,
+        "f1_score": 0.0038192234245703373,
+        "format_errors": 10,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 295.55567622184753,
+        "max_vram_allocated_gb": 0.6482033729553223
+    }
+}
