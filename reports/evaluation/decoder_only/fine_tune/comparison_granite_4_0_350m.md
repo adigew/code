@@ -35,7 +35,24 @@ Granite 350M demonstrates exceptional optimization on the RTX 4090 laptop enviro
 > [!IMPORTANT]
 > **Thesis Insight**: If the priority is **Turkish language performance** and **inference speed**, Granite-4.0-350M is the clear winner. It is ~22% faster than Qwen 0.5B while offering better results on Turkish phishing samples.
 
-## 5. Qualitative Analysis
+## 5. Hybrid (-H) vs. Standard Architecture: Technical Analysis
+
+During the experimentation phase, we encountered a significant performance "wall" with the **Granite-4.0-H (Hybrid)** version. While on paper the Hybrid version is designed to be more efficient, our local Windows environment revealed a critical architectural mismatch.
+
+### The Problem: Mamba-2 & Windows Incompatibility
+- **Triton Dependency**: The Mamba-2 architecture relies on highly optimized "Selective Scan" GPU kernels written in **Triton**.
+- **Windows Limitation**: Currently, Triton does not have native support for Windows. This forced the system to fall back to a **Naive Python Implementation**.
+- **The "Wall"**: Instead of GPU-accelerated state transitions, every sequence was processed using slow Python loops. This caused the estimated training time for the Hybrid model to jump from ~10 hours to **100+ hours**.
+
+### The Solution: Standard Transformer Efficiency
+- **Native CUDA Support**: The standard **Granite-4.0-350M (Transformer)** uses traditional Attention mechanisms that are natively supported by CUDA on Windows.
+- **Flash Attention**: This model can leverage **Flash Attention 2**, which is fully optimized for our RTX 4090 laptop GPU.
+- **Result**: By switching to the standard version, we achieved a **3.14 it/s** throughput, essentially bypassing the "software bottleneck" that paralyzed the hybrid model.
+
+> [!IMPORTANT]
+> **Thesis Recommendation**: When deploying compact models in **Windows-based local environments** (e.g., corporate desktops), researchers should prioritize **pure Transformer architectures** over SSM/Hybrid (Mamba) models until native Windows kernels (Triton) are matured.
+
+## 6. Qualitative Analysis
 - **Base Resilience**: Unlike Qwen and Gemma, which started at ~50% random accuracy, Granite's base model started at **60.7%**, indicating its pre-training data might have included better classification examples.
 - **Resource King**: The 0.64 GB VRAM usage makes it a prime candidate for "on-device AI" or edge deployment scenarios in corporate e-mail gateways.
 

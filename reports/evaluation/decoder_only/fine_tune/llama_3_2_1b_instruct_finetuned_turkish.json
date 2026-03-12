@@ -1,0 +1,17 @@
+{
+    "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "adapter_path": "models_v3/decoder_only/fine_tune/llama_3_2_1b_instruct_lora",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 1.0,
+        "f1_score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "format_errors": 2844,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 675.5315675735474,
+        "max_vram_allocated_gb": 2.2479429244995117
+    }
+}

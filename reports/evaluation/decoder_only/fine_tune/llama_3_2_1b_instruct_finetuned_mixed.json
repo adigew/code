@@ -1,0 +1,17 @@
+{
+    "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "adapter_path": "models_v3/decoder_only/fine_tune/llama_3_2_1b_instruct_lora",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9922104898736368,
+        "f1_score": 0.9912434325744308,
+        "precision": 0.9910505836575876,
+        "recall": 0.9914363565589723,
+        "format_errors": 11563,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 4205.522412776947,
+        "max_vram_allocated_gb": 2.2479429244995117
+    }
+}
