@@ -1,0 +1,14 @@
+{
+    "model_id": "unsloth/Phi-3-mini-4k-instruct",
+    "dataset": "mixed",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.5425542076607126,
+        "f1_score": 0.6888441296861803,
+        "format_errors": 6871
+    },
+    "performance": {
+        "total_inference_time_sec": 6101.869236946106,
+        "max_vram_allocated_gb": 2.5333385467529297
+    }
+}

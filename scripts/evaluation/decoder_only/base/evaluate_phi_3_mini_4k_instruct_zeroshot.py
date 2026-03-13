@@ -17,14 +17,20 @@ Email:
 
 Prediction: """
 
+import argparse
+
 def evaluate_model():
+    parser = argparse.ArgumentParser(description="Evaluate Phi-3 model in zero-shot mode.")
+    parser.add_argument("--limit", type=int, default=None, help="Limit number of samples for testing.")
+    args = parser.parse_args()
+
     model_id = "unsloth/Phi-3-mini-4k-instruct"
     datasets = {
         "mixed": "datasets/final/test_mixed.csv",
         "turkish": "datasets/final/test_turkish.csv"
     }
     output_dir = "reports/evaluation/decoder_only/base"
-    use_4bit = False
+    use_4bit = True
     
     print(f"Loading {model_id}...")
     
@@ -50,12 +56,17 @@ def evaluate_model():
         print(f"\n--- Evaluating on {ds_name} dataset ---")
         start_time = time.time()
         df = pd.read_csv(dataset_path)
+        
+        if args.limit:
+            print(f"Limiting to {args.limit} samples (Smoke Test mode)")
+            df = df.head(args.limit)
+            
         y_true = df['label'].tolist()
         y_pred = []
         
         for index, row in tqdm(df.iterrows(), total=len(df)):
             prompt = generate_prompt(row['text'])
-            inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+            inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=768).to(model.device)
             
             with torch.no_grad():
                 outputs = model.generate(**inputs, max_new_tokens=5, pad_token_id=tokenizer.eos_token_id, do_sample=False)
@@ -76,9 +87,12 @@ def evaluate_model():
         y_true_valid = [y_true[i] for i in valid_indices]
         y_pred_valid = [y_pred[i] for i in valid_indices]
         
-        precision, recall, f1, _ = precision_recall_fscore_support(y_true_valid, y_pred_valid, average='binary', zero_division=0)
-        accuracy = accuracy_score(y_true_valid, y_pred_valid)
-        
+        if len(y_true_valid) > 0:
+            precision, recall, f1, _ = precision_recall_fscore_support(y_true_valid, y_pred_valid, average='binary', zero_division=0)
+            accuracy = accuracy_score(y_true_valid, y_pred_valid)
+        else:
+            precision, recall, f1, accuracy = 0, 0, 0, 0
+            
         max_memory_allocated = torch.cuda.max_memory_allocated() / (1024 ** 3) if torch.cuda.is_available() else 0
         
         results = {
@@ -97,3 +111,4 @@ def evaluate_model():
 
 if __name__ == "__main__":
     evaluate_model()
+
