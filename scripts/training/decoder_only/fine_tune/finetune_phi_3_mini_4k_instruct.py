@@ -31,8 +31,8 @@ def finetune_model():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     
-    # Matching Llama's padding side if applicable (Phi-3 usually handles either, but let's be safe)
-    # tokenizer.padding_side = "right" # Llama script didn't explicitly set this, but SFTTrainer defaults to it for some configs
+    # SFTTrainer recommends right padding for training
+    tokenizer.padding_side = "right"
 
     # 2. 4-Bit Quantization Config
     bnb_config = BitsAndBytesConfig(
@@ -49,7 +49,8 @@ def finetune_model():
         MODEL_ID,
         quantization_config=bnb_config,
         device_map="auto",
-        trust_remote_code=True
+        trust_remote_code=True,
+        attn_implementation="eager" # Required for Phi-3 compatibility on Windows without Flash Attention
     )
     print(f"Model weights loaded in {time.time() - start_time:.2f}s")
     
@@ -70,7 +71,7 @@ def finetune_model():
     model = get_peft_model(model, lora_config)
     print("LoRA adapters applied successfully.")
 
-    # 5. Load and Process Dataset (Standardized Llama Approach)
+    # 5. Load and Process Dataset (Standardized Approach)
     print("Loading full dataset...")
     train_df = pd.read_csv("datasets/final/train.csv")
     dataset = Dataset.from_pandas(train_df)
@@ -108,7 +109,7 @@ def finetune_model():
             save_strategy="steps",
             save_steps=1000,
             save_total_limit=2,
-            remove_unused_columns=False,
+            remove_unused_columns=True, # CRITICAL FIX: Removes raw 'formatted_text' string column to prevent tensor errors
             gradient_checkpointing=True,
         ),
     )

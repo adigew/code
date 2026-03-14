@@ -19,14 +19,14 @@ Email:
 Prediction: """
 
 def evaluate_lora():
-    base_model_id = "unsloth/Phi-3-mini-4k-instruct"
+    base_model_id = "microsoft/Phi-3-mini-4k-instruct"
     lora_weights_dir = "models_v3/decoder_only/fine_tune/phi_3_mini_4k_instruct_lora"
     datasets = {
         "mixed": "datasets/final/test_mixed.csv",
         "turkish": "datasets/final/test_turkish.csv"
     }
     output_dir = "reports/evaluation/decoder_only/fine_tune"
-    use_4bit = False
+    use_4bit = True
     
     print(f"Loading Base Model {base_model_id}...")
     
@@ -40,10 +40,10 @@ def evaluate_lora():
             bnb_4bit_use_double_quant=True,
             bnb_4bit_quant_type="nf4"
         )
-        base_model = AutoModelForCausalLM.from_pretrained(base_model_id, quantization_config=quant_config, device_map="auto", trust_remote_code=True)
+        base_model = AutoModelForCausalLM.from_pretrained(base_model_id, quantization_config=quant_config, device_map="auto", trust_remote_code=True, attn_implementation="eager")
     else:
         print("Loading Base in native 16-bit precision...")
-        base_model = AutoModelForCausalLM.from_pretrained(base_model_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
+        base_model = AutoModelForCausalLM.from_pretrained(base_model_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True, attn_implementation="eager")
     
     print(f"Loading LoRA Adapters from {lora_weights_dir}...")
     model = PeftModel.from_pretrained(base_model, lora_weights_dir)
@@ -60,7 +60,7 @@ def evaluate_lora():
         
         for index, row in tqdm(df.iterrows(), total=len(df)):
             prompt = generate_prompt(row['text'])
-            inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+            inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=768).to(model.device)
             
             with torch.no_grad():
                 outputs = model.generate(**inputs, max_new_tokens=5, pad_token_id=tokenizer.eos_token_id, do_sample=False)
