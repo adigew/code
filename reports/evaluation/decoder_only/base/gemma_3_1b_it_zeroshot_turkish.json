@@ -1,0 +1,14 @@
+{
+    "model_id": "google/gemma-3-1b-it",
+    "dataset": "turkish",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.5455815578064966,
+        "f1_score": 0.7059887005649718,
+        "format_errors": 6
+    },
+    "performance": {
+        "total_inference_time_sec": 703.2847208976746,
+        "max_vram_allocated_gb": 1.8452019691467285
+    }
+}

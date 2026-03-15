@@ -1,0 +1,14 @@
+{
+    "model_id": "google/gemma-3-1b-it",
+    "dataset": "mixed",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.4862841043890866,
+        "f1_score": 0.6506327837442646,
+        "format_errors": 3852
+    },
+    "performance": {
+        "total_inference_time_sec": 4478.679234027863,
+        "max_vram_allocated_gb": 1.8452019691467285
+    }
+}
