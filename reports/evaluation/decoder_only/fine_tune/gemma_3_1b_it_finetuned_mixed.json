@@ -1,0 +1,17 @@
+{
+    "model_id": "google/gemma-3-1b-it",
+    "adapter_path": "models_v3/decoder_only/fine_tune/gemma_3_1b_it_lora",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9862962126345908,
+        "f1_score": 0.9857634543178974,
+        "precision": 0.9860719874804382,
+        "recall": 0.9854551141695339,
+        "format_errors": 4059,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 8365.63661289215,
+        "max_vram_allocated_gb": 1.8333683013916016
+    }
+}
