@@ -24,7 +24,7 @@ def evaluate_model():
         "turkish": "datasets/final/test_turkish.csv"
     }
     output_dir = "reports/evaluation/decoder_only/base"
-    use_4bit = False
+    use_4bit = True
     
     print(f"Loading {model_id}...")
     
@@ -55,7 +55,7 @@ def evaluate_model():
         
         for index, row in tqdm(df.iterrows(), total=len(df)):
             prompt = generate_prompt(row['text'])
-            inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+            inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=768).to(model.device)
             
             with torch.no_grad():
                 outputs = model.generate(**inputs, max_new_tokens=5, pad_token_id=tokenizer.eos_token_id, do_sample=False)

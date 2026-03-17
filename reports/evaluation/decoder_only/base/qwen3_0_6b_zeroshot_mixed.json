@@ -1,0 +1,14 @@
+{
+    "model_id": "Qwen/Qwen3-0.6B",
+    "dataset": "mixed",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.48153132944519217,
+        "f1_score": 0.647340046790764,
+        "format_errors": 3966
+    },
+    "performance": {
+        "total_inference_time_sec": 4747.482704877853,
+        "max_vram_allocated_gb": 1.3875398635864258
+    }
+}
