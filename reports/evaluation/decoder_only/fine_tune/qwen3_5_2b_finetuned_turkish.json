@@ -1,0 +1,17 @@
+{
+    "model_id": "Qwen/Qwen3.5-2B",
+    "adapter_path": "models_v3/decoder_only/fine_tune/qwen3_5_2b_lora",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9878273699741793,
+        "f1_score": 0.9893376413570275,
+        "precision": 0.9941558441558441,
+        "recall": 0.9845659163987138,
+        "format_errors": 158,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 1330.870465517044,
+        "max_vram_allocated_gb": 3.431382179260254
+    }
+}

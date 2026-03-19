@@ -1,0 +1,14 @@
+{
+    "model_id": "Qwen/Qwen3.5-2B",
+    "dataset": "turkish",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.5737762237762237,
+        "f1_score": 0.7105200664925196,
+        "format_errors": 9
+    },
+    "performance": {
+        "total_inference_time_sec": 1160.5439023971558,
+        "max_vram_allocated_gb": 3.431382179260254
+    }
+}

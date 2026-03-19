@@ -18,7 +18,7 @@ Email:
 Prediction: """
 
 def evaluate_model():
-    model_id = "unsloth/Qwen3.5-2B-GGUF"
+    model_id = "Qwen/Qwen3.5-2B"
     datasets = {
         "mixed": "datasets/final/test_mixed.csv",
         "turkish": "datasets/final/test_turkish.csv"

@@ -1,0 +1,17 @@
+{
+    "model_id": "Qwen/Qwen3.5-2B",
+    "adapter_path": "models_v3/decoder_only/fine_tune/qwen3_5_2b_lora",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.988761319534282,
+        "f1_score": 0.9890266045630378,
+        "precision": 0.9892608970309539,
+        "recall": 0.9887924230465667,
+        "format_errors": 4972,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 8628.158025026321,
+        "max_vram_allocated_gb": 3.431382179260254
+    }
+}
