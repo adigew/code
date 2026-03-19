@@ -1,0 +1,14 @@
+{
+    "model_id": "vngrs-ai/Kumru-2B",
+    "dataset": "turkish",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.4741077676696991,
+        "f1_score": 0.1426126640045636,
+        "format_errors": 11
+    },
+    "performance": {
+        "total_inference_time_sec": 428.69292283058167,
+        "max_vram_allocated_gb": 4.328005790710449
+    }
+}

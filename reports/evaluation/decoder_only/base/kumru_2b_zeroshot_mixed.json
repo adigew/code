@@ -1,0 +1,14 @@
+{
+    "model_id": "vngrs-ai/Kumru-2B",
+    "dataset": "mixed",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.5606254806459882,
+        "f1_score": 0.349936788874842,
+        "format_errors": 5637
+    },
+    "performance": {
+        "total_inference_time_sec": 3173.766393184662,
+        "max_vram_allocated_gb": 4.328005790710449
+    }
+}
