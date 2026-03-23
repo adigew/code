@@ -29,6 +29,8 @@ def evaluate_model():
     print(f"Loading {model_id}...")
     
     tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
     
     if use_4bit:
         print("Applying 4-bit Quantization...")
@@ -55,7 +57,7 @@ def evaluate_model():
         
         for index, row in tqdm(df.iterrows(), total=len(df)):
             prompt = generate_prompt(row['text'])
-            inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+            inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=768).to(model.device)
             
             with torch.no_grad():
                 outputs = model.generate(**inputs, max_new_tokens=5, pad_token_id=tokenizer.eos_token_id, do_sample=False)
@@ -76,8 +78,11 @@ def evaluate_model():
         y_true_valid = [y_true[i] for i in valid_indices]
         y_pred_valid = [y_pred[i] for i in valid_indices]
         
-        precision, recall, f1, _ = precision_recall_fscore_support(y_true_valid, y_pred_valid, average='binary', zero_division=0)
-        accuracy = accuracy_score(y_true_valid, y_pred_valid)
+        if len(y_true_valid) > 0:
+            precision, recall, f1, _ = precision_recall_fscore_support(y_true_valid, y_pred_valid, average='binary', zero_division=0)
+            accuracy = accuracy_score(y_true_valid, y_pred_valid)
+        else:
+            precision, recall, f1, accuracy = 0, 0, 0, 0
         
         max_memory_allocated = torch.cuda.max_memory_allocated() / (1024 ** 3) if torch.cuda.is_available() else 0
         

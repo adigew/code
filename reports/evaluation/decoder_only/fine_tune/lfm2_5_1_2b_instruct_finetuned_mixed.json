@@ -1,0 +1,17 @@
+{
+    "model_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+    "adapter_path": "models_v3/decoder_only/fine_tune/lfm2_5_1_2b_instruct_lora",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9678787331949833,
+        "f1_score": 0.9571497351949928,
+        "precision": 0.9711773326819736,
+        "recall": 0.9435215946843853,
+        "format_errors": 6257,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 2448.9315180778503,
+        "max_vram_allocated_gb": 2.165787696838379
+    }
+}
