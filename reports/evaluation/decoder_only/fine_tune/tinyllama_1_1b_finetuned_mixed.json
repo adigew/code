@@ -1,0 +1,17 @@
+{
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "adapter_path": "models_v3/decoder_only/fine_tune/tinyllama_1_1b_lora",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9897721989772199,
+        "f1_score": 0.9892978757904978,
+        "precision": 0.9923552374756018,
+        "recall": 0.9862592951826705,
+        "format_errors": 4434,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 5291.319211483002,
+        "max_vram_allocated_gb": 2.0044264793395996
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "dataset": "mixed",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.590913794887716,
+        "f1_score": 0.479251745488078,
+        "format_errors": 7677
+    },
+    "performance": {
+        "total_inference_time_sec": 3350.0005462169647,
+        "max_vram_allocated_gb": 2.0044264793395996
+    }
+}
