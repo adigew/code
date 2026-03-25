@@ -1,0 +1,14 @@
+{
+    "model_id": "HuggingFaceTB/SmolLM-135M-Instruct",
+    "dataset": "mixed",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.5209688798306812,
+        "f1_score": 0.6615716896494435,
+        "format_errors": 4583
+    },
+    "performance": {
+        "total_inference_time_sec": 4145.903948068619,
+        "max_vram_allocated_gb": 0.2462325096130371
+    }
+}

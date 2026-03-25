@@ -1,0 +1,17 @@
+{
+    "model_id": "HuggingFaceTB/SmolLM-135M-Instruct",
+    "adapter_path": "models_v3/decoder_only/fine_tune/smollm_135m_lora",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9669894030647251,
+        "f1_score": 0.965329489951157,
+        "precision": 0.9711615917512486,
+        "recall": 0.9595670168736071,
+        "format_errors": 4223,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 14500.665809869766,
+        "max_vram_allocated_gb": 0.2462325096130371
+    }
+}
