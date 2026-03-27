@@ -1,0 +1,17 @@
+{
+    "model_id": "dbmdz/distilbert-base-turkish-cased",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/distilberturk",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9843150923666782,
+        "f1_score": 0.9854416046586865,
+        "precision": 0.9980340760157274,
+        "recall": 0.9731629392971246,
+        "format_errors": 0,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 9.080639362335205,
+        "max_vram_allocated_gb": 0.27906227111816406
+    }
+}

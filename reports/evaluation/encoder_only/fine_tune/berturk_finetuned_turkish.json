@@ -1,0 +1,17 @@
+{
+    "model_id": "dbmdz/bert-base-turkish-cased",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/berturk",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9898919484140816,
+        "f1_score": 0.9906961822264998,
+        "precision": 0.9948453608247423,
+        "recall": 0.9865814696485623,
+        "format_errors": 0,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 15.774601697921753,
+        "max_vram_allocated_gb": 0.4375019073486328
+    }
+}
