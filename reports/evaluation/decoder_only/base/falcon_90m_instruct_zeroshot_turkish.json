@@ -1,0 +1,14 @@
+{
+    "model_id": "tiiuae/Falcon-H1-Tiny-90M-Instruct",
+    "dataset": "turkish",
+    "quantization_4bit": true,
+    "metrics": {
+        "accuracy": 0.5547520661157025,
+        "f1_score": 0.7105439892545332,
+        "format_errors": 933
+    },
+    "performance": {
+        "total_inference_time_sec": 1007.8633399009705,
+        "max_vram_allocated_gb": 0.9883542060852051
+    }
+}

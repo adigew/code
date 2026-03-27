@@ -1,0 +1,17 @@
+{
+    "model_id": "tiiuae/Falcon-H1-Tiny-90M-Instruct",
+    "adapter_path": "models_v3/decoder_only/fine_tune/falcon_90m_lora",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9784791965566715,
+        "f1_score": 0.9846048580225796,
+        "precision": 0.9900240798073615,
+        "recall": 0.9792446410343655,
+        "format_errors": 13158,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 11863.352184534073,
+        "max_vram_allocated_gb": 1.0033717155456543
+    }
+}
