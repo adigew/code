@@ -1,0 +1,17 @@
+{
+    "model_id": "microsoft/mdeberta-v3-base",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/mdeberta",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.4726643598615917,
+        "f1_score": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "format_errors": 0,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 273.6660475730896,
+        "max_vram_allocated_gb": 0.5786185264587402
+    }
+}

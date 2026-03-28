@@ -1,0 +1,17 @@
+{
+    "model_id": "xlm-roberta-base",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/xlm_roberta",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9878006273963054,
+        "f1_score": 0.9887205929745407,
+        "precision": 0.9973992197659298,
+        "recall": 0.9801916932907349,
+        "format_errors": 0,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 17.18333411216736,
+        "max_vram_allocated_gb": 1.0605430603027344
+    }
+}

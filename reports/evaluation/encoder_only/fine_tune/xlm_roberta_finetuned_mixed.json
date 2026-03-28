@@ -1,0 +1,17 @@
+{
+    "model_id": "xlm-roberta-base",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/xlm_roberta",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9916378316032295,
+        "f1_score": 0.9920325292598494,
+        "precision": 0.9969077857537272,
+        "recall": 0.9872047244094488,
+        "format_errors": 0,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 177.87378215789795,
+        "max_vram_allocated_gb": 1.0605430603027344
+    }
+}

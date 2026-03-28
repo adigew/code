@@ -82,12 +82,14 @@ def finetune_encoder():
         per_device_eval_batch_size=16,
         num_train_epochs=1, # Matched to 1 Epoch for fair generative comparison
         weight_decay=0.01,
+        warmup_ratio=0.1, # CRITICAL FOR DeBERTa: Prevents NaN gradient explosion at initial steps
         eval_strategy="epoch",
         save_strategy="epoch",
         load_best_model_at_end=True,
         metric_for_best_model="f1",
         seed=3407,
-        fp16=True if torch.cuda.is_available() else False, # Mixed precision for speed
+        fp16=False, # mDeBERTa mathematically crashes in FP16 mixed precision. Enforcing FP32 natively.
+        bf16=False,
     )
 
     trainer = Trainer(
