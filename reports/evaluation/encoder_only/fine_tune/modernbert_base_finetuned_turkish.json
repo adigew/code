@@ -1,0 +1,17 @@
+{
+    "model_id": "answerdotai/ModernBERT-base",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/modernbert_base",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9836179853607528,
+        "f1_score": 0.9848240232483048,
+        "precision": 0.9954308093994778,
+        "recall": 0.9744408945686901,
+        "format_errors": 0,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 45.058085441589355,
+        "max_vram_allocated_gb": 0.5829153060913086
+    }
+}
