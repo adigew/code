@@ -1,0 +1,17 @@
+{
+    "model_id": "SindBERT/SindBERT_large",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/sindbert_large",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9895433949111189,
+        "f1_score": 0.9903474903474904,
+        "precision": 0.9974076474400518,
+        "recall": 0.9833865814696485,
+        "format_errors": 0,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 35.473480224609375,
+        "max_vram_allocated_gb": 1.3607311248779297
+    }
+}

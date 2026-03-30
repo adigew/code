@@ -1,0 +1,86 @@
+import os
+import time
+import json
+import torch
+import pandas as pd
+from tqdm import tqdm
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support
+os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
+
+def evaluate_encoder():
+    model_id = "SindBERT/SindBERT_large"
+    tuned_model_path = "models_v3/encoder_only/fine_tune/sindbert_large"
+    datasets = {
+        "mixed": "datasets/final/test_mixed.csv",
+        "turkish": "datasets/final/test_turkish.csv"
+    }
+    output_dir = "reports/evaluation/encoder_only/fine_tune"
+    
+    print(f"Loading Fine-Tuned Sequence Classification {model_id} from {tuned_model_path}...")
+    
+    tokenizer = AutoTokenizer.from_pretrained(tuned_model_path)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        tuned_model_path,
+        trust_remote_code=True,
+        device_map="auto"
+    )
+    
+    model.eval()
+    os.makedirs(output_dir, exist_ok=True)
+
+    for ds_name, dataset_path in datasets.items():
+        print(f"\n--- Evaluating on {ds_name} dataset (Fine-tuned SindBERT-Large) ---")
+        start_time = time.time()
+        df = pd.read_csv(dataset_path)
+        y_true = df['label'].tolist()
+        y_pred = []
+        
+        for index, row in tqdm(df.iterrows(), total=len(df)):
+            inputs = tokenizer(
+                row['text'], 
+                return_tensors="pt", 
+                truncation=True, 
+                max_length=512
+            ).to(model.device)
+            
+            with torch.no_grad():
+                outputs = model(**inputs)
+                
+            logits = outputs.logits
+            pred = torch.argmax(logits, dim=-1).item()
+            y_pred.append(pred)
+
+        end_time = time.time()
+        
+        precision, recall, f1, _ = precision_recall_fscore_support(y_true, y_pred, average='binary', zero_division=0)
+        accuracy = accuracy_score(y_true, y_pred)
+            
+        max_memory_allocated = torch.cuda.max_memory_allocated() / (1024 ** 3) if torch.cuda.is_available() else 0
+        
+        results = {
+            "model_id": model_id,
+            "tuned_model_path": tuned_model_path,
+            "dataset": ds_name,
+            "metrics": {
+                "accuracy": accuracy, 
+                "f1_score": f1, 
+                "precision": precision,
+                "recall": recall,
+                "format_errors": 0,
+                "total_samples": len(df)
+            },
+            "performance": {
+                "total_inference_time_sec": end_time - start_time, 
+                "max_vram_allocated_gb": max_memory_allocated
+            }
+        }
+        
+        out_file = os.path.join(output_dir, f"sindbert_large_finetuned_{ds_name}.json")
+        with open(out_file, "w") as f:
+            json.dump(results, f, indent=4)
+            
+        print(f"F1 Score ({ds_name}): {f1:.4f} | Accuracy: {accuracy:.4f} | VRAM: {max_memory_allocated:.2f} GB")
+
+if __name__ == "__main__":
+    evaluate_encoder()

@@ -1,0 +1,17 @@
+{
+    "model_id": "SindBERT/SindBERT_large",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/sindbert_large",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9915801614763552,
+        "f1_score": 0.9919956140350877,
+        "precision": 0.9946130167106421,
+        "recall": 0.9893919510061242,
+        "format_errors": 0,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 474.20183873176575,
+        "max_vram_allocated_gb": 1.3607311248779297
+    }
+}
