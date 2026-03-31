@@ -1,0 +1,17 @@
+{
+    "model_id": "jhu-clsp/mmBERT-small",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/mmbert_small",
+    "dataset": "mixed",
+    "metrics": {
+        "accuracy": 0.9932525951557093,
+        "f1_score": 0.9935985117907753,
+        "precision": 0.9941968684988504,
+        "recall": 0.9930008748906387,
+        "format_errors": 0,
+        "total_samples": 17340
+    },
+    "performance": {
+        "total_inference_time_sec": 281.0310628414154,
+        "max_vram_allocated_gb": 0.5450658798217773
+    }
+}

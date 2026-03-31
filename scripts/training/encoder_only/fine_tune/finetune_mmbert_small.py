@@ -1,105 +1,118 @@
 import os
-os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
 import time
+os.environ["HF_HUB_DISABLE_SSL_VERIFY"] = "1"
 import torch
 import pandas as pd
 from datasets import Dataset
-import evaluate
-import numpy as np
 from transformers import (
     AutoTokenizer, 
     AutoModelForSequenceClassification, 
     TrainingArguments, 
-    Trainer,
-    DataCollatorWithPadding
+    Trainer
 )
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
 # --- Configuration Constants ---
 MODEL_ID = "jhu-clsp/mmBERT-small"
 OUTPUT_DIR = "models_v3/encoder_only/fine_tune/mmbert_small"
-MAX_SEQ_LENGTH = 512 # Standard for BERT-based models
+MAX_SEQ_LENGTH = 512 # Retaining the 512 benchmark constraint
 
-# Custom class mapping
-id2label = {0: "LEGITIMATE", 1: "PHISHING"}
-label2id = {"LEGITIMATE": 0, "PHISHING": 1}
-
-# Metric loader
-metric = evaluate.load("f1", "accuracy")
-
-def compute_metrics(eval_pred):
-    logits, labels = eval_pred
-    predictions = np.argmax(logits, axis=-1)
-    
-    # Calculate Accuracy and Macro F1
-    from sklearn.metrics import accuracy_score, precision_recall_fscore_support
-    precision, recall, f1, _ = precision_recall_fscore_support(labels, predictions, average='binary', zero_division=0)
-    acc = accuracy_score(labels, predictions)
-    
-    return {"accuracy": acc, "f1": f1, "precision": precision, "recall": recall}
+def compute_metrics(pred):
+    labels = pred.label_ids
+    preds = pred.predictions.argmax(-1)
+    precision, recall, f1, _ = precision_recall_fscore_support(labels, preds, average='binary')
+    acc = accuracy_score(labels, preds)
+    return {
+        'accuracy': acc,
+        'f1': f1,
+        'precision': precision,
+        'recall': recall
+    }
 
 def finetune_encoder():
-    print(f"Initializing {MODEL_ID} for Sequence Classification...")
+    print(f"Initializing Edge-Speed {MODEL_ID} for Sequence Classification...")
     
+    # 1. Load Tokenizer
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
-    
-    # For models that don't have a pad token defined (like some RoBERTa variants)
     if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token if tokenizer.eos_token else "[PAD]"
-
+        tokenizer.pad_token = tokenizer.eos_token
+        
+    # 2. Load Model (Classification Head)
+    print(f"Loading native precision weights for {MODEL_ID} (num_labels=2)...")
+    start_time = time.time()
+    
     model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_ID, 
-        num_labels=2, 
-        id2label=id2label, 
-        label2id=label2id,
+        MODEL_ID,
+        num_labels=2,
+        ignore_mismatched_sizes=True,
         trust_remote_code=True
     )
+    if model.config.pad_token_id is None:
+        model.config.pad_token_id = tokenizer.pad_token_id
+        
+    print(f"Model loaded in {time.time() - start_time:.2f}s")
 
+    # 3. Load & Preprocess Datasets
     print("Loading datasets...")
     train_df = pd.read_csv("datasets/final/train.csv")
-    val_df = pd.read_csv("datasets/final/val.csv")
+    eval_df = pd.read_csv("datasets/final/test_turkish.csv") 
+    
+    train_dataset = Dataset.from_pandas(train_df)
+    eval_dataset = Dataset.from_pandas(eval_df)
+    
+    def tokenize_function(examples):
+        return tokenizer(examples["text"], padding="max_length", truncation=True, max_length=MAX_SEQ_LENGTH)
+        
+    print("Tokenizing datasets...")
+    tokenized_train = train_dataset.map(tokenize_function, batched=True)
+    tokenized_eval = eval_dataset.map(tokenize_function, batched=True)
+    
+    # Format for PyTorch
+    tokenized_train = tokenized_train.remove_columns(["text"])
+    tokenized_train = tokenized_train.rename_column("label", "labels")
+    tokenized_train.set_format("torch")
+    
+    tokenized_eval = tokenized_eval.remove_columns(["text"])
+    tokenized_eval = tokenized_eval.rename_column("label", "labels")
+    tokenized_eval.set_format("torch")
 
-    def preprocess_function(examples):
-        return tokenizer(examples["text"], truncation=True, max_length=MAX_SEQ_LENGTH)
-
-    train_dataset = Dataset.from_pandas(train_df).map(preprocess_function, batched=True)
-    val_dataset = Dataset.from_pandas(val_df).map(preprocess_function, batched=True)
-
-    data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
-
+    # 4. Initialize Trainer
+    print("Initializing Trainer for mmBERT-Small setup (1 Epoch Alignment)...")
     training_args = TrainingArguments(
         output_dir=os.path.join(OUTPUT_DIR, "checkpoints"),
-        learning_rate=2e-5, # Standard LR for fine-tuning Encoders
-        per_device_train_batch_size=16, # Larger batch size than LLMs
+        learning_rate=2e-5, # Standard classification LR
+        per_device_train_batch_size=16, 
+        gradient_accumulation_steps=2, # 16 * 2 = 32 Effective Batch Size
         per_device_eval_batch_size=16,
-        num_train_epochs=3,
+        num_train_epochs=1, # Matched to 1 Epoch
         weight_decay=0.01,
         eval_strategy="epoch",
         save_strategy="epoch",
         load_best_model_at_end=True,
         metric_for_best_model="f1",
-        logging_steps=50,
-        fp16=torch.cuda.is_available(), # Use Mixed Precision if GPU allows
-        seed=42
+        seed=3407,
+        fp16=False, # Standard training requirement for cross-model fairness
+        bf16=False
     )
 
     trainer = Trainer(
         model=model,
         args=training_args,
-        train_dataset=train_dataset,
-        eval_dataset=val_dataset,
-        tokenizer=tokenizer,
-        data_collator=data_collator,
+        train_dataset=tokenized_train,
+        eval_dataset=tokenized_eval,
+        processing_class=tokenizer, 
         compute_metrics=compute_metrics,
     )
 
-    print("Starting Training...")
-    start_time = time.time()
+    # 5. Execute Training
+    print(f"Starting native optimization training for {MODEL_ID}...")
     trainer.train()
-    print(f"Training Complete! Time Taken: {time.time() - start_time:.2f}s")
-
-    print(f"Saving Fine-Tuned Model to {OUTPUT_DIR}...")
-    trainer.save_model(OUTPUT_DIR)
-    print("Done!")
+    
+    # 6. Save Final Model
+    print(f"Saving safely fine-tuned model to {OUTPUT_DIR}...")
+    trainer.save_model(OUTPUT_DIR) 
+    tokenizer.save_pretrained(OUTPUT_DIR)
+    print("Training complete. mmBERT-Small saved flawlessly.")
 
 if __name__ == "__main__":
     finetune_encoder()

@@ -1,0 +1,17 @@
+{
+    "model_id": "jhu-clsp/mmBERT-small",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/mmbert_small",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9916347159288951,
+        "f1_score": 0.9923027581783195,
+        "precision": 0.9961365099806826,
+        "recall": 0.9884984025559106,
+        "format_errors": 0,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 47.26646280288696,
+        "max_vram_allocated_gb": 0.5450658798217773
+    }
+}
