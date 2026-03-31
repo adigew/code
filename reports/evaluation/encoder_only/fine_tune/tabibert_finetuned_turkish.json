@@ -1,0 +1,17 @@
+{
+    "model_id": "boun-tabilab/TabiBERT",
+    "tuned_model_path": "models_v3/encoder_only/fine_tune/tabibert",
+    "dataset": "turkish",
+    "metrics": {
+        "accuracy": 0.9909376089229697,
+        "f1_score": 0.9916613213598461,
+        "precision": 0.995492594977463,
+        "recall": 0.9878594249201278,
+        "format_errors": 0,
+        "total_samples": 2869
+    },
+    "performance": {
+        "total_inference_time_sec": 51.51400876045227,
+        "max_vram_allocated_gb": 0.5821828842163086
+    }
+}
