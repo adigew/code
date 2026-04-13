@@ -21,3 +21,5 @@ streamlit
 python-dotenv
 requests
 joblib
+openpyxl
+tabulate

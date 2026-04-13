@@ -91,6 +91,10 @@ To run the detection interface:
 streamlit run scripts/inference/app.py
 ```
 
+## 🏆 Experimental Results
+
+All experimental results, exact metrics (Accuracy, F1-Score), inference latencies, VRAM utilization, and qualitative observations for each of the 26 evaluated models have been comprehensively documented and categorized in [`models.md`](models.md). Please refer to this file for the complete summary of the thesis findings.
+
 ## 📊 Dataset Statistics
 
 *   **Total Samples:** 173,394
