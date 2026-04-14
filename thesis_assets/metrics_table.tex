@@ -1,0 +1,111 @@
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Model & Dataset & Acc. & F1-Score & Fmt. Err. & VRAM (GB) & Latency (s) \\
+\hline
+TinyLlama-1.1B-Chat-v1.0 & Turkish & \textbf{0.6385} & \textbf{0.7183} & 808 & 2.00 & 498.0 \\
+SmolLM-135M-Instruct & Turkish & 0.5711 & 0.7170 & 13 & \textbf{0.25} & 700.0 \\
+Falcon-H1-Tiny-90M-Instruct & Turkish & 0.5548 & 0.7105 & 933 & 0.99 & 1007.9 \\
+Qwen3.5-2B & Turkish & 0.5738 & 0.7105 & 9 & 3.43 & 1160.5 \\
+Phi-3-mini-4k-instruct & Turkish & 0.5509 & 0.7091 & 23 & 2.53 & 916.7 \\
+Qwen3-0.6B & Turkish & 0.5506 & 0.7088 & 21 & 1.39 & 761.8 \\
+gemma-3-1b-it & Turkish & 0.5456 & 0.7060 & \textbf{6} & 1.85 & 703.3 \\
+Phi-3-mini-4k-instruct & Mixed & 0.5426 & 0.6888 & 6871 & 2.53 & 6101.9 \\
+gemma-3-270m-it & Turkish & 0.5279 & 0.6835 & 58 & 22.63 & 1078.6 \\
+Falcon-H1-Tiny-90M-Instruct & Mixed & 0.5134 & 0.6681 & 8502 & 0.99 & 7987.3 \\
+SmolLM-135M-Instruct & Mixed & 0.5210 & 0.6616 & 4583 & \textbf{0.25} & 4145.9 \\
+gemma-3-1b-it & Mixed & 0.4863 & 0.6506 & 3852 & 1.85 & 4478.7 \\
+Qwen3-0.6B & Mixed & 0.4815 & 0.6473 & 3966 & 1.39 & 4747.5 \\
+gemma-3-270m-it & Mixed & 0.5069 & 0.6453 & 721 & 22.63 & 10200.6 \\
+Qwen3.5-2B & Mixed & 0.5319 & 0.6219 & 3906 & 3.43 & 7418.0 \\
+TinyLlama-1.1B-Chat-v1.0 & Mixed & 0.5909 & 0.4793 & 7677 & 2.00 & 3350.0 \\
+granite-4.0-350m & Mixed & 0.6076 & 0.4043 & 3753 & 0.65 & 2316.5 \\
+Kumru-2B & Mixed & 0.5606 & 0.3499 & 5637 & 4.33 & 3173.8 \\
+LFM2.5-1.2B-Instruct & Mixed & 0.5638 & 0.2943 & 3971 & 2.14 & 1516.2 \\
+Kumru-2B & Turkish & 0.4741 & 0.1426 & 11 & 4.33 & 428.7 \\
+granite-4.0-h-350m & Mixed & 0.5211 & 0.0615 & 3756 & 6.13 & 14440.6 \\
+Llama-3.2-1B-Instruct & Mixed & 0.4812 & 0.0580 & 4012 & 2.23 & 3022.9 \\
+LFM2.5-1.2B-Instruct & Turkish & 0.4549 & 0.0335 & 11 & 2.14 & \textbf{166.7} \\
+granite-4.0-h-350m & Turkish & 0.4554 & 0.0051 & 10 & 6.13 & 1714.6 \\
+Qwen2.5-0.5B-Instruct & Mixed & 0.5179 & 0.0040 & 3931 & 0.91 & 3750.5 \\
+granite-4.0-350m & Turkish & 0.4526 & 0.0038 & 10 & 0.65 & 295.6 \\
+Llama-3.2-1B-Instruct & Turkish & 0.4440 & 0.0013 & 13 & 2.23 & 414.5 \\
+Qwen2.5-0.5B-Instruct & Turkish & 0.4540 & 0.0000 & 10 & 0.91 & 606.6 \\
+\hline
+\end{tabular}}
+\caption{Generative Models: Zero-Shot (Base) Performance}
+\label{tab:decoder_base}
+\end{table}
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Model & Dataset & Acc. & F1-Score & Fmt. Err. & VRAM (GB) & Latency (s) \\
+\hline
+Llama-3.2-1B-Instruct & Turkish & \textbf{1.0000} & \textbf{1.0000} & 2844 & 2.25 & 675.5 \\
+Llama-3.2-1B-Instruct & Mixed & 0.9922 & 0.9912 & 11563 & 2.25 & 4205.5 \\
+Qwen3.5-2B & Turkish & 0.9878 & 0.9893 & 158 & 3.43 & 1330.9 \\
+TinyLlama-1.1B-Chat-v1.0 & Mixed & 0.9898 & 0.9893 & 4434 & 2.00 & 5291.3 \\
+Qwen3.5-2B & Mixed & 0.9888 & 0.9890 & 4972 & 3.43 & 8628.2 \\
+gemma-3-1b-it & Turkish & 0.9870 & 0.9881 & 17 & 1.83 & 1287.0 \\
+TinyLlama-1.1B-Chat-v1.0 & Turkish & 0.9853 & 0.9864 & 12 & 2.00 & 872.2 \\
+Kumru-2B & Mixed & 0.9865 & 0.9859 & 5354 & 4.37 & 5121.4 \\
+gemma-3-1b-it & Mixed & 0.9863 & 0.9858 & 4059 & 1.83 & 8365.6 \\
+Qwen3-0.6B & Turkish & 0.9875 & 0.9852 & 714 & 1.36 & 2310.8 \\
+Kumru-2B & Turkish & 0.9839 & 0.9851 & 7 & 4.37 & 723.7 \\
+Falcon-H1-Tiny-90M-Instruct & Mixed & 0.9785 & 0.9846 & 13158 & 1.00 & 11863.4 \\
+Phi-3-mini-4k-instruct & Mixed & 0.9843 & 0.9836 & 4416 & 2.93 & 7120.6 \\
+Qwen3-0.6B & Mixed & 0.9855 & 0.9813 & 12858 & 1.36 & 10780.1 \\
+Falcon-H1-Tiny-90M-Instruct & Turkish & 0.9743 & 0.9786 & 382 & 1.00 & 1412.0 \\
+Phi-3-mini-4k-instruct & Turkish & 0.9755 & 0.9773 & 12 & 2.93 & 1058.5 \\
+granite-4.0-350m & Mixed & 0.9790 & 0.9761 & 5331 & 0.64 & 5527.0 \\
+Qwen2.5-0.5B-Instruct & Mixed & 0.9866 & 0.9746 & 12949 & 0.90 & 7053.6 \\
+granite-4.0-350m & Turkish & 0.9716 & 0.9740 & 86 & 0.64 & 950.1 \\
+gemma-3-270m-it & Turkish & 0.9655 & 0.9679 & \textbf{0} & 22.50 & 878.1 \\
+Qwen2.5-0.5B-Instruct & Turkish & 0.9619 & 0.9662 & 1925 & 0.90 & 1045.2 \\
+SmolLM-135M-Instruct & Mixed & 0.9670 & 0.9653 & 4223 & \textbf{0.25} & 14500.7 \\
+gemma-3-270m-it & Mixed & 0.9589 & 0.9607 & 14 & 22.50 & 10493.6 \\
+SmolLM-135M-Instruct & Turkish & 0.9566 & 0.9600 & 13 & \textbf{0.25} & 1114.2 \\
+LFM2.5-1.2B-Instruct & Mixed & 0.9679 & 0.9571 & 6257 & 2.17 & 2448.9 \\
+LFM2.5-1.2B-Instruct & Turkish & 0.9508 & 0.9356 & 735 & 2.17 & \textbf{385.9} \\
+\hline
+\end{tabular}}
+\caption{Generative Models: LoRA Fine-Tuned Performance}
+\label{tab:decoder_ft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Model & Dataset & Acc. & F1-Score & Fmt. Err. & VRAM (GB) & Latency (s) \\
+\hline
+mmBERT-base & Mixed & \textbf{0.9949} & \textbf{0.9951} & \textbf{0} & 1.17 & 299.9 \\
+ModernBERT-large & Mixed & 0.9936 & 0.9939 & \textbf{0} & 1.51 & 593.8 \\
+mmBERT-base & Turkish & 0.9934 & 0.9939 & \textbf{0} & 1.17 & 45.0 \\
+mmBERT-small & Mixed & 0.9933 & 0.9936 & \textbf{0} & 0.55 & 281.0 \\
+ModernBERT-base & Mixed & 0.9926 & 0.9930 & \textbf{0} & 0.58 & 305.8 \\
+mmBERT-small & Turkish & 0.9916 & 0.9923 & \textbf{0} & 0.55 & 47.3 \\
+SindBERT\_base & Mixed & 0.9918 & 0.9922 & \textbf{0} & 0.49 & 183.4 \\
+xlm-roberta-base & Mixed & 0.9916 & 0.9920 & \textbf{0} & 1.06 & 177.9 \\
+SindBERT\_large & Mixed & 0.9916 & 0.9920 & \textbf{0} & 1.36 & 474.2 \\
+TabiBERT & Turkish & 0.9909 & 0.9917 & \textbf{0} & 0.58 & 51.5 \\
+SindBERT\_base & Turkish & 0.9902 & 0.9910 & \textbf{0} & 0.49 & 17.0 \\
+TabiBERT & Mixed & 0.9904 & 0.9909 & \textbf{0} & 0.58 & 329.3 \\
+bert-base-turkish-cased & Turkish & 0.9899 & 0.9907 & \textbf{0} & 0.44 & 15.8 \\
+SindBERT\_large & Turkish & 0.9895 & 0.9903 & \textbf{0} & 1.36 & 35.5 \\
+bert-base-turkish-cased & Mixed & 0.9887 & 0.9892 & \textbf{0} & 0.44 & 174.6 \\
+xlm-roberta-base & Turkish & 0.9878 & 0.9887 & \textbf{0} & 1.06 & 17.2 \\
+ModernBERT-large & Turkish & 0.9868 & 0.9878 & \textbf{0} & 1.51 & 78.9 \\
+distilbert-base-turkish-cased & Turkish & 0.9843 & 0.9854 & \textbf{0} & \textbf{0.28} & \textbf{9.1} \\
+ModernBERT-base & Turkish & 0.9836 & 0.9848 & \textbf{0} & 0.58 & 45.1 \\
+distilbert-base-turkish-cased & Mixed & 0.9573 & 0.9580 & \textbf{0} & \textbf{0.28} & 99.3 \\
+mdeberta-v3-base & Mixed & 0.4727 & 0.0000 & \textbf{0} & 0.58 & 273.7 \\
+mdeberta-v3-base & Turkish & 0.4545 & 0.0000 & \textbf{0} & 0.58 & 45.5 \\
+\hline
+\end{tabular}}
+\caption{Encoder-Only Sequence Classification Models Performance}
+\label{tab:encoder_all}
+\end{table}
