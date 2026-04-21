@@ -221,12 +221,14 @@ In stark contrast, the \textit{Encoder-Only} architectures, particularly \textit
 \label{Section4.5}
 To investigate the ``Black Box'' nature of deep learning in cybersecurity, this thesis establishes a dual-layer interpretability framework. While standard detectors only provide a binary output, we evaluate the synergy between \textbf{Visual Feature Importance} (via mmBERT self-attention) and \textbf{Logical Causality Rationale} (via Llama-3.2 chain-of-thought generation).
 
+A necessary methodological adjustment was engineered when extracting decoder-based attention matrices for the Turkish dataset. Because the Llama-3.2 architecture utilizes a Byte-Level Byte-Pair Encoding (BPE) tokenizer, inherent multibyte Turkish characters (e.g., \textit{ı, ş, ğ}) are frequently fragmented into abstracted byte representations during processing. Direct decoding of these raw fragments causes severe UTF-8 formatting artifacts (mojibake) on graphical projections. To ensure the interpretability arrays remained academically verifiable and accurately reflected human-readable Turkish context, a customized artifact normalization pipeline—syndicating broken BPE arrays back into intact Turkish glyphs—was developed specifically for the heatmap generation script.
+
 \subsection{mmBERT Visual Attention: The Intuition Layer}
 The Encoder-Only architectures (mmBERT) provide an ``Intuition Layer'' through bidirectional self-attention heatmaps. Figure \ref{fig:xai_academic} illustrates how the model processes a legitimate academic communication. 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/phishing_interpretability_final_1.png}
+    \includegraphics[width=0.85\textwidth]{figures/phishing_interpretability_final_1.png}
     \caption{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training sub-domain, while the Decoder Rationale provides a logical grounding in Turkish.}
     \label{fig:xai_academic}
 \end{figure}
@@ -238,7 +240,7 @@ Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/phishing_interpretability_final_3.png}
+    \includegraphics[width=0.85\textwidth]{figures/phishing_interpretability_final_3.png}
     \caption{Adversarial Analysis (Phishing): The model isolates the sahte aciliyet (fake urgency) and rastgele karakterli (random character) link as the primary risk factors in the Turkish rationale.}
     \label{fig:xai_phish}
 \end{figure}
@@ -250,7 +252,7 @@ A critical qualitative finding derived from this interpretability layer is the \
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/phishing_interpretability_final_5.png}
+    \includegraphics[width=0.85\textwidth]{figures/phishing_interpretability_final_5.png}
     \caption{Model Bias Analysis: Evidence of Link Sensitivity Bias. The model flags a transaction confirmation as phishing primarily due to the presence of an internal link, highlighting a priority for future work in context-aware link verification.}
     \label{fig:xai_bias}
 \end{figure}
