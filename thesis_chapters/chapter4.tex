@@ -51,6 +51,13 @@ A critical observation derived directly from the latency metrics is the exponent
     \label{fig:latency_f1}
 \end{figure}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/vram_vs_latency_zone.png}
+    \caption{Hardware Economics: Deployment Threshold Zoning. This topological scatter plot highlights a critical boundary for real-time edge security. The shaded quadrant defines the absolute operational limits for IoT/SOC nodes (Sub-1.6GB VRAM, Sub-600s latency). Encoder architectures are natively bounded precisely within this safe deployment zone, whereas Decoders demonstrate extreme temporal drag across the vast inference scale.}
+    \label{fig:vram_vs_latency}
+\end{figure}
+
 \usepackage{multirow}
 \usepackage{float}
 
