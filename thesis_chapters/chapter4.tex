@@ -53,13 +53,14 @@ A critical observation derived directly from the latency metrics is the exponent
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/vram_vs_latency_zone.png}
+    \includegraphics[width=\textwidth]{figures/vram_vs_latency_zone.png}
     \caption{Hardware Economics: Deployment Threshold Zoning. This topological scatter plot highlights a critical boundary for real-time edge security. The shaded quadrant defines the absolute operational limits for IoT/SOC nodes (Sub-1.6GB VRAM, Sub-600s latency). Encoder architectures are natively bounded precisely within this safe deployment zone, whereas Decoders demonstrate extreme temporal drag across the vast inference scale.}
     \label{fig:vram_vs_latency}
 \end{figure}
 
-\usepackage{multirow}
-\usepackage{float}
+As illustrated in Figure \ref{fig:vram_vs_latency}, the hardware economics of the tested architectures reveal a stark dichotomy between the Generative (Decoder-Only) and Classification (Encoder-Only) paradigms. To contextualize the real-time operational constraints of a Security Operations Center (SOC) or an edge-deployed analytical gateway, an \textit{Optimal Deployment Threshold Zone} was empirically defined at sub-1.6GB Maximum VRAM allocation and sub-600s inference latency. 
+
+The topological scatter distribution dynamically demonstrates that all evaluated Encoder models, including the cutting-edge \textit{ModernBERT} and the Turkish-specialized \textit{TabiBERT}, natively cluster within this high-efficiency boundary. In profound contrast, while hyper-compact models like \textit{SmolLM-135M} maintain relatively low memory footprints, they suffer from extreme inference drag, pushing the temporal axis to unsustainable lengths. Conversely, advanced generative Decoders like \textit{Llama-3.2} and \textit{Qwen-2.5} expand significantly across both the temporal Y-axis and VRAM X-axis simultaneously. This graphical evidence substantially bolsters the core thesis hypothesis: for real-time Turkish phishing detection where processing throughput dictates security outcomes, Encoder architectures remain strictly superior in deployment logistics without sacrificing classification accuracy.
 
 
 \begin{table}[H]
