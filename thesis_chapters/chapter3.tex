@@ -182,6 +182,8 @@ While the Encoders naturally map inputs to binary logits, the Decoder-only LLMs 
 
 A deterministic, zero-shot structured template was designed for every training row and inference request:
 
+\vspace{1em}
+\noindent\begin{minipage}{\linewidth}
 \begin{verbatim}
 Analyze the following email and determine if it is Phishing (1) 
 or Legitimate (0). Provide ONLY the number 1 or 0 as your response.
@@ -191,6 +193,8 @@ Email:
 
 Prediction: {label}
 \end{verbatim}
+\end{minipage}
+\vspace{1em}
 
 During inference, models were constrained to output a maximum of exactly 5 new tokens (\texttt{max\_new\_tokens=5}) with temperature sampling disabled (\texttt{do\_sample=False}). This strict formatting forces the billion-parameter engines to collapse their complex textual understandings into a programmatic classification framework, allowing a direct mathematical comparison against the Encoder architectures.
 
