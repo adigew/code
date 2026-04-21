@@ -1,0 +1,57 @@
+% CHAPTER 1
+\chapter{Introduction}
+\label{chp:b1}
+
+Here is the academic English translation of your thesis summary. I have maintained the formal, professional tone appropriate for a thesis proposal or abstract:
+
+This thesis addresses the inadequacy of traditional rule-based and metadata-centric approaches in detecting phishing attacks. Although Large Language Models (LLMs) demonstrate superior performance in semantic analysis, their high hardware requirements and latency issues preclude their deployment in constrained environments such as browser extensions or edge devices (Edge AI). Furthermore, the near-exclusive reliance of existing cybersecurity datasets on the English language creates a significant security vulnerability for morphologically rich and agglutinative languages like Turkish. The primary objective of this study is to develop a high-accuracy, low-latency, and privacy-focused phishing detection system, specifically tailored for Turkish and low-resource environments, utilizing Small Language Models (SLMs) with fewer than 0.6 billion parameters.
+
+To achieve this objective, the dataset architecture was fundamentally redesigned, resulting in the creation of a massive "Hybrid Multilingual Data Repository". The contemporary MeAJOR Corpus was utilized as the historical database foundation; however, to prevent model overfitting, legacy corporate archives prone to bias, such as Enron, were excluded. Instead, only high-quality archives like TREC, Nazario, and Nigerian Fraud were integrated. The inability of static archives to reflect modern social engineering attacks was resolved through the thesis's most significant novel contribution: the "Vesta" synthetic dataset. Generated using advanced agents like gpt-oss-120b and deepseek-r1:671b, the Vesta dataset comprises over 18,000 high-quality Turkish emails structured around Robert Cialdini's Seven Principles of Persuasion (e.g., Authority, Scarcity, Social Proof). This approach ensures that the model learns the psychological intent behind the attacker's manipulation, rather than merely memorizing specific keywords.
+
+The aggregated heterogeneous data was subjected to a comprehensive preprocessing pipeline to conform to the hardware limitations of deep learning models. Unnecessary HTML tags and disruptive characters were cleansed, while URL structures—the most prominent indicators of phishing attacks—were preserved as text. Tens of thousands of emails lacking a subject line were assigned the [NO SUBJECT] tag, reducing data loss to zero. For excessively long emails reaching up to 1.6 million characters, which cause system memory (VRAM) overflows, a "Head+Tail Truncation" strategy was applied. By retaining only the introductory and concluding sections where malicious intent is most concentrated and discarding the middle portion, the models' context windows were preserved. Subsequently, the entire dataset was divided using stratified sampling into 80\% training, 10\% validation, and 10\% test sets to maintain class and language homogeneity.
+
+In the experimental phase, three distinct architectural paradigms are compared to observe the trade-offs between speed and context comprehension capabilities. The "Encoder-Only" architecture, characterized by high classification speed through holistic text scanning, is represented by DistilBERT and ModernBERT. The "Decoder-Only" architecture, which excels at reasoning and understanding psychological manipulation in social engineering texts, is represented by the Qwen-2.5-0.5B, Granite-350M, and Falcon-H1-Tiny models. Additionally, the innovative Mamba (SSM) hybrid architecture, which provides linear scaling for long texts without straining memory, is included in this comparison. To realize the vision of operating on targeted edge devices, 4-bit quantization (NF4/GGUF) is applied, dramatically reducing the hardware footprint.
+
+The ultimate success of the study will be demonstrated through three primary metrics: the F1-Score, which indicates the models' ability to distinguish between malicious and legitimate emails; inference latency (per token), which determines the user's waiting time; and the VRAM consumption of the system. The overall vision of the project is to benchmark the capabilities of different architectures to identify the ideal "Small Language Model" and to embed this optimized model at the core of a privacy-preserving browser extension that protects the end-user in real-time by processing data entirely on-device, without transmitting data to the cloud.
+
+\section{Research Questions}
+
+Phishing attacks require efficient detection systems that can operate in resource-constrained environments. While large language models excel in semantic analysis, their computational demands make them impractical for edge devices. This study investigates small encoder-only and decoder-only language models for phishing detection, focusing on multilingual contexts and edge deployment. The following research questions guide this investigation:
+
+\begin{itemize}
+    \item \textbf{RQ1: Comparative Performance Architectures:} How do small Encoder-Only and Decoder-Only language models ($\le$ 3B parameters) compare across macro-averaged Accuracy and F1-Score when detecting phishing intent in both Turkish and English payloads?
+
+    \item \textbf{RQ2: Hardware and SOC Economics:} What are the quantitative trade-offs regarding inference latency and peak VRAM allocation when deploying task-specifically fine-tuned small models in localized, edge-based security environments?
+
+    \item \textbf{RQ3: Structural Reliability and Integration Fragility:} To what extent do Generative (Decoder-Only) models suffer from ``Helpful AI Bias'' and formatting failures, and how does this affect their viability for deterministic API integration compared to pure classification Encoders?
+
+    \item \textbf{RQ4: Multilingual vs. Monolingual Superiority:} Does a massively multilingual pre-training paradigm (e.g., mmBERT) strictly outperform specialized monolingual models (e.g., BERTurk, SindBERT) in detecting localized Turkish phishing attacks, and does this suggest a universal psychological intent vector?
+
+    \item \textbf{RQ5: Impact of Psychological Synthetic Data:} How does training on the Vesta synthetic dataset—procedurally generated using Cialdini's Principles of Persuasion—impact the models' ability to generalize against sophisticated social engineering narratives compared to traditional static archives?
+
+    \item \textbf{RQ6: Hybrid (SSM) Stability:} How do innovative State Space Model (SSM) architectures like Mamba compare to standard Transformers in terms of stability under Parameter-Efficient Fine-Tuning (LoRA) for binary text classification?
+\end{itemize}
+
+\section{Contributions of the Study}
+
+This thesis establishes several fundamental contributions to the domain of cybersecurity, particularly addressing the implementation of Natural Language Processing (NLP) in low-resource environments:
+
+\begin{itemize}
+    \item \textbf{Creation of the Vesta Synthetic Dataset:} By procedurally generating over 18,000 highly articulate Turkish and English phishing samples strictly bounded by Robert Cialdini's Seven Principles of Persuasion, this study resolves the critical scarcity of non-Anglocentric, psychologically sophisticated threat data.
+    \item \textbf{Comprehensive Cross-Paradigm Benchmarking:} Evaluated 26 state-of-the-art language models spanning Generative (Decoder-Only/Hybrid) and Classification (Encoder-Only) architectures. The study empirically documents an unprecedented trade-off matrix between VRAM consumption, end-to-end latency, and F1-Score precision.
+    \item \textbf{Discovery of Integration Fragility:} Demonstrated empirically that Generative models, even after extensive Low-Rank Adaptation (LoRA) tuning, inherently suffer from a ``Helpful AI Bias.'' This causes catastrophic formatting deviations when subjected to strictly-typed API integration, rendering them fundamentally unsuitable for deterministic real-time cyber defense mechanisms.
+    \item \textbf{Proof of Multilingual Intent Recognition:} Definitively established through the deployment of the \textit{mmBERT} architecture (achieving a 99.51\% global F1-Score) that semantic phishing detection transcends morphological and localized language constraints. This study proves that social engineering detection is functionally a universal psychological intent recognition task optimally solved by Massively Multilingual Encoders operating locally at the network edge.
+\end{itemize}
+
+\section{Organization of the Thesis}
+
+The remainder of this thesis is structured as follows:
+
+\textbf{Chapter 2 - Background and Literature Review:} Explores the fundamental mechanics of social engineering and reviews the evolution of language models within cybersecurity, contextualized significantly by the distinct morphology of the Turkish language and Edge AI deployment constraints.
+
+\textbf{Chapter 3 - Research Methodology and Dataset Design:} Details the rigorous curation of the hybrid academic corpus, the psychological generation logic of the Vesta synthetic dataset, and the specific Head+Tail truncation pipelines engineered to optimize context windows for Small Language Models (SLMs).
+
+\textbf{Chapter 4 - Experimental Results and Comparative Analysis:} Presents the empirical outcomes of the 26 benchmarked architectures. It provides extensive tabular metrics, architectural speed/latency comparisons, and deep qualitative error analysis regarding the AI Integration Fragility paradox.
+
+\textbf{Chapter 5 - Conclusion and Future Work:} Summarizes the definitive findings of the study, recommending the deployment of multilingual Encoders for real-time edge security, and outlines the immediate necessary frontier of multimodal (Visual-Language) phishing defense research.
+

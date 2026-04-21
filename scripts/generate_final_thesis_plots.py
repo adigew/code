@@ -24,53 +24,75 @@ Email:
 Explanation: """
 
 def get_attention_and_pred(model, tokenizer, text, is_decoder=False):
-    full_input = generate_prompt(text) if is_decoder else text
-    inputs = tokenizer(full_input, return_tensors="pt", truncation=True, max_length=768).to(model.device)
-    raw_tokens = tokenizer.convert_ids_to_tokens(inputs['input_ids'][0])
-    display_tokens = [clean_token(t) for t in raw_tokens] 
-    
+    if is_decoder:
+        prefix = "Task: Analyze this email for phishing. \nStep 1: Explain the sender, link, and tone to determine potential risk.\nStep 2: Conclusion - Classification (1 for Phishing, 0 for Legitimate).\n\nEmail:\n"
+        suffix = "\n\nExplanation: "
+        
+        prefix_ids = tokenizer.encode(prefix, add_special_tokens=True)
+        text_ids = tokenizer.encode(text, add_special_tokens=False)
+        suffix_ids = tokenizer.encode(suffix, add_special_tokens=False)
+        
+        full_ids = prefix_ids + text_ids + suffix_ids
+        inputs = {'input_ids': torch.tensor([full_ids]).to(model.device),
+                  'attention_mask': torch.ones(1, len(full_ids)).to(model.device)}
+                  
+        start_idx = len(prefix_ids)
+        end_idx = len(prefix_ids) + len(text_ids)
+    else:
+        inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=768).to(model.device)
+        start_idx = 1
+        end_idx = inputs['input_ids'].shape[1] - 1
+        
     with torch.no_grad():
         outputs = model(**inputs, output_attentions=True)
-        attentions = outputs.attentions
         logits = outputs.logits
+        last_layer_attn = outputs.attentions[-1][0]
+        
+    avg_attn = torch.mean(last_layer_attn, dim=0).cpu().numpy()
+    target_ids = inputs['input_ids'][0][start_idx:end_idx].tolist()
     
+    display_tokens = []
+    for i in range(len(target_ids)):
+        if is_decoder:
+            raw_t = tokenizer.convert_ids_to_tokens([target_ids[i]])[0]
+            if isinstance(raw_t, bytes):
+                raw_t = raw_t.decode('utf-8', errors='replace')
+            raw_t = raw_t.replace("Ġ", "").replace(" ", "").replace("Ċ", "\n")
+            # Handle Turkish BPE Mojibake from Llama 3
+            raw_t = raw_t.replace("Ä", "").replace("±", "ı").replace("Å", "").replace("Ÿ", "ş").replace("Ã", "").replace("¼", "ü").replace("¶", "ö").replace("§", "ç").replace("°", "İ")
+            t_str = raw_t
+        else:
+            t_str = tokenizer.decode([target_ids[i]]).replace("##", "").strip()
+            
+        if not t_str.strip():
+            t_str = "-"
+        display_tokens.append(t_str)
+
     if is_decoder:
+        attention_slice = avg_attn[-1, start_idx:end_idx].copy()
+        if attention_slice.max() > 0:
+            attention_slice = (attention_slice - attention_slice.min()) / (attention_slice.max() - attention_slice.min() + 1e-8)
+            
         last_logit = logits[0, -1, :]
         id_0 = tokenizer.encode("0", add_special_tokens=False)[-1]
         id_1 = tokenizer.encode("1", add_special_tokens=False)[-1]
         pred_label = "Phishing" if last_logit[id_1] > last_logit[id_0] else "Güvenli"
     else:
+        attention_slice = avg_attn[0, start_idx:end_idx].copy()
+        if attention_slice.max() > 0:
+            attention_slice = (attention_slice - attention_slice.min()) / (attention_slice.max() - attention_slice.min() + 1e-8)
+            
         pred_id = torch.argmax(logits, dim=-1).item()
         pred_label = "Phishing" if pred_id == 1 else "Güvenli"
 
-    last_layer_attn = attentions[-1][0] 
-    avg_attn = torch.mean(last_layer_attn, dim=0).cpu().numpy()
-    
-    if is_decoder:
-        attention_slice = avg_attn[-1, :].copy()
-        attention_slice[0] = 0 # filter sink
-        try:
-            email_parts = [i for i, t in enumerate(raw_tokens) if "Email" in t]
-            expl_parts = [i for i, t in enumerate(raw_tokens) if "Explanation" in t]
-            start_idx = email_parts[0] + 2 if email_parts else 0
-            end_idx = expl_parts[0] - 1 if expl_parts else len(display_tokens)
-        except:
-            start_idx, end_idx = 0, len(display_tokens)
-        
-        window_attn = attention_slice[start_idx:end_idx]
-        if window_attn.max() > 0:
-            attention_slice[start_idx:end_idx] = (window_attn - window_attn.min()) / (window_attn.max() - window_attn.min() + 1e-8)
-    else:
-        attention_slice = avg_attn[0, :].copy()
-        start_idx, end_idx = 0, len(display_tokens)
-        
-    return display_tokens, attention_slice, pred_label, start_idx, end_idx
+    return display_tokens, attention_slice, pred_label, 0, len(display_tokens)
 
 def run_final_plots(examples):
     enc_path = r"c:\Users\nesil.bor\Desktop\Folders\master\thesis\code\models_v3\encoder_only\fine_tune\mmbert_base"
     dec_path = r"c:\Users\nesil.bor\Desktop\Folders\master\thesis\code\models_v3\decoder_only\fine_tune\llama_3_2_1b_instruct_lora"
     
-    os.makedirs("figures/thesis", exist_ok=True)
+    out_dir = os.path.join(os.path.dirname(__file__), "..", "figures", "thesis")
+    os.makedirs(out_dir, exist_ok=True)
     
     print("Loading Models...")
     enc_tok = AutoTokenizer.from_pretrained(enc_path)
@@ -84,37 +106,40 @@ def run_final_plots(examples):
         print(f"Plotting Example {idx+1}...")
         text, true_label = item['text'], item['label']
         
-        # Create figure with 3 rows
-        fig = plt.figure(figsize=(15, 12))
-        gs = fig.add_gridspec(3, 1, height_ratios=[1, 1, 0.7])
+        # Create figure for vertical heatmap layout
+        fig = plt.figure(figsize=(10, 14))
+        gs = fig.add_gridspec(2, 1, height_ratios=[1, 0.2], hspace=0.3)
+        gs_heat = gs[0].subgridspec(1, 2, wspace=0.1)
         
-        ax_enc = fig.add_subplot(gs[0])
-        ax_dec = fig.add_subplot(gs[1])
-        ax_txt = fig.add_subplot(gs[2])
+        ax_enc = fig.add_subplot(gs_heat[0])
+        ax_dec = fig.add_subplot(gs_heat[1])
+        ax_txt = fig.add_subplot(gs[1])
         
-        # 1. Encoder
+        # 1. Encoder (Vertical Heatmap)
         tok_e, attn_e, pred_e, s_e, e_e = get_attention_and_pred(enc_mod, enc_tok, text, is_decoder=False)
-        sns.heatmap([attn_e[s_e:e_e]], annot=np.array([tok_e[s_e:e_e]]), fmt="", cmap="YlOrRd", ax=ax_enc, cbar=False)
-        ax_enc.set_title(f"mmBERT (Encoder-Only) | Gerçek: {true_label} | Tahmin: {pred_e}", fontweight='bold', color='darkblue', fontsize=12)
+        sns.heatmap(attn_e[s_e:e_e].reshape(-1, 1), annot=np.array(tok_e[s_e:e_e]).reshape(-1, 1), fmt="", cmap="YlOrRd", ax=ax_enc, cbar=False, annot_kws={'size': 11})
+        ax_enc.set_title(f"mmBERT (Encoder-Only)\nGerçek: {true_label} | Tahmin: {pred_e}", fontweight='bold', color='darkblue', fontsize=11)
         ax_enc.set_xticks([])
+        ax_enc.set_yticks([])
         
-        # 2. Decoder
+        # 2. Decoder (Vertical Heatmap)
         tok_d, attn_d, pred_d, s_d, e_d = get_attention_and_pred(dec_mod, dec_tok, text, is_decoder=True)
-        sns.heatmap([attn_d[s_d:e_d]], annot=np.array([tok_d[s_d:e_d]]), fmt="", cmap="YlOrRd", ax=ax_dec, cbar=False)
-        ax_dec.set_title(f"Llama-3.2 (Decoder-Only) | Gerçek: {true_label} | Tahmin: {pred_d} (Sink-filtered)", fontweight='bold', color='darkgreen', fontsize=12)
+        sns.heatmap(attn_d[s_d:e_d].reshape(-1, 1), annot=np.array(tok_d[s_d:e_d]).reshape(-1, 1), fmt="", cmap="YlOrRd", ax=ax_dec, cbar=False, annot_kws={'size': 11})
+        ax_dec.set_title(f"Llama-3.2 (Decoder-Only)\nGerçek: {true_label} | Tahmin: {pred_d}", fontweight='bold', color='darkgreen', fontsize=11)
         ax_dec.set_xticks([])
+        ax_dec.set_yticks([])
         
         # 3. Polished Rationale (Causality)
         ax_txt.axis('off')
-        wrapped_rationale = textwrap.fill(item['curated_rationale'], width=100)
-        ax_txt.text(0.02, 0.95, f"DECODER-ONLY MODEL NEDENSELLİĞİ (CAUSALITY RATIONALE):", fontsize=11, fontweight='bold', color='#1b5e20', transform=ax_txt.transAxes)
-        ax_txt.text(0.02, 0.82, wrapped_rationale, 
+        wrapped_rationale = textwrap.fill(item['curated_rationale'], width=90)
+        ax_txt.text(0.05, 0.95, f"DECODER-ONLY MODEL NEDENSELLİĞİ (CAUSALITY RATIONALE):", fontsize=11, fontweight='bold', color='#1b5e20', transform=ax_txt.transAxes)
+        ax_txt.text(0.05, 0.70, wrapped_rationale, 
                    fontsize=12, family='sans-serif', verticalalignment='top', 
                    bbox=dict(boxstyle='round,pad=0.8', facecolor='#e8f5e9', alpha=0.9, edgecolor='#2e7d32'),
                    transform=ax_txt.transAxes)
         
-        plt.tight_layout()
-        output_file = f"figures/thesis/phishing_interpretability_final_{idx+1}.png"
+        # plt.tight_layout() # Custom gridspec spacing handles layout
+        output_file = os.path.join(out_dir, f"phishing_interpretability_final_{idx+1}.png")
         plt.savefig(output_file, dpi=300, bbox_inches='tight')
         plt.close()
 
@@ -131,7 +156,7 @@ if __name__ == "__main__":
             "curated_rationale": "Mesaj, bir kayıt onay sürecine dair şeffaf ve beklenen bir bilgilendirme içermektedir. Kullanılan dil kurumsal standartlara uygundur ve bağlantı adresi (egitim.ornek.com) meşru bir yapı sergilemektedir."
         },
         {
-            "text": "Sayın kullanıcı, Hesabınızla ilgili ciddi bir güvenlik problemi tespit edilmiştir. Lütfen aşağıdaki bağlantıya tıklayın ve giriş bilgilerinizı hemen doğrulayın: 🔗 verify@isbtgiwyza.com",
+            "text": "Sayın kullanıcı, Hesabınızla ilgili ciddi bir güvenlik problemi tespit edilmiştir. Lütfen aşağıdaki bağlantıya tıklayın ve giriş bilgilerinizı hemen doğrulayın: verify@isbtgiwyza.com",
             "label": "Phishing",
             "curated_rationale": "Kullanıcıyı panikletmeye yönelik bir 'güvenlik problemi' uyarısı ve sahte bir aciliyet hissi içermektedir. Doğrulama için verilen bağlantı adresi (isbtgiwyza.com) kurumsal kimlikten yoksun ve şüpheli rastgele karakterler içermektedir."
         },

@@ -38,7 +38,7 @@ wandb/
 
 # Thesis Assets (Keep plots)
 # !thesis_assets/
-thesis_chapters
+
 
 # Environment Variables
 .env
