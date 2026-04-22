@@ -404,19 +404,19 @@ The Encoder-Only architectures (mmBERT) provide an ``Intuition Layer'' through b
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/phishing_interpretability_final_1.png}
-    \caption{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training sub-domain, while the Decoder Rationale provides a logical grounding in Turkish.}
+    \caption{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training sub-domain, while the Decoder Rationale provides a logical grounding in Turkish, accompanied by an English structural translation.}
     \label{fig:xai_academic}
 \end{figure}
 
 The heatmap reveals that the model successfully ignores generic filler words and focuses on high-information density tokens. By bidirectionally correlating the formal greeting with the consistent URL structure, mmBERT maintains a high trust score for legitimate institutional emails.
 
 \subsection{Llama-3.2 Causality Rationale: The Reasoning Layer}
-Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'' (Nedensellik). This causality rationale verbalizes the model's decision process. Figure \ref{fig:xai_phish} demonstrates this on a high-urgency phishing sample.
+Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'' (Nedensellik). This causality rationale verbalizes the model's decision process. For comprehensive academic transparency, the natively generated Turkish rationales are structurally accompanied by English translations within the visual frames. Figure \ref{fig:xai_phish} demonstrates this on a high-urgency phishing sample.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/phishing_interpretability_final_3.png}
-    \caption{Adversarial Analysis (Phishing): The model isolates the sahte aciliyet (fake urgency) and rastgele karakterli (random character) link as the primary risk factors in the Turkish rationale.}
+    \caption{Adversarial Analysis (Phishing): The model isolates the sahte aciliyet (fake urgency) and rastgele karakterli (random character) link as the primary risk factors in the bilingual rationale.}
     \label{fig:xai_phish}
 \end{figure}
 

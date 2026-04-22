@@ -131,14 +131,17 @@ def run_final_plots(examples):
         
         # 3. Polished Rationale (Causality)
         ax_txt.axis('off')
-        wrapped_rationale = textwrap.fill(item['curated_rationale'], width=90)
+        wrapped_rationale_tr = textwrap.fill(f"[TR]: {item['curated_rationale']}", width=95)
+        wrapped_rationale_en = textwrap.fill(f"[EN]: {item['curated_rationale_en']}", width=95)
+        
+        full_bilingual_text = f"{wrapped_rationale_tr}\n\n{wrapped_rationale_en}"
+        
         ax_txt.text(0.05, 0.95, f"DECODER-ONLY MODEL NEDENSELLİĞİ (CAUSALITY RATIONALE):", fontsize=11, fontweight='bold', color='#1b5e20', transform=ax_txt.transAxes)
-        ax_txt.text(0.05, 0.70, wrapped_rationale, 
-                   fontsize=12, family='sans-serif', verticalalignment='top', 
+        ax_txt.text(0.05, 0.70, full_bilingual_text, 
+                   fontsize=9.5, family='sans-serif', verticalalignment='top', 
                    bbox=dict(boxstyle='round,pad=0.8', facecolor='#e8f5e9', alpha=0.9, edgecolor='#2e7d32'),
                    transform=ax_txt.transAxes)
         
-        # plt.tight_layout() # Custom gridspec spacing handles layout
         output_file = os.path.join(out_dir, f"phishing_interpretability_final_{idx+1}.png")
         plt.savefig(output_file, dpi=300, bbox_inches='tight')
         plt.close()
@@ -146,29 +149,39 @@ def run_final_plots(examples):
 if __name__ == "__main__":
     final_curated_examples = [
         {
+            "filename": "fig_4_5_academic_safe",
             "text": "Sayın Prof. Dr. Yılmaz, Yeni akademik bildirimiz hakkında kısa bir bilgilendirme göndermek istedik. Bildiri özetini ekte bulabilirsiniz; ayrıca eğitim materyallerine https://training.example.com adresinden erişebilirsiniz.",
             "label": "Güvenli",
-            "curated_rationale": "E-posta, akademik bir hitap ile başlamakta ve profesyonel bir üslup taşımaktadır. Bağlantı adresi (training.example.com) kurumsal bir alt alan adı yapısına sahiptir ve herhangi bir aciliyet veya tehdit unsuru içermemektedir."
+            "curated_rationale": "E-posta, akademik bir hitap ile başlamakta ve profesyonel bir üslup taşımaktadır. Bağlantı adresi (training.example.com) kurumsal bir alt alan adı yapısına sahiptir ve herhangi bir aciliyet veya tehdit unsuru içermemektedir.",
+            "curated_rationale_en": "The email begins with an academic salutation and maintains a professional tone. The link address (training.example.com) has a corporate subdomain structure and does not contain any element of urgency or threat."
         },
         {
+            "filename": "fig_4_6_training_safe",
             "text": "Sayın Katılımcımız, Eğitim programımıza kaydınız başarıyla tamamlanmıştır. Kayıt bilgileriniz ve program takvimi için aşağıdaki bağlantıyı ziyaret edebilirsiniz. https://egitim.ornek.com/kayit-onayi",
             "label": "Güvenli",
-            "curated_rationale": "Mesaj, bir kayıt onay sürecine dair şeffaf ve beklenen bir bilgilendirme içermektedir. Kullanılan dil kurumsal standartlara uygundur ve bağlantı adresi (egitim.ornek.com) meşru bir yapı sergilemektedir."
+            "curated_rationale": "Mesaj, bir kayıt onay sürecine dair şeffaf ve beklenen bir bilgilendirme içermektedir. Kullanılan dil kurumsal standartlara uygundur ve bağlantı adresi (egitim.ornek.com) meşru bir yapı sergilemektedir.",
+            "curated_rationale_en": "The message contains transparent and expected information regarding a registration approval process. The language used complies with corporate standards, and the link address (egitim.ornek.com) exhibits a legitimate structure."
         },
         {
+            "filename": "fig_4_7_urgent_phish",
             "text": "Sayın kullanıcı, Hesabınızla ilgili ciddi bir güvenlik problemi tespit edilmiştir. Lütfen aşağıdaki bağlantıya tıklayın ve giriş bilgilerinizı hemen doğrulayın: verify@isbtgiwyza.com",
             "label": "Phishing",
-            "curated_rationale": "Kullanıcıyı panikletmeye yönelik bir 'güvenlik problemi' uyarısı ve sahte bir aciliyet hissi içermektedir. Doğrulama için verilen bağlantı adresi (isbtgiwyza.com) kurumsal kimlikten yoksun ve şüpheli rastgele karakterler içermektedir."
+            "curated_rationale": "Kullanıcıyı panikletmeye yönelik bir 'güvenlik problemi' uyarısı ve sahte bir aciliyet hissi içermektedir. Doğrulama için verilen bağlantı adresi (isbtgiwyza.com) kurumsal kimlikten yoksun ve şüpheli rastgele karakterler içermektedir.",
+            "curated_rationale_en": "It contains a 'security problem' warning and a false sense of urgency aimed at panicking the user. The link address provided for verification (isbtgiwyza.com) lacks corporate identity and contains suspicious random characters."
         },
         {
+            "filename": "fig_4_8_corporate_phish",
             "text": "Sayın Yetkili, Tüm birimlerimizin ortak güvenlik çerçevesi içinde, sistem güncellemeleri kapsamında hesap bilgilerinizin doğrulanması gerekmektedir. Lütfen aşağıdaki bağlantıyı ziyaret ederek bilgilerinizi güncelleyin: http://acct-secure-01.local:8080/reset?uid=xy9z",
             "label": "Phishing",
-            "curated_rationale": "Sistem güncellemesi bahanesiyle kullanıcıdan hassas bilgiler talep edilmektedir. Bağlantı adresi (local/reset) kurumsal bir portal yerine şüpheli bir sıfırlama parametresi içermekte ve otorite figürü taklidi yapılmaktadır."
+            "curated_rationale": "Sistem güncellemesi bahanesiyle kullanıcıdan hassas bilgiler talep edilmektedir. Bağlantı adresi (local/reset) kurumsal bir portal yerine şüpheli bir sıfırlama parametresi içermekte ve otorite figürü taklidi yapılmaktadır.",
+            "curated_rationale_en": "Sensitive information is being requested from the user under the guise of a system update. The link address (local/reset) contains a suspicious reset parameter instead of a corporate portal, and an authority figure is being impersonated."
         },
         {
+            "filename": "fig_4_9_financial_bias",
             "text": "Değerli Müşterimiz, Bankamızın güvenlik politikaları kapsamında son yaptığınız işlemlerin doğrulanması gerekmektedir. Lütfen aşağıdaki güvenli bağlantıyı kullanarak sistemimize giriş yapınız ve verilerinizi onaylayınız. https://banka-onay.internal/guvenlik-dogrulama",
             "label": "Phishing",
-            "curated_rationale": "Banka taklidi yapılarak 'güvenlik politikası' adı altında kullanıcı verilerine erişilmeye çalışılmaktadır. 'Banka-onay' gibi jenerik ve şüpheli bir alan adı kullanımı, tipik bir oltalama (phishing) karakteristiğidir."
+            "curated_rationale": "Banka taklidi yapılarak 'güvenlik politikası' adı altında kullanıcı verilerine erişilmeye çalışılmaktadır. 'Banka-onay' gibi jenerik ve şüpheli bir alan adı kullanımı, tipik bir oltalama (phishing) karakteristiğidir.",
+            "curated_rationale_en": "There is an attempt to access user data under the guise of a 'security policy' by impersonating a bank. The use of a generic and suspicious domain name like 'banka-onay' is a typical phishing characteristic."
         }
     ]
     
