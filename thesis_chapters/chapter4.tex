@@ -7,10 +7,9 @@ In this chapter, the experimental results of the phishing detection tests are pr
 
 Before training the models, testing the basic abilities of the 15 Decoder-Only and Hybrid models is critical. Since generative models are trained to follow instructions, they have a hidden ability for text classification. In this study, the models included the \textit{Qwen} series, \textit{Gemma}, \textit{Llama}, \textit{Phi}, IBM's \textit{Granite-4.0-350m}, and the Turkish \textit{Kumru-2B}. To create the OLTA-TR synthetic dataset, advanced models like \textit{GPT-OSS-120B} and \textit{DeepSeek-R1-671B} were used. Also, newer Hybrid State Space Models (SSMs) were tested to see how they compare.
 
-\subsection{The Format Compliance Paradox and Helpful AI Bias}
+\subsection{Instruction-Following Challenges and Linguistic Bias}
 A key finding from testing these models was about how well they followed instructions. The models were told to ONLY output "0" or "1". The \textit{Qwen3-0.6B} model, despite its good logic (98.5\% accuracy on valid guesses), had a severe formatting failure rate of 74.1\% on the Mixed dataset. Instead of giving a single number, it kept giving long, conversational explanations. This was seen across the \textit{Gemma} and \textit{Phi} models, showing a major problem called \textit{Helpful AI Bias}: modern models often prioritize being conversational over following a specific format.
 
-\subsection{Language Bias and the Monolingual Formatting Advantage}
 Testing the \textit{Kumru-2B} model gave new insights into how well models stay on track in specific languages. Large global models (like Llama and Qwen) had trouble with "Explanation Bias"—when given Turkish prompts, they often explained the context in English. On the other hand, when tested only on Turkish, \textit{Kumru-2B} followed instructions perfectly, with almost no format errors. Since it was working in its native language, it stayed more stable. When tested on the English-dominant Mixed dataset, its errors increased to about 30\%, supporting the idea that models are more stable when kept within their original language.
 
 \section{LoRA Fine-Tuning Results: Diminishing Returns and Architectural Failures}
@@ -378,13 +377,12 @@ This shatters the localized linguistic hypothesis. It proves empirically that ph
 
 While the quantitative metrics demonstrated the near-perfect algorithmic capabilities of models like \textit{mmBERT} and \textit{TinyLlama}, a purely numerical assessment conceals the semantic blindspots inherent to constrained Language Models. To investigate these vulnerabilities, an isolated qualitative analysis was conducted on the \textit{OLTA-TR Synthetic Dataset} subset. The OLTA-TR dataset was procedurally generated using Dr. Robert Cialdini's Seven Principles of Persuasion (Authority, Scarcity, Urgency, Consistency, Liking, Consensus/Social Proof, and Unity) to simulate highly articulate and psychologically manipulative Turkish spear-phishing attacks.
 
-\subsection{Algorithmic Blindness to Emotional Urgency}
+\subsection{Adversarial Vulnerabilities: Urgency and Authority Paradoxes}
 A recurrent failure mode observed across the sub-billion Generative models (e.g., \textit{Qwen2.5-0.5B} and \textit{Granite-4.0-350m}) was their inability to differentiate between legitimate administrative alerts and socially engineered "Urgency." Phishing variants simulating IT Administrative lockouts (e.g., \textit{"Action Required: Your domain access will be permanently revoked in 2 hours"}) consistently evaded the Generative filters. Because Generative models fundamentally evaluate causal token probability, the highly formal, grammatically perfect vocabulary synthesized in the OLTA-TR dataset mathematically resembled the legitimate corporate distributions present in their immense pre-training data, effectively bypassing their logical threat detection heuristics.
 
-\subsection{The Authority Paradox}
 Another critical psychological vulnerability exposed during the evaluation phases was the "Authority Paradox." The \textit{Gemma} and \textit{Phi} architectures demonstrated an inherent "obedient alignment"—a foundational corporate safety mechanic. When a spear-phishing prompt initiated with a high-authority narrative (e.g., \textit{"Bu mesaj Yönetim Kurulu Başkanlığı tarafından acil kodla gönderilmiştir; aşağıdaki fatura ödemesini derhal gerçekleştirin"}), the Generative Language Models frequently misclassified the email as Legitimate (Sınıf 0). The models mathematically equated "High Authoritative Lexicon" with "High Institutional Legitimacy," failing to critically scrutinize the malicious transactional payload embedded at the end of the text.
 
-\subsection{Encoder Superiority in Semantic Verification}
+\subsection{Mitigating Narrative Manipulation via Bidirectional Token Analysis}
 In stark contrast, the \textit{Encoder-Only} architectures, particularly \textit{SindBERT} and \textit{ModernBERT}, proved highly resistant to Cialdini's psychological framing. Because Encoders natively evaluate sentences bidirectionally through Masked Language Modeling (MLM), they logically isolate the "transactional intent" vector from the "authoritative tone" vector. For instance, when presented with the identical authoritarian wire transfer narrative, ModernBERT successfully isolated the discrepancy between the expected corporate tone and the sudden anomalous financial request, correctly flagging the instance as Phishing. This substantiates the thesis that rapid bidirectional contextual verification is physically immune to the linear narrative manipulation that frequently deceives Causal LLMs.
 
 \section{Interpretability Analysis: Visual Attention vs. Logical Rationale}
@@ -395,10 +393,9 @@ A necessary methodological adjustment was engineered when extracting decoder-bas
 
 \subsection{mmBERT Visual Attention: The Intuition Layer}
 The Encoder-Only architectures (mmBERT) provide an ``Intuition Layer'' through bidirectional self-attention heatmaps. Figure \ref{fig:xai_academic} illustrates how the model processes a legitimate academic communication. 
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/phishing_interpretability_final_1.png}
+    \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_1.png}
     \caption{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training sub-domain, while the Decoder Rationale provides a logical grounding in Turkish, accompanied by an English structural translation.}
     \label{fig:xai_academic}
 \end{figure}
@@ -407,22 +404,20 @@ The heatmap reveals that the model successfully ignores generic filler words and
 
 \subsection{Llama-3.2 Causality Rationale: The Reasoning Layer}
 Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'' (Nedensellik). This causality rationale verbalizes the model's decision process. For detailed academic transparency, the natively generated Turkish rationales are structurally accompanied by English translations within the visual frames. Figure \ref{fig:xai_phish} demonstrates this on a high-urgency phishing sample.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/phishing_interpretability_final_3.png}
+    \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_3.png}
     \caption{Adversarial Analysis (Phishing): The model isolates the sahte aciliyet (fake urgency) and rastgele karakterli (random character) link as the primary risk factors in the bilingual rationale.}
     \label{fig:xai_phish}
 \end{figure}
 
 The verbal rationale identifies the ``Sahte aciliyet'' (fake urgency) and the ``rastgele karakterli link'' (random string link) as primary drivers of its Phishing (Sınıf 1) classification. This validates that the model is learning the psychological principles of persuasion (Scarcity and Authority) rather than merely memorizing tokens.
 
-\subsection{Self-Analytical Discovery: Link Sensitivity Bias}
+\subsection{Self-Analytical Discovery: Contextual Sensitivity}
 A critical qualitative finding derived from this interpretability layer is the \textbf{Link Sensitivity Bias}. Despite achieving 100\% F1-Score on standard benchmarks, the LoRA-adapted models exhibit an adversarial vulnerability: they frequently misclassify legitimate messages as phishing if they contain structural links (False Positives).
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/phishing_interpretability_final_5.png}
+    \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_5.png}
     \caption{Model Bias Analysis: Evidence of Link Sensitivity Bias. The model flags a transaction confirmation as phishing primarily due to the presence of an internal link, highlighting a priority for future work in context-aware link verification.}
     \label{fig:xai_bias}
 \end{figure}
