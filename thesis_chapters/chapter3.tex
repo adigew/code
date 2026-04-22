@@ -45,7 +45,7 @@ The complete OLTA-TR dataset comprises exactly \textbf{18,305 high-fidelity Turk
 \end{itemize}
 
 \subsubsection{Psychological Attack Vectors (Phishing Subset)}
-For the 11,082 phishing instances, a unified prompt architecture activated specific psychological vectors based on \textbf{Robert Cialdini’s Principles of Persuasion} \cite{cialdini2021influence}: Authority, Scarcity, Reciprocity, Commitment and Consistency, Social Proof, Liking, and Unity. Each instance was additionally parameterized with a \textit{Credibility} score (Low or High). This ensures that each phishing email represents a distinct, realistic attack maneuver rather than a random compilation.
+For the 11,082 phishing instances, a unified prompt architecture activated specific psychological vectors based on \textbf{Robert Cialdini’s \cite{cialdini2021influence} Principles of Persuasion}: Authority, Scarcity, Reciprocity, Commitment and Consistency, Social Proof, Liking, and Unity. Each instance was additionally parameterized with a \textit{Credibility} score (Low or High). This ensures that each phishing email represents a distinct, realistic attack maneuver rather than a random compilation.
 
 \subsubsection{Legitimate Baseline Constraint}
 For the 7,223 legitimate communications, the prompt architecture applied strict non-deception constraints. The diverse distribution across the six sectors ensures that the dataset captures domain-specific vocabulary and stylistic diversity. This prevents the model from associating legitimate jargon (e.g., "SWIFT transfer" in finance) purely with malicious intent, heavily reducing the False Positive Rate (FPR).
