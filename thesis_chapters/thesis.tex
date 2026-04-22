@@ -50,6 +50,11 @@
 
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 
+% Force Arabic numbering for chapters and sections
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
 \captionsetup{belowskip=12pt,aboveskip=8pt}
 \newcommand{\tab}{\hspace*{2em}}
 \DeclareGraphicsExtensions{.pdf,.png,.jpg}
@@ -98,12 +103,12 @@
 
 % Abstract in English
 \abstract{
-This thesis presents a comprehensive empirical evaluation of 26 language models, comparing the efficacy of Generative (Decoder-Only/Hybrid) and Classification (Encoder-Only) architectures for phishing email detection in low-resource environments. Emphasizing the Turkish language axis alongside global English vectors, this study fundamentally questions the application of generative language models in real-time Security Operations Centers (SOC). Experimental results reveal a critical 'Integration Fragility' in Generative models, which exhibited catastrophic formatting failure rates (up to 74\%) when subjected to deterministic API integration, alongside crippling computational latency. In stark contrast, lightweight Encoder-Only architectures demonstrated absolute structural obedience and exponential speed advantages. Specifically, the massively multilingual mmBERT model achieved the operational record with a 99.51\% F1-Score, empirically proving that phishing detection transcends localized morphology into universal psychological intent recognition. The study concludes that while Generative AI excels in conversational reasoning, strict Sequence Classification Encoders mathematically guarantee the highest security-to-cost ratio for isolated, real-time enterprise edge-defense.
+This thesis presents a detailed empirical evaluation of 26 language models, comparing the effectiveness of Generative (Decoder-Only/Hybrid) and Classification (Encoder-Only) models for phishing email detection in low-resource environments. Focusing on both Turkish and English, this study questions the use of generative language models in real-time Security Operations Centers (SOC). Experimental results reveal a critical 'Integration Problem' in Generative models, which showed severe formatting issues (up to 74\%) when used with deterministic API systems, along with major speed bottlenecks. In contrast, lightweight Encoder-Only models followed formatting rules perfectly and were significantly faster. Specifically, the mmBERT model achieved the best result with a 99.51\% F1-Score, showing that phishing detection goes beyond language-specific patterns and is more about finding universal psychological intent. The study concludes that while Generative AI is good at conversation, strict Sequence Classification Encoders provide the best balance of security and cost for local, real-time enterprise defense.
 } 
 
 % Turkish Abstract
 \oz{
-Bu tez, düşük kaynaklı ortamlarda oltalama (phishing) e-postalarının tespiti için Üretken (Decoder/Hybrid) ve Sınıflandırma (Encoder) paradigmalarını kapsayan 26 dil modelinin ampirik bir karşılaştırmasını sunmaktadır. Türkçe ve İngilizce dil eksenleri üzerinde yoğunlaşan bu çalışma, büyük dil modellerinin (LLM) gerçek zamanlı Siber Güvenlik Operasyon Merkezlerinde (SOC) kullanımını temelden sorgulamaktadır. Deneysel bulgular, deterministik API entegrasyonuna maruz bırakıldığında Generative modellerin \%74'e varan devasa formatlama hataları vererek 'Entegrasyon Kırılganlığı' yaşadığını ve ciddi donanım gecikmelerine yol açtığını ortaya koymuştur. Buna karşın, hafif Encoder mimariler mutlak yapısal itaat ve eksponansiyel hız avantajları sergilemiştir. Özellikle, yoğun çok dilli mmBERT modeli \%99.51 F1-Skoru ile tezin en yüksek rekorunu elde etmiş ve oltalama tespitinin yerel dilden ziyade evrensel psikolojik niyet tanıma mekaniği olduğunu kanıtlamıştır. Çalışma, Generative yapay zekanın sohbet yürütmede üstün olmasına rağmen, gerçek zamanlı izole ağ savunmalarında Sınıflandırma tabanlı (Encoder) mimarilerin bağıl en yüksek güvenlik-maliyet oranını matematiksel olarak garanti ettiği sonucuna varmıştır.
+Bu tez, düşük kaynaklı ortamlarda oltalama (phishing) e-postalarının tespiti için Üretken (Decoder/Hybrid) ve Sınıflandırma (Encoder) paradigmalarını kapsayan 26 dil modelinin deneysel bir karşılaştırmasını sunmaktadır. Türkçe ve İngilizce dil eksenleri üzerinde yoğunlaşan bu çalışma, büyük dil modellerinin (LLM) gerçek zamanlı Siber Güvenlik Operasyon Merkezlerinde (SOC) kullanımını sorgulamaktadır. Deneysel bulgular, deterministik API entegrasyonuna maruz bırakıldığında Generative modellerin \%74'e varan büyük formatlama hataları vererek 'Entegrasyon Sorunları' yaşadığını ve ciddi hız gecikmelerine yol açtığını ortaya koymuştur. Buna karşın, hafif Encoder modelleri format kurallarına tam uyum ve belirgin hız avantajları sergilemiştir. Özellikle, çok dilli mmBERT modeli \%99.51 F1-Skoru ile tezin en yüksek rekorunu elde etmiş ve oltalama tespitinin yerel dilden ziyade evrensel psikolojik niyet tanıma mekaniği olduğunu göstermiştir. Çalışma, Generative yapay zekanın sohbet yürütmede üstün olmasına rağmen, gerçek zamanlı izole ağ savunmalarında Sınıflandırma tabanlı (Encoder) modellerin en iyi güvenlik-maliyet oranını sağladığı sonucuna varmıştır.
 } 
 
 % Dedication 

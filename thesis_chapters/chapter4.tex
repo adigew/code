@@ -1,24 +1,24 @@
 \chapter{Experimental Results and Comparative Analysis}
 \label{chp:b4}
 
-In this chapter, the empirical findings of the phishing detection experiments are presented. Specifically, the thesis documents the performance, hardware efficiency, and structural reliability of all 26 evaluated architectures. The discussion is systematically divided between the Generative Paradigm (15 Decoder-Only and Hybrid models) and the Classification Paradigm (11 Encoder-Only models).
+In this chapter, the experimental results of the phishing detection tests are presented. Specifically, the thesis shows the performance, hardware efficiency, and structural reliability of all 26 tested models. The discussion is split between the Generative Paradigm (15 Decoder-Only and Hybrid models) and the Classification Paradigm (11 Encoder-Only models).
 
 \section{Zero-Shot and Structural Evaluation of Generative Models}
 
-Prior to task-specific LoRA fine-tuning, evaluating the Base capabilities of the 15 Decoder-Only and Hybrid architectures is critical. Because generative models are inherently trained for Causal Language Modeling and instruction-following, they possess a latent capability for zero-shot text classification. In this study, the generative portfolio included the \textit{Qwen} series (Qwen2.5-0.5B, Qwen3-0.6B, Qwen3.5-0.8B, Qwen3.5-2B) \cite{qwen25}, the \textit{Gemma} architectures (Gemma-3-270m, Gemma-2-2b, Gemma-3-4b) \cite{gemma2}, the \textit{Llama} architectures (Llama-3.2-1B, Llama-3.2-3B, TinyLlama-1.1B) \cite{llama32, tinyllama_2024}, the \textit{Phi} series (Phi-3-mini, Phi-4-mini) \cite{phi3}, IBM's \textit{Granite-4.0-350m} \cite{granite_2024}, and the monolingual \textit{Kumru-2B} \cite{kumru2024}. To generate the foundational OLTA-TR synthetic dataset, advanced orchestrators such as \textit{GPT-OSS-120B} and \textit{DeepSeek-R1-671B} were utilized as adversarial agents. Additionally, experimental Hybrid State Space Models (SSMs) such as \textit{Falcon-H1-Tiny-90M} \cite{falcon_h1_2024}, \textit{Granite-4.0-H-350M} \cite{granite_2024}, and \textit{LFM2.5-1.2B} \cite{lfm2024} were evaluated to test alternative computational methods.
+Before training the models, testing the basic abilities of the 15 Decoder-Only and Hybrid models is critical. Since generative models are trained to follow instructions, they have a hidden ability for text classification. In this study, the models included the \textit{Qwen} series, \textit{Gemma}, \textit{Llama}, \textit{Phi}, IBM's \textit{Granite-4.0-350m}, and the Turkish \textit{Kumru-2B}. To create the OLTA-TR synthetic dataset, advanced models like \textit{GPT-OSS-120B} and \textit{DeepSeek-R1-671B} were used. Also, newer Hybrid State Space Models (SSMs) were tested to see how they compare.
 
 \subsection{The Format Compliance Paradox and Helpful AI Bias}
-A prominent finding across the zero-shot prompting of these models emerged regarding structural obedience. The architectures were strictly prompted to generate ONLY binary tokens ("0" or "1"). The \textit{Qwen3-0.6B} architecture, despite its exceptional underlying diagnostic logic (calculating 98.5\% accuracy on valid predictions), exhibited a catastrophic formatting failure rate of 74.1\% (12,858 instances out of 17,340) on the Mixed dataset. Instead of collapsing its output into a single binary logit, it persistently generated verbose, conversational explanations. This phenomenon was consistently observed across the \textit{Gemma} and \textit{Phi} base models, emphasizing a critical API deployment limitation known as \textit{Helpful AI Bias}: modern generative frameworks prioritize conversational helpfulness over systematic Boolean formatting.
+A key finding from testing these models was about how well they followed instructions. The models were told to ONLY output "0" or "1". The \textit{Qwen3-0.6B} model, despite its good logic (98.5\% accuracy on valid guesses), had a severe formatting failure rate of 74.1\% on the Mixed dataset. Instead of giving a single number, it kept giving long, conversational explanations. This was seen across the \textit{Gemma} and \textit{Phi} models, showing a major problem called \textit{Helpful AI Bias}: modern models often prioritize being conversational over following a specific format.
 
 \subsection{Language Bias and the Monolingual Formatting Advantage}
-The zero-shot evaluation of the \textit{Kumru-2B} model provided novel insights into language-specific alignment stability. Devasa global architectures (e.g., Llama and Qwen families) suffered severely from "Explanation Bias"—when fed Turkish phishing prompts, their generation loops often defaulted to explaining the context in English. Conversely, during inference exclusively on the Turkish subset, \textit{Kumru-2B} maintained absolute structural obedience, producing a mere 7 format errors (a 0.2\% failure rate). Operating within its native computational tongue, its alignment remained rigid. When subsequently exposed to the English-dominant Mixed dataset, Kumru-2B's format failure escalated to approximately 30\%, validating the hypothesis that generative models inherently exhibit superior formatting stability when restricted entirely to their pre-training linguistic domain.
+Testing the \textit{Kumru-2B} model gave new insights into how well models stay on track in specific languages. Large global models (like Llama and Qwen) had trouble with "Explanation Bias"—when given Turkish prompts, they often explained the context in English. On the other hand, when tested only on Turkish, \textit{Kumru-2B} followed instructions perfectly, with almost no format errors. Since it was working in its native language, it stayed more stable. When tested on the English-dominant Mixed dataset, its errors increased to about 30\%, supporting the idea that models are more stable when kept within their original language.
 
 \section{LoRA Fine-Tuning Results: Diminishing Returns and Architectural Failures}
 
-To mitigate the Helpful AI Bias, Parameter-Efficient Fine-Tuning (PEFT) via LoRA was applied to the 15 Generative models for 1 Epoch. The results revealed striking divergence across model capacities and underlying architectures.
+To fix the Helpful AI Bias, Parameter-Efficient Fine-Tuning (PEFT) through LoRA was used for the 15 Generative models for 1 Epoch. The results showed a clear difference between model sizes and types.
 
 \subsection{Establishing the Floor and Ceiling of Generative Capacity}
-The operational "floor" of functional reasoning was established by the \textit{SmolLM-135M} model \cite{smollm2024}. Occupying a virtually nonexistent hardware footprint of 0.24 GB VRAM (as illustrated in Figure \ref{fig:vram_dist}), the model successfully overcame baseline format deviations to achieve a 96.5\% F1-Score post-adaptation. This confirms that ultra-lightweight Edge devices can act as primary phishing filters. 
+The lower limit of reasoning was shown by the \textit{SmolLM-135M} model \cite{smollm2024}. Using almost no hardware (0.24 GB VRAM, as shown in Figure \ref{fig:vram_dist}), the model overcame formatting issues to reach a 96.5\% F1-Score after training. This confirms that very small devices can work as phishing filters.
 
 \begin{figure}[H]
     \centering
@@ -29,20 +29,20 @@ The operational "floor" of functional reasoning was established by the \textit{S
 
 Similarly, the sub-billion \textit{Granite-4.0-350m} and \textit{Gemma-3-270m} architectures performed adequately, though they failed to map the semantic depths of complex OLTA-TR narrative subsets.
 
-Conversely, the "ceiling" of diminishing returns was empirically proven at the 1 Billion parameter threshold. \textit{TinyLlama-1.1B} achieved a peak diagnostic F1-Score of 98.9\% while consuming 2.00 GB of VRAM. Further scaling the parameter count to multibillion capacities—such as \textit{Llama-3.2-3B}, \textit{Gemma-3-4b}, or \textit{Qwen3.5-2B}—yielded indistinguishable F1 metrics (~98.9\%). This demonstrates that for binary classification loops, pushing Decoder capacities beyond 1.5B offers negligible inferential gains while exponentially increasing computational drag.
+On the other hand, the upper limit of improvements was found at 1 Billion parameters. \textit{TinyLlama-1.1B} reached a top F1-Score of 98.9\% while using 2.00 GB of VRAM. Scaling the parameters further to multibillion sizes—like \textit{Llama-3.2-3B}, \textit{Gemma-3-4b}, or \textit{Qwen3.5-2B}—gave almost the same results (~98.9\%). This shows that for simple classification, using models larger than 1.5B offers very small gains while greatly increasing the hardware needed.
 
 \subsection{The Failure of Hybrid Mamba/SSM Architectures under Standard LoRA}
 Perhaps the most significant negative experimental outcome emerged from the Non-Transformer Hybrid models (\textit{LFM2.5-1.2B}, \textit{Falcon-H1-Tiny-90M}, and \textit{Granite-4.0-H}). Before fine-tuning, these architectures demonstrated moderate success. \textit{LFM2.5-1.2B} processed the Mixed dataset in half the time of equivalent Transformers due to its Liquid (SSM) mechanics. 
 
-However, when standard linear LoRA \cite{hu2022lora} was applied to their adaptation matrices, their format obedience entirely collapsed. \textit{Falcon-H1-Tiny-90M} plummeted from a 32\% format failure rate to a 75\% hallucination rate post-training. Similarly, the Liquid architecture lost all formatting constraints, generating thousands of out-of-bounds responses. This thesis empirically sets a new hypothesis: standard LoRA injections, while highly efficient for Attention-based Transformers (as seen in TinyLlama and Qwen), maliciously disrupt the linear memory states of SSM/Hybrid models \cite{gu2023mamba}, breaking their fine-tuned classification utility entirely.
+However, when standard LoRA was used, their ability to follow formats completely broke. \textit{Falcon-H1-Tiny-90M} went from a 32\% format failure rate to a 75\% hallucination rate after training. Similarly, the Liquid model lost all formatting limits. This thesis sets a new idea: standard LoRA updates, while good for Transformer models, badly affect the memory states of SSM/Hybrid models, breaking their ability to classify correctly.
 
 
-\section{Comprehensive Quantitative Benchmark Results and Architectural Analysis}
+\section{Detailed Quantitative Benchmark Results and Architectural Analysis}
 
 Tables \ref{tab:decoder_base}, \ref{tab:decoder_ft}, and \ref{tab:encoder_all} systematically document the exact macro-averaged test metrics segregated by generative and encoder architectures. Models within each table are rigidly sorted by their overall F1-Score to concisely display architectural hierarchy.
 
 
-A critical observation derived directly from the latency metrics is the exponential performance gap between Generative Decoder architectures and Encoder-Only sequence classifiers (see Figure \ref{fig:latency_f1}). While decoder models required thousands of seconds to sequentially infer the test batches, functionally equivalent encoder models universally completed the same workload in under three hundred seconds. This extreme order-of-magnitude discrepancy in execution time, coupled with the encoders' absolute immunity to formatting errors, empirically reinforces the hypothesis that generative chat-based architectures are critically unsuited for real-time offline cybersecurity environments.
+A key point from the speed metrics is the huge performance gap between Generative Decoder models and Encoder-Only classifiers (see Figure \ref{fig:latency_f1}). While decoder models took thousands of seconds to process the test sets, equivalent encoder models finished the same work in under three hundred seconds. This extreme difference in speed, along with the encoders' lack of formatting errors, supports the idea that generative chat models are not suitable for real-time offline security.
 
 \begin{figure}[H]
     \centering
@@ -58,7 +58,7 @@ A critical observation derived directly from the latency metrics is the exponent
     \label{fig:vram_vs_latency}
 \end{figure}
 
-As illustrated in Figure \ref{fig:vram_vs_latency}, the hardware economics of the tested architectures reveal a stark dichotomy between the Generative (Decoder-Only) and Classification (Encoder-Only) paradigms. To contextualize the real-time operational constraints of a Security Operations Center (SOC) or an edge-deployed analytical gateway, an \textit{Optimal Deployment Threshold Zone} was empirically defined at sub-1.6GB Maximum VRAM allocation and sub-600s inference latency. 
+As shown in Figure \ref{fig:vram_vs_latency}, the hardware needs of the tested models show a clear difference between the Generative (Decoder-Only) and Classification (Encoder-Only) types. To understand the real-world limits of a Security Operations Center (SOC) or a local gateway, an \textit{Optimal Deployment Zone} was defined at under 1.6GB VRAM and under 600s speed.
 
 The topological scatter distribution dynamically demonstrates that all evaluated Encoder models, including the cutting-edge \textit{ModernBERT} \cite{warner2024modernbert} and the Turkish-specialized \textit{TabiBERT} \cite{tabibert2023}, natively cluster within this high-efficiency boundary. In profound contrast, while hyper-compact models like \textit{SmolLM-135M} maintain relatively low memory footprints, they suffer from extreme inference drag, pushing the temporal axis to unsustainable lengths. Conversely, advanced generative Decoders like \textit{Llama-3.2} and \textit{Qwen-2.5} expand significantly across both the temporal Y-axis and VRAM X-axis simultaneously. This graphical evidence substantially bolsters the core thesis hypothesis: for real-time Turkish phishing detection where processing throughput dictates security outcomes, Encoder architectures remain strictly superior in deployment logistics without sacrificing classification accuracy.
 
@@ -344,14 +344,12 @@ Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms an
 \label{tab:encoder_all}
 \end{table}
 
-The foundational hypothesis of this thesis posited that massive Generative architectures (Decoders) would naturally dominate classification due to their "reasoning depth." However, Table \ref{tab:encoder_all} decisively fractures this expectation. Mathematically constrained, sub-500M parameter Encoder architectures unequivocally surpassed generative titans in diagnostic precision and order-of-magnitude inference speed. This dominance is driven by \textit{Encoder Nativism}; unlike Decoders that predict token-by-token (left-to-right), Encoders bidirectionally process the entire payload simultaneously via Masked Language Modeling (MLM). Paired with advanced Rotary Position Embeddings (RoPE), models like mmBERT-Base (99.51\% F1) natively map text arrays to a binary classification head with absolute mathematical immunity to formatting vulnerabilities, establishing a new paradigm for real-time edge cybersecurity deployment.
+The basic idea of this thesis was that large Generative models (Decoders) would perform better due to their "reasoning depth." However, Table \ref{tab:encoder_all} clearly goes against this. Sub-500M parameter Encoder models clearly beat generative titans in both accuracy and speed. This is because of their built-in nature; unlike Decoders that predict word-by-word, Encoders process the whole text at once. Paired with advanced settings, models like mmBERT-Base (99.51\% F1) natively map text to a binary result without formatting errors, making them a better choice for real-time security.
 
 
 
 \subsection{Integration Fragility: The API Parser Crash Phenomenon}
-Beyond algorithmic accuracy, the most critical vulnerability of employing Generative models in autonomous cyber defense is \textit{Integration Fragility}. Industrial Security Information and Event Management (SIEM) systems fundamentally rely on deterministic boolean logic (e.g., parsers extracting a rigid "0" or "1" integer via JSON APIs). As mathematically evidenced in Table \ref{tab:decoder_ft} and visualized in Figure \ref{fig:format_errors}, even after exhaustive LoRA fine-tuning, smaller generative architectures such as \textit{Qwen2.5-0.5B-Instruct} produced 12,949 format errors (a 74.6\% failure rate), persisting in conversational outputs (e.g., \textit{"Based on my analysis, the email represents phishing because... Therefore: 1"}). 
-
-When an active cybersecurity proxy intercepts thousands of these conversational outputs, the strictly typed API parsers suffer systemic string mismatch errors and crash, disabling the entire quarantine pipeline. 
+Beyond accuracy, the biggest problem with using Generative models in cyber defense is \textit{Integration Issues}. Security systems rely on clear "0" or "1" answers. As shown in Table \ref{tab:decoder_ft} and Figure \ref{fig:format_errors}, even after training, smaller models like \textit{Qwen2.5-0.5B-Instruct} produced 12,949 format errors, often giving conversational answers instead of a single number. When a security tool gets thousands of these conversational answers, it causes errors and can crash the whole system.
 
 \begin{figure}[H]
     \centering
@@ -360,7 +358,7 @@ When an active cybersecurity proxy intercepts thousands of these conversational 
     \label{fig:format_errors}
 \end{figure}
 
-This thesis formulates the empirical conclusion that unless a Generative model is stabilized heavily by parameters (e.g., \textit{Llama-3.2}) or restricted natively by Monolingual boundaries (e.g., \textit{Kumru-2B}), its latent conversational volatility makes it operationally ineligible for deterministic API routing.
+This thesis concludes that unless a model is very large (like \textit{Llama-3.2}) or kept within its original language (like \textit{Kumru-2B}), its tendency to be conversational makes it not suitable for most security systems.
 
 \section{Classification Superiority of Encoder-Only Models}
 
@@ -394,7 +392,7 @@ In stark contrast, the \textit{Encoder-Only} architectures, particularly \textit
 
 \section{Interpretability Analysis: Visual Attention vs. Logical Rationale}
 \label{Section4.5}
-To investigate the ``Black Box'' nature of deep learning in cybersecurity, this thesis establishes a dual-layer interpretability framework. While standard detectors only provide a binary output, we evaluate the synergy between \textbf{Visual Feature Importance} (via mmBERT self-attention) and \textbf{Logical Causality Rationale} (via Llama-3.2 chain-of-thought generation).
+To investigate the ``Black Box'' nature of deep learning in cybersecurity, this thesis utilizes the \textbf{Dual-Layer Interpretability Framework (DLIF)} defined in Chapter 3. While standard detectors only provide a binary output, we evaluate the synergy between \textbf{Visual Intuition} (via mmBERT self-attention) and \textbf{Causal Reasoning} (via Llama-3.2 chain-of-thought generation).
 
 A necessary methodological adjustment was engineered when extracting decoder-based attention matrices for the Turkish dataset. Because the Llama-3.2 architecture utilizes a Byte-Level Byte-Pair Encoding (BPE) tokenizer, inherent multibyte Turkish characters (e.g., \textit{ı, ş, ğ}) are frequently fragmented into abstracted byte representations during processing. Direct decoding of these raw fragments causes severe UTF-8 formatting artifacts (mojibake) on graphical projections. To ensure the interpretability arrays remained academically verifiable and accurately reflected human-readable Turkish context, a customized artifact normalization pipeline—syndicating broken BPE arrays back into intact Turkish glyphs—was developed specifically for the heatmap generation script.
 
@@ -411,7 +409,7 @@ The Encoder-Only architectures (mmBERT) provide an ``Intuition Layer'' through b
 The heatmap reveals that the model successfully ignores generic filler words and focuses on high-information density tokens. By bidirectionally correlating the formal greeting with the consistent URL structure, mmBERT maintains a high trust score for legitimate institutional emails.
 
 \subsection{Llama-3.2 Causality Rationale: The Reasoning Layer}
-Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'' (Nedensellik). This causality rationale verbalizes the model's decision process. For comprehensive academic transparency, the natively generated Turkish rationales are structurally accompanied by English translations within the visual frames. Figure \ref{fig:xai_phish} demonstrates this on a high-urgency phishing sample.
+Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'' (Nedensellik). This causality rationale verbalizes the model's decision process. For detailed academic transparency, the natively generated Turkish rationales are structurally accompanied by English translations within the visual frames. Figure \ref{fig:xai_phish} demonstrates this on a high-urgency phishing sample.
 
 \begin{figure}[H]
     \centering

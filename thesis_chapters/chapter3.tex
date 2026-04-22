@@ -5,19 +5,19 @@ In this chapter, the details of the dataset construction, preprocessing pipeline
 
 \section{Dataset Creation and Theoretical Scope}
 
-The efficacy of modern phishing detection systems is increasingly defined not by the complexity of the model architecture alone, but by the quality, diversity, and representativeness of the training data. The primary objective of this thesis is to develop a content-based phishing detection model that prioritizes the linguistic and semantic structures of email communications over traditional, metadata-centric approaches such as URL blacklisting or header analysis \cite{tang2021survey}. While metadata analysis remains useful, it is often circumvented by sophisticated attackers utilizing legitimate infrastructure (e.g., compromised distinct domains or public mail services). Consequently, the semantic layer, comprising the text body and subject line, remains the most reliable surface for detecting intent \cite{heiding2024devising}.
+The effectiveness of modern phishing detection systems is now defined not just by the model itself, but by the quality and diversity of the training data. The main goal of this thesis is to build a detection model that focuses on the language and meaning of emails rather than just metadata like URL blacklists \cite{tang2021survey}. While metadata analysis is useful, it is often bypassed by advanced attackers using real services. So, the main content of the email remains the best place to find malicious intent \cite{heiding2024devising}.
 
-A critical gap identified in the existing literature is the overwhelming predominance of English-language datasets. This linguistic bias leaves morphologically rich and agglutinative languages, such as Turkish, underrepresented and vulnerable to localized social engineering attacks. To address this limitation and provide a novel contribution to the cybersecurity domain, this study constructs a \textbf{Hybrid Multilingual Data Repository}. This repository synthesizes extensive, academically validated English archives with a unique, synthetically generated Turkish corpus, specifically engineered to simulate local threat landscapes.
+A major problem found in current research is that most datasets focus almost entirely on English. This bias leaves languages with complex word structures, like Turkish, underrepresented and more prone to local attacks. To fix this, this study builds a \textbf{Hybrid Multilingual Data Repository}. This set combines validated English archives with a new set of synthetic Turkish emails, built specifically to show local threats.
 
-The fundamental design philosophy governing this dataset is the mitigation of model overfitting and the enhancement of cross-domain generalization. Accordingly, a strictly balanced distribution between phishing (positive) and legitimate (negative) samples has been maintained. Furthermore, the dataset integrates not only the email body texts but also the "Subject" headers. Given that attackers frequently utilize the subject line as a psychological "hook" to manipulate victims \cite{alkhalil2021phishing}, including this feature enables the model to perform a holistic semantic analysis, capturing the coherence between the subject and the body.
+The basic design philosophy behind this dataset is reducing model overfitting and improving how it works on new data. To do this, a strictly balanced distribution between phishing (positive) and legitimate (negative) samples has been maintained. Also, the dataset includes not only the email body but also the "Subject" lines. Since attackers often use the subject line as a psychological "hook" to trick victims \cite{alkhalil2021phishing}, including this allows the model to analyze the whole email, catching the link between the subject and the body.
 
 \section{Data Sources and Acquisition Strategy}
 
-The data infrastructure of this study is built upon two distinct pillars: historical ground truth derived from academic benchmarks and modern adversarial simulations generated specifically for this research.
+The data infrastructure of this study is built on two main parts: historical truth from academic sets and modern simulations created specifically for this research.
 
 \subsection{Academic Benchmark Datasets (The Foundation)}
 
-To establish a robust baseline and ensure data standardization, the historical portion of this repository was derived from the MeAJOR Corpus (Merged email Assets from Joint Open-source Repositories) \cite{mendes2025meajor}. Utilizing MeAJOR as a foundational aggregation framework allowed for the mitigation of common issues found in raw heterogeneous sources, such as inconsistent character encodings and HTML noise.
+To build a strong baseline and keep the data consistent, the historical part was taken from the MeAJOR Corpus (Merged email Assets from Joint Open-source Repositories) \cite{mendes2025meajor}. Using MeAJOR as a basic data gathering tool helped reduce common issues found in raw mixed sources, such as encoding errors and HTML noise.
 
 However, to align with the specific requirements of Small Language Models (SLMs) and to avoid historical biases, a selective filtration strategy was applied. Legacy corporate archives heavily prone to overfitting, such as the Enron Corpus, were excluded in favor of more diverse spam/ham collections. Instead, the following high-quality subsets were extracted and re-engineered for this study:
 
@@ -52,11 +52,11 @@ For the 7,223 legitimate communications, the prompt architecture applied strict 
 
 \section{Preprocessing and Feature Engineering Pipeline}
 
-Raw email data is inherently noisy and unstructured. To render this data compatible with the input requirements of Deep Learning models, specifically Small Language Models (SLMs), a comprehensive preprocessing pipeline was implemented.
+Raw email data is naturally messy and unstructured. To make this data work with Deep Learning models, especially Small Language Models (SLMs), a thorough cleaning process was done.
 
 \subsection{Noise Reduction and Standardization}
 
-Data aggregated from heterogeneous sources underwent a rigorous cleaning pipeline to achieve structural homogeneity. This process primarily entailed normalization, where non-printable characters, escape sequences (e.g., $\backslash n$, $\backslash t$), and corrupted encoding artifacts were systematically removed to prevent disruptions during tokenization. Diverging from traditional NLP workflows where hyperlinks are often discarded, this study preserved URLs as integral textual tokens, positing that the specific structural composition of a URL acts as a critical determinant of phishing intent. Furthermore, to compel the model to focus exclusively on the semantic payload of the message rather than technical metadata, headers such as \textit{Received-SPF} and \textit{DKIM-Signature} were stripped from the raw text.
+Data gathered from mixed sources went through a strict cleaning process to make the structure consistent. This process mostly involved cleaning non-printable characters and broken encoding to prevent issues during tokenization. Unlike traditional NLP tasks where links are often removed, this study kept URLs since they are a key factor in finding phishing intent. Also, to force the model to focus on the text of the message rather than technical data, headers like \textit{Received-SPF} and \textit{DKIM-Signature} were removed.
 
 \subsection{Imputation of Missing Headers}
 In content-based analysis, the "Subject" line serves as a critical initial feature. Analysis revealed that subject information was missing for 22,554 emails. Simply discarding these samples would result in significant data loss. Instead, a specific token tagging strategy was employed: missing headers were imputed with the \textbf{[NO SUBJECT]} token. This allows the model to treat the absence of a subject line as a learnable feature, potentially correlating it with specific types of spam or low-effort phishing attempts.
@@ -103,7 +103,7 @@ A central objective of this research is measuring robustness within the low-reso
 This multi-tiered stratification strategy guarantees that foundational benchmarks reflect the models' overall generalization capability, while simultaneously enabling a robust, zero-leakage evaluation protocol localized entirely on the Turkish target domain.
 
 \section{Model Architectures and Selection Criteria}
-To rigorously evaluate the efficacy of Small Language Models ($\le$ 3B parameters) in detecting phishing intents within constrained low-resource environments, a dual-track architectural comparison was established. This study juxtaposes the generative reasoning capabilities of \textit{Decoder-Only / Hybrid architectures} against the highly efficient sequence classification paradigms of \textit{Encoder-Only models}. In total, 26 state-of-the-art distinct pre-trained language models were selected.
+To test how well Small Language Models ($\le$ 3B parameters) find phishing in limited environments, two different model types were compared. This study looks at the reasoning abilities of \textit{Decoder-Only / Hybrid models} against the efficiency of \textit{Encoder-Only models}. In total, 26 different models were chosen.
 
 \subsection{Decoder-Only and Hybrid Models (Generative Paradigm)}
 Decoder models inherently predict the next token in a sequence (Causal Language Modeling). In this thesis, 15 prominent lightweight generating architectures (spanning 135M to 4B parameters) were selected to evaluate their ability to reason over long contextual texts and generate structural indicators of phishing. Crucially, strictly the \textbf{Instruction-Tuned (-Instruct)} variants of these models were utilized rather than their unaligned Base counterparts. While Base models are optimized purely for open-ended next-token prediction, Instruct variants have undergone extensive alignment (e.g., Supervised Fine-Tuning and RLHF). This alignment is fundamentally necessary to ensure the models can comprehend complex zero-shot analytical prompts, perform structured reasoning, and reliably restrict their outputs to rigid binary classification formats without generating anomalous text. The selection was strategically grouped to isolate specific architectural strengths:
@@ -114,7 +114,7 @@ Decoder models inherently predict the next token in a sequence (Causal Language 
     \item \textbf{State Space Models (SSM) and Hybrids:} To test alternatives to pure attention mechanisms, \textit{Falcon-H1-Tiny-90M} and \textit{Granite-4.0-H-350M} were included. These hybrid architectures (combining Transformers with Mamba/SSM blocks \cite{gu2023mamba}) theoretically offer linear-time sequence modeling, drastically reducing memory usage for long phishing narratives.
 \end{itemize}
 
-Given their larger parameter counts compared to typical classifiers, full fine-tuning is computationally prohibitive. Therefore, \textbf{Low-Rank Adaptation (LoRA)} was implemented to surgically update specific attention matrices while freezing the vast majority of pre-trained weights. Furthermore, to adhere strictly to the thesis's low-resource hypothesis, \textbf{4-bit Quantization (NF4)} via the \textit{BitsAndBytes} configuration was dynamically applied specifically to models exceeding 1.5 billion parameters. This hybrid approach allowed for the execution of billion-parameter inference on standard consumer hardware without significant diagnostic degradation.
+Since these models are large, full training is too expensive. Therefore, \textbf{Low-Rank Adaptation (LoRA)} was used to specifically update certain parts of the model while freezing the rest. Also, to keep the thesis's goal of using low resources, \textbf{4-bit Quantization (NF4)} was used for models over 1.5 billion parameters. This allowed the models to run on standard hardware without losing much quality.
 
 The Decoder experimental pipeline involved a two-phase assessment:
 \begin{enumerate}
@@ -125,7 +125,7 @@ The Decoder experimental pipeline involved a two-phase assessment:
 \subsection{Encoder-Only Models (Classification Paradigm)}
 Unlike Decoders, Encoder models (derived from the BERT lineage) create deep bidirectional contextual embeddings of the text sequence but lack inherent text generation capabilities. Thus, their evaluation methodology necessitated a fundamentally different approach. 
 
-For this comparison, 11 high-efficiency Encoder architectures (ranging from 68M to 400M parameters) were selected. The portfolio was meticulously curated to contrast classical, domain-specific baselines against the absolute bleeding-edge of encoder research:
+For this comparison, 11 high-efficiency Encoder models (ranging from 68M to 400M parameters) were chosen. The set of models was carefully picked to contrast older baselines with the latest encoder research:
 
 \begin{itemize}
     \item \textbf{Turkish Monolingual Baselines:} \textit{BERTurk} (110M) \cite{stefan_schweter_2020_3770924} and its distilled variant \textit{DistilBERT-Turkish} (68M) serve as the historical gold standards for Turkish NLP tasks, providing a baseline metric for language-specific pre-training.
@@ -138,14 +138,14 @@ Because these models maintain extremely small memory footprints compared to gene
 Instead, a \textbf{Full Fine-Tuning} methodology utilizing a standard Sequence Classification head (\textit{AutoModelForSequenceClassification}) was applied. The models were fine-tuned end-to-end to directly map the email context into binary logit probabilities (Phishing vs. Legitimate).
 
 \section{Evaluation Metrics and Software Specifications}
-The evaluation phase processed each test partition (Mixed Language and Turkish-Only) independently. Precision, Recall, and Accuracy score trajectories were tracked dynamically; however, the primary arbiter of detection efficacy within this research is the \textbf{Macro F1-Score}. This decision reflects the imperative need to penalize both False Positives (mislabeling legitimate corporate communication) and False Negatives (admitting malicious payloads) equally.
+The test phase looked at each part (Mixed Language and Turkish-Only) separately. Precision, Recall, and Accuracy scores were tracked; however, the main measure of success in this research is the \textbf{Macro F1-Score}. This is because it is critical to catch both False Positives (wrongly flagging safe emails) and False Negatives (missing malicious emails) equally.
 
-In concordance with the thesis constraint modeling 'Low-Resource Environments', two critical infrastructural metrics were uniquely recorded during every inference loop:
+In line with the thesis goal of modeling 'Low-Resource Environments', two main system metrics were recorded:
 \begin{enumerate}
-    \item \textbf{End-to-End Latency (Seconds):} Total inference time taken to process the testing dataset structure batch.
-    \item \textbf{CUDA Maximum Memory Allocation (GB):} The absolute peak Virtual RAM (VRAM) footprint requested from the NVIDIA Graphic Processing Unit during sustained batch inference.
+    \item \textbf{Speed (Seconds):} Total time taken to process the test data.
+    \item \textbf{Memory Use (GB):} The highest Virtual RAM (VRAM) used by the GPU during testing.
 \end{enumerate}
-These infrastructural footprint recordings form the critical comparative bridge assessing whether the theoretical precision gains of generative Decoder models offset their inherently heavier classification costs when contrasted directly against ultra-lightweight Sequence Encoders.
+These measurements help show if the accuracy gains of generative models are worth their higher processing needs compared to ultra-lightweight encoders.
 
 \section{Experimental Configuration and Reproducibility}
 To ensure the strict reproducibility of the results and to isolate the architectural capabilities of the models from environmental variations, a standardized training framework was explicitly defined for both architectural paradigms.
@@ -202,7 +202,10 @@ During inference, models were constrained to output a maximum of exactly 5 new t
 
 \section{Interpretability Methodology: Dual-Layer XAI}
 \label{Section3.8}
-Beyond quantitative performance, this thesis implements a dual-layer Explainable AI (XAI) pipeline to validate the models' decision-making logic. This framework is designed to bridge the gap between bidirectional visual intuition and linear causal reasoning.
+Beyond quantitative performance, this thesis implements a \textbf{Dual-Layer Interpretability Framework (DLIF)} to validate the models' decision-making logic. This framework is designed to bridge the gap between bidirectional visual intuition (how the model perceives the text) and linear causal reasoning (how the model explains its conclusion).
+
+\subsection{The Duality of Intuition and Reasoning}
+The DLIF works on the principle that a single source of truth is often insufficient for security forensics. We treat the Encoder-based attention patterns as "Intuition"—a rapid, non-verbal signal of where the risk is concentrated. We treat the Decoder-based Chain-of-Thought as "Reasoning"—a structured, verbalized explanation that justifies the intuition. By matching these two layers, we can identify cases where a model correctly flags a threat but for the wrong reasons (e.g., focusing on a name rather than a link), which is critical for identifying model bias.
 
 \subsection{Visual Attention Extraction (Encoder Layer)}
 The interpretability for encoder-only models (specifically mmBERT) is derived from the \textbf{Self-Attention Weights} of the final Transformer layer. The following extraction pipeline was implemented:
