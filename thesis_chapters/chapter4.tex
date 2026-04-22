@@ -161,7 +161,6 @@ The topological scatter distribution dynamically demonstrates that all evaluated
 \caption{Generative Models: Zero-Shot (Base) Performance}
 \label{tab:decoder_base}
 \end{table}
-
 The empirical data in Table \ref{tab:decoder_base} highlights a fundamental vulnerability in generative models: the \textit{Helpful AI Bias}. The near-zero F1 scores (0.00\% to 0.05\%) observed in the base evaluations of architectures like Qwen2.5-0.5B and Granite did not indicate an inability to detect phishing. Because these models are structurally aligned for Helpfulness (RLHF), they failed the strict API parsing constraint, choosing to generate conversational analyses (e.g., "This email is phishing because...") instead of outputting the requested binary tokens, causing 100\% classification failure in automated pipelines.
 
 
@@ -259,7 +258,6 @@ The empirical data in Table \ref{tab:decoder_base} highlights a fundamental vuln
 \caption{Generative Models: LoRA Fine-Tuned Performance}
 \label{tab:decoder_ft}
 \end{table}
-
 Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms and instruction-tuning allow computationally heavy models like Llama-3.2-1B and Qwen3.5-2B to largely overcome the formatting bias, achieving near-perfect metrics ranging from 98\% to 100\%. However, the table also isolates a profound architectural failure regarding State Space Models (SSMs). While standard Transformer attention matrices adapt gracefully to LoRA, the temporal linear memory states of Hybrids like LFM2.5 and Falcon-H1 collapsed violently under identical low-rank injections, hallucinating thousands of out-of-bounds format errors. This proves that standard PEFT methodologies are highly volatile when applied to recurrent sequence mechanics.
 
 
@@ -343,7 +341,6 @@ Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms an
 \caption{Encoder-Only Sequence Classification Models Performance}
 \label{tab:encoder_all}
 \end{table}
-
 The basic idea of this thesis was that large Generative models (Decoders) would perform better due to their "reasoning depth." However, Table \ref{tab:encoder_all} clearly goes against this. Sub-500M parameter Encoder models clearly beat generative titans in both accuracy and speed. This is because of their built-in nature; unlike Decoders that predict word-by-word, Encoders process the whole text at once. Paired with advanced settings, models like mmBERT-Base (99.51\% F1) natively map text to a binary result without formatting errors, making them a better choice for real-time security.
 
 
