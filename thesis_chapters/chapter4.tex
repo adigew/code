@@ -5,7 +5,7 @@ In this chapter, the empirical findings of the phishing detection experiments ar
 
 \section{Zero-Shot and Structural Evaluation of Generative Models}
 
-Prior to task-specific LoRA fine-tuning, evaluating the Base capabilities of the 15 Decoder-Only and Hybrid architectures is critical. Because generative models are inherently trained for Causal Language Modeling and instruction-following, they possess a latent capability for zero-shot text classification. In this study, the generative portfolio included the \textit{Qwen} series (Qwen2.5-0.5B, Qwen3-0.6B, Qwen3.5-0.8B, Qwen3.5-2B), the \textit{Gemma} architectures (Gemma-3-270m, Gemma-2-2b, Gemma-3-4b), the \textit{Llama} architectures (Llama-3.2-1B, Llama-3.2-3B, TinyLlama-1.1B), the \textit{Phi} series (Phi-3-mini, Phi-4-mini), IBM's \textit{Granite-4.0-350m}, and the monolingual \textit{Kumru-2B}. To generate the foundational Vesta synthetic dataset, advanced orchestrators such as \textit{GPT-OSS-120B} and \textit{DeepSeek-R1-671B} were utilized as adversarial agents. Additionally, experimental Hybrid State Space Models (SSMs) such as \textit{Falcon-H1-Tiny-90M}, \textit{Granite-4.0-H-350M}, and \textit{LFM2.5-1.2B} were evaluated to test alternative computational methods.
+Prior to task-specific LoRA fine-tuning, evaluating the Base capabilities of the 15 Decoder-Only and Hybrid architectures is critical. Because generative models are inherently trained for Causal Language Modeling and instruction-following, they possess a latent capability for zero-shot text classification. In this study, the generative portfolio included the \textit{Qwen} series (Qwen2.5-0.5B, Qwen3-0.6B, Qwen3.5-0.8B, Qwen3.5-2B) \cite{qwen25}, the \textit{Gemma} architectures (Gemma-3-270m, Gemma-2-2b, Gemma-3-4b) \cite{gemma2}, the \textit{Llama} architectures (Llama-3.2-1B, Llama-3.2-3B, TinyLlama-1.1B) \cite{llama32, tinyllama_2024}, the \textit{Phi} series (Phi-3-mini, Phi-4-mini) \cite{phi3}, IBM's \textit{Granite-4.0-350m} \cite{granite_2024}, and the monolingual \textit{Kumru-2B} \cite{kumru2024}. To generate the foundational Vesta synthetic dataset, advanced orchestrators such as \textit{GPT-OSS-120B} and \textit{DeepSeek-R1-671B} were utilized as adversarial agents. Additionally, experimental Hybrid State Space Models (SSMs) such as \textit{Falcon-H1-Tiny-90M} \cite{falcon_h1_2024}, \textit{Granite-4.0-H-350M} \cite{granite_2024}, and \textit{LFM2.5-1.2B} \cite{lfm2024} were evaluated to test alternative computational methods.
 
 \subsection{The Format Compliance Paradox and Helpful AI Bias}
 A prominent finding across the zero-shot prompting of these models emerged regarding structural obedience. The architectures were strictly prompted to generate ONLY binary tokens ("0" or "1"). The \textit{Qwen3-0.6B} architecture, despite its exceptional underlying diagnostic logic (calculating 98.5\% accuracy on valid predictions), exhibited a catastrophic formatting failure rate of 74.1\% (12,858 instances out of 17,340) on the Mixed dataset. Instead of collapsing its output into a single binary logit, it persistently generated verbose, conversational explanations. This phenomenon was consistently observed across the \textit{Gemma} and \textit{Phi} base models, emphasizing a critical API deployment limitation known as \textit{Helpful AI Bias}: modern generative frameworks prioritize conversational helpfulness over systematic Boolean formatting.
@@ -18,7 +18,7 @@ The zero-shot evaluation of the \textit{Kumru-2B} model provided novel insights 
 To mitigate the Helpful AI Bias, Parameter-Efficient Fine-Tuning (PEFT) via LoRA was applied to the 15 Generative models for 1 Epoch. The results revealed striking divergence across model capacities and underlying architectures.
 
 \subsection{Establishing the Floor and Ceiling of Generative Capacity}
-The operational "floor" of functional reasoning was established by the \textit{SmolLM-135M} model. Occupying a virtually nonexistent hardware footprint of 0.24 GB VRAM, the model successfully overcame baseline format deviations to achieve a 96.5\% F1-Score post-adaptation. This confirms that ultra-lightweight Edge devices can act as primary phishing filters. 
+The operational "floor" of functional reasoning was established by the \textit{SmolLM-135M} model \cite{smollm2024}. Occupying a virtually nonexistent hardware footprint of 0.24 GB VRAM, the model successfully overcame baseline format deviations to achieve a 96.5\% F1-Score post-adaptation. This confirms that ultra-lightweight Edge devices can act as primary phishing filters. 
 
 \begin{figure}[H]
     \centering
@@ -60,7 +60,7 @@ A critical observation derived directly from the latency metrics is the exponent
 
 As illustrated in Figure \ref{fig:vram_vs_latency}, the hardware economics of the tested architectures reveal a stark dichotomy between the Generative (Decoder-Only) and Classification (Encoder-Only) paradigms. To contextualize the real-time operational constraints of a Security Operations Center (SOC) or an edge-deployed analytical gateway, an \textit{Optimal Deployment Threshold Zone} was empirically defined at sub-1.6GB Maximum VRAM allocation and sub-600s inference latency. 
 
-The topological scatter distribution dynamically demonstrates that all evaluated Encoder models, including the cutting-edge \textit{ModernBERT} and the Turkish-specialized \textit{TabiBERT}, natively cluster within this high-efficiency boundary. In profound contrast, while hyper-compact models like \textit{SmolLM-135M} maintain relatively low memory footprints, they suffer from extreme inference drag, pushing the temporal axis to unsustainable lengths. Conversely, advanced generative Decoders like \textit{Llama-3.2} and \textit{Qwen-2.5} expand significantly across both the temporal Y-axis and VRAM X-axis simultaneously. This graphical evidence substantially bolsters the core thesis hypothesis: for real-time Turkish phishing detection where processing throughput dictates security outcomes, Encoder architectures remain strictly superior in deployment logistics without sacrificing classification accuracy.
+The topological scatter distribution dynamically demonstrates that all evaluated Encoder models, including the cutting-edge \textit{ModernBERT} \cite{warner2024modernbert} and the Turkish-specialized \textit{TabiBERT} \cite{tabibert2023}, natively cluster within this high-efficiency boundary. In profound contrast, while hyper-compact models like \textit{SmolLM-135M} maintain relatively low memory footprints, they suffer from extreme inference drag, pushing the temporal axis to unsustainable lengths. Conversely, advanced generative Decoders like \textit{Llama-3.2} and \textit{Qwen-2.5} expand significantly across both the temporal Y-axis and VRAM X-axis simultaneously. This graphical evidence substantially bolsters the core thesis hypothesis: for real-time Turkish phishing detection where processing throughput dictates security outcomes, Encoder architectures remain strictly superior in deployment logistics without sacrificing classification accuracy.
 
 
 \begin{table}[H]
@@ -73,86 +73,86 @@ The topological scatter distribution dynamically demonstrates that all evaluated
 
 %% Gemma
 \multirow{4}{*}{\textbf{Gemma}}
-  & \multirow{2}{*}{gemma-3-270m-it} & \multirow{2}{*}{270M}
+  & \multirow{2}{*}{gemma-3-270m-it \cite{gemma2}} & \multirow{2}{*}{270M}
   & Turkish & 0.5279 & 0.6835 & 58 & 22.63 & 1078.6 \\
   & & & Mixed & 0.5069 & 0.6453 & 721 & 22.63 & 10200.6 \\
 \cline{2-9}
-  & \multirow{2}{*}{gemma-3-1b-it} & \multirow{2}{*}{1B}
+  & \multirow{2}{*}{gemma-3-1b-it \cite{gemma2}} & \multirow{2}{*}{1B}
   & Turkish & 0.5456 & 0.7060 & \textbf{6} & 1.85 & 703.3 \\
   & & & Mixed & 0.4863 & 0.6506 & 3852 & 1.85 & 4478.7 \\
 \hline
 
 %% Qwen
 \multirow{6}{*}{\textbf{Qwen}}
-  & \multirow{2}{*}{Qwen2.5-0.5B-Instruct} & \multirow{2}{*}{0.5B}
+  & \multirow{2}{*}{Qwen2.5-0.5B-Instruct \cite{qwen25}} & \multirow{2}{*}{0.5B}
   & Turkish & 0.4540 & 0.0000 & 10 & 0.91 & 606.6 \\
   & & & Mixed & 0.5179 & 0.0040 & 3931 & 0.91 & 3750.5 \\
 \cline{2-9}
-  & \multirow{2}{*}{Qwen3-0.6B} & \multirow{2}{*}{0.6B}
+  & \multirow{2}{*}{Qwen3-0.6B \cite{qwen25}} & \multirow{2}{*}{0.6B}
   & Turkish & 0.5506 & 0.7088 & 21 & 1.39 & 761.8 \\
   & & & Mixed & 0.4815 & 0.6473 & 3966 & 1.39 & 4747.5 \\
 \cline{2-9}
-  & \multirow{2}{*}{Qwen3.5-2B} & \multirow{2}{*}{2B}
+  & \multirow{2}{*}{Qwen3.5-2B \cite{qwen25}} & \multirow{2}{*}{2B}
   & Turkish & 0.5738 & 0.7105 & 9 & 3.43 & 1160.5 \\
   & & & Mixed & 0.5319 & 0.6219 & 3906 & 3.43 & 7418.0 \\
 \hline
 
 %% Phi
 \multirow{2}{*}{\textbf{Phi}}
-  & \multirow{2}{*}{Phi-3-mini-4k-instruct} & \multirow{2}{*}{3.8B}
+  & \multirow{2}{*}{Phi-3-mini-4k-instruct \cite{phi3}} & \multirow{2}{*}{3.8B}
   & Turkish & 0.5509 & 0.7091 & 23 & 2.53 & 916.7 \\
   & & & Mixed & 0.5426 & 0.6888 & 6871 & 2.53 & 6101.9 \\
 \hline
 
 %% Falcon
 \multirow{2}{*}{\textbf{Falcon}}
-  & \multirow{2}{*}{Falcon-H1-Tiny-90M-Instruct} & \multirow{2}{*}{90M}
+  & \multirow{2}{*}{Falcon-H1-Tiny-90M-Instruct \cite{falcon_h1_2024}} & \multirow{2}{*}{90M}
   & Turkish & 0.5548 & 0.7105 & 933 & 0.99 & 1007.9 \\
   & & & Mixed & 0.5134 & 0.6681 & 8502 & 0.99 & 7987.3 \\
 \hline
 
 %% TinyLlama
 \multirow{2}{*}{\textbf{TinyLlama}}
-  & \multirow{2}{*}{TinyLlama-1.1B-Chat-v1.0} & \multirow{2}{*}{1.1B}
+  & \multirow{2}{*}{TinyLlama-1.1B-Chat-v1.0 \cite{tinyllama_2024}} & \multirow{2}{*}{1.1B}
   & Turkish & \textbf{0.6385} & \textbf{0.7183} & 808 & 2.00 & 498.0 \\
   & & & Mixed & 0.5909 & 0.4793 & 7677 & 2.00 & 3350.0 \\
 \hline
 
 %% SmolLM
 \multirow{2}{*}{\textbf{SmolLM}}
-  & \multirow{2}{*}{SmolLM-135M-Instruct} & \multirow{2}{*}{135M}
+  & \multirow{2}{*}{SmolLM-135M-Instruct \cite{smollm2024}} & \multirow{2}{*}{135M}
   & Turkish & 0.5711 & 0.7170 & 13 & \textbf{0.25} & 700.0 \\
   & & & Mixed & 0.5210 & 0.6616 & 4583 & \textbf{0.25} & 4145.9 \\
 \hline
 
 %% Llama
 \multirow{2}{*}{\textbf{Llama}}
-  & \multirow{2}{*}{Llama-3.2-1B-Instruct} & \multirow{2}{*}{1.2B}
+  & \multirow{2}{*}{Llama-3.2-1B-Instruct \cite{llama32}} & \multirow{2}{*}{1.2B}
   & Turkish & 0.4440 & 0.0013 & 13 & 2.23 & 414.5 \\
   & & & Mixed & 0.4812 & 0.0580 & 4012 & 2.23 & 3022.9 \\
 \hline
 
 %% Granite
 \multirow{4}{*}{\textbf{Granite}}
-  & \multirow{2}{*}{granite-4.0-350m} & \multirow{2}{*}{350M}
+  & \multirow{2}{*}{granite-4.0-350m \cite{granite_2024}} & \multirow{2}{*}{350M}
   & Turkish & 0.4526 & 0.0038 & 10 & 0.65 & 295.6 \\
   & & & Mixed & 0.6076 & 0.4043 & 3753 & 0.65 & 2316.5 \\
 \cline{2-9}
-  & \multirow{2}{*}{granite-4.0-h-350m} & \multirow{2}{*}{350M}
+  & \multirow{2}{*}{granite-4.0-h-350m \cite{granite_2024}} & \multirow{2}{*}{350M}
   & Turkish & 0.4554 & 0.0051 & 10 & 6.13 & 1714.6 \\
   & & & Mixed & 0.5211 & 0.0615 & 3756 & 6.13 & 14440.6 \\
 \hline
 
 %% LFM
 \multirow{2}{*}{\textbf{LFM}}
-  & \multirow{2}{*}{LFM2.5-1.2B-Instruct} & \multirow{2}{*}{1.2B}
+  & \multirow{2}{*}{LFM2.5-1.2B-Instruct \cite{lfm2024}} & \multirow{2}{*}{1.2B}
   & Turkish & 0.4549 & 0.0335 & 11 & 2.14 & \textbf{166.7} \\
   & & & Mixed & 0.5638 & 0.2943 & 3971 & 2.14 & 1516.2 \\
 \hline
 
 %% Kumru
 \multirow{2}{*}{\textbf{Kumru}}
-  & \multirow{2}{*}{Kumru-2B} & \multirow{2}{*}{2B}
+  & \multirow{2}{*}{Kumru-2B \cite{kumru2024}} & \multirow{2}{*}{2B}
   & Turkish & 0.4741 & 0.1426 & 11 & 4.33 & 428.7 \\
   & & & Mixed & 0.5606 & 0.3499 & 5637 & 4.33 & 3173.8 \\
 \hline
@@ -175,82 +175,82 @@ The empirical data in Table \ref{tab:decoder_base} highlights a fundamental vuln
 
 %% Llama
 \multirow{2}{*}{\textbf{Llama}}
-  & \multirow{2}{*}{Llama-3.2-1B-Instruct} & \multirow{2}{*}{1.2B}
+  & \multirow{2}{*}{Llama-3.2-1B-Instruct \cite{llama32}} & \multirow{2}{*}{1.2B}
   & Turkish & \textbf{1.0000} & \textbf{1.0000} & 2844 & 2.25 & 675.5 \\
   & & & Mixed & 0.9922 & 0.9912 & 11563 & 2.25 & 4205.5 \\
 \hline
 
 %% Qwen
 \multirow{6}{*}{\textbf{Qwen}}
-  & \multirow{2}{*}{Qwen3.5-2B} & \multirow{2}{*}{2B}
+  & \multirow{2}{*}{Qwen3.5-2B \cite{qwen25}} & \multirow{2}{*}{2B}
   & Turkish & 0.9878 & 0.9893 & 158 & 3.43 & 1330.9 \\
   & & & Mixed & 0.9888 & 0.9890 & 4972 & 3.43 & 8628.2 \\
 \cline{2-9}
-  & \multirow{2}{*}{Qwen3-0.6B} & \multirow{2}{*}{0.6B}
+  & \multirow{2}{*}{Qwen3-0.6B \cite{qwen25}} & \multirow{2}{*}{0.6B}
   & Turkish & 0.9875 & 0.9852 & 714 & 1.36 & 2310.8 \\
   & & & Mixed & 0.9855 & 0.9813 & 12858 & 1.36 & 10780.1 \\
 \cline{2-9}
-  & \multirow{2}{*}{Qwen2.5-0.5B-Instruct} & \multirow{2}{*}{0.5B}
+  & \multirow{2}{*}{Qwen2.5-0.5B-Instruct \cite{qwen25}} & \multirow{2}{*}{0.5B}
   & Turkish & 0.9619 & 0.9662 & 1925 & 0.90 & 1045.2 \\
   & & & Mixed & 0.9866 & 0.9746 & 12949 & 0.90 & 7053.6 \\
 \hline
 
 %% TinyLlama
 \multirow{2}{*}{\textbf{TinyLlama}}
-  & \multirow{2}{*}{TinyLlama-1.1B-Chat-v1.0} & \multirow{2}{*}{1.1B}
+  & \multirow{2}{*}{TinyLlama-1.1B-Chat-v1.0 \cite{tinyllama_2024}} & \multirow{2}{*}{1.1B}
   & Turkish & 0.9853 & 0.9864 & 12 & 2.00 & 872.2 \\
   & & & Mixed & 0.9898 & 0.9893 & 4434 & 2.00 & 5291.3 \\
 \hline
 
 %% Gemma
 \multirow{4}{*}{\textbf{Gemma}}
-  & \multirow{2}{*}{gemma-3-1b-it} & \multirow{2}{*}{1B}
+  & \multirow{2}{*}{gemma-3-1b-it \cite{gemma2}} & \multirow{2}{*}{1B}
   & Turkish & 0.9870 & 0.9881 & 17 & 1.83 & 1287.0 \\
   & & & Mixed & 0.9863 & 0.9858 & 4059 & 1.83 & 8365.6 \\
 \cline{2-9}
-  & \multirow{2}{*}{gemma-3-270m-it} & \multirow{2}{*}{270M}
+  & \multirow{2}{*}{gemma-3-270m-it \cite{gemma2}} & \multirow{2}{*}{270M}
   & Turkish & 0.9655 & 0.9679 & \textbf{0} & 22.50 & 878.1 \\
   & & & Mixed & 0.9589 & 0.9607 & 14 & 22.50 & 10493.6 \\
 \hline
 
 %% Kumru
 \multirow{2}{*}{\textbf{Kumru}}
-  & \multirow{2}{*}{Kumru-2B} & \multirow{2}{*}{2B}
+  & \multirow{2}{*}{Kumru-2B \cite{kumru2024}} & \multirow{2}{*}{2B}
   & Turkish & 0.9839 & 0.9851 & 7 & 4.37 & 723.7 \\
   & & & Mixed & 0.9865 & 0.9859 & 5354 & 4.37 & 5121.4 \\
 \hline
 
 %% Phi
 \multirow{2}{*}{\textbf{Phi}}
-  & \multirow{2}{*}{Phi-3-mini-4k-instruct} & \multirow{2}{*}{3.8B}
+  & \multirow{2}{*}{Phi-3-mini-4k-instruct \cite{phi3}} & \multirow{2}{*}{3.8B}
   & Turkish & 0.9755 & 0.9773 & 12 & 2.93 & 1058.5 \\
   & & & Mixed & 0.9843 & 0.9836 & 4416 & 2.93 & 7120.6 \\
 \hline
 
 %% Falcon
 \multirow{2}{*}{\textbf{Falcon}}
-  & \multirow{2}{*}{Falcon-H1-Tiny-90M-Instruct} & \multirow{2}{*}{90M}
+  & \multirow{2}{*}{Falcon-H1-Tiny-90M-Instruct \cite{falcon_h1_2024}} & \multirow{2}{*}{90M}
   & Turkish & 0.9743 & 0.9786 & 382 & 1.00 & 1412.0 \\
   & & & Mixed & 0.9785 & 0.9846 & 13158 & 1.00 & 11863.4 \\
 \hline
 
 %% Granite
 \multirow{2}{*}{\textbf{Granite}}
-  & \multirow{2}{*}{granite-4.0-350m} & \multirow{2}{*}{350M}
+  & \multirow{2}{*}{granite-4.0-350m \cite{granite_2024}} & \multirow{2}{*}{350M}
   & Turkish & 0.9716 & 0.9740 & 86 & 0.64 & 950.1 \\
   & & & Mixed & 0.9790 & 0.9761 & 5331 & 0.64 & 5527.0 \\
 \hline
 
 %% SmolLM
 \multirow{2}{*}{\textbf{SmolLM}}
-  & \multirow{2}{*}{SmolLM-135M-Instruct} & \multirow{2}{*}{135M}
+  & \multirow{2}{*}{SmolLM-135M-Instruct \cite{smollm2024}} & \multirow{2}{*}{135M}
   & Turkish & 0.9566 & 0.9600 & 13 & \textbf{0.25} & 1114.2 \\
   & & & Mixed & 0.9670 & 0.9653 & 4223 & \textbf{0.25} & 14500.7 \\
 \hline
 
 %% LFM
 \multirow{2}{*}{\textbf{LFM}}
-  & \multirow{2}{*}{LFM2.5-1.2B-Instruct} & \multirow{2}{*}{1.2B}
+  & \multirow{2}{*}{LFM2.5-1.2B-Instruct \cite{lfm2024}} & \multirow{2}{*}{1.2B}
   & Turkish & 0.9508 & 0.9356 & 735 & 2.17 & \textbf{385.9} \\
   & & & Mixed & 0.9679 & 0.9571 & 6257 & 2.17 & 2448.9 \\
 \hline
@@ -273,68 +273,68 @@ Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms an
 
 %% mmBERT
 \multirow{4}{*}{\textbf{mmBERT}}
-  & \multirow{2}{*}{mmBERT-base} & \multirow{2}{*}{307M}
+  & \multirow{2}{*}{mmBERT-base \cite{mmbert2024}} & \multirow{2}{*}{307M}
   & Turkish & 0.9934 & 0.9939 & \textbf{0} & 1.17 & 45.0 \\
   & & & Mixed & \textbf{0.9949} & \textbf{0.9951} & \textbf{0} & 1.17 & 299.9 \\
 \cline{2-9}
-  & \multirow{2}{*}{mmBERT-small} & \multirow{2}{*}{140M}
+  & \multirow{2}{*}{mmBERT-small \cite{mmbert2024}} & \multirow{2}{*}{140M}
   & Turkish & 0.9916 & 0.9923 & \textbf{0} & 0.55 & 47.3 \\
   & & & Mixed & 0.9933 & 0.9936 & \textbf{0} & 0.55 & 281.0 \\
 \hline
 
 %% ModernBERT
 \multirow{4}{*}{\textbf{ModernBERT}}
-  & \multirow{2}{*}{ModernBERT-large} & \multirow{2}{*}{395M}
+  & \multirow{2}{*}{ModernBERT-large \cite{warner2025modernbert}} & \multirow{2}{*}{395M}
   & Turkish & 0.9868 & 0.9878 & \textbf{0} & 1.51 & 78.9 \\
   & & & Mixed & 0.9936 & 0.9939 & \textbf{0} & 1.51 & 593.8 \\
 \cline{2-9}
-  & \multirow{2}{*}{ModernBERT-base} & \multirow{2}{*}{149M}
+  & \multirow{2}{*}{ModernBERT-base \cite{warner2025modernbert}} & \multirow{2}{*}{149M}
   & Turkish & 0.9836 & 0.9848 & \textbf{0} & 0.58 & 45.1 \\
   & & & Mixed & 0.9926 & 0.9930 & \textbf{0} & 0.58 & 305.8 \\
 \hline
 
 %% SindBERT
 \multirow{4}{*}{\textbf{SindBERT}}
-  & \multirow{2}{*}{SindBERT\_large} & \multirow{2}{*}{357M}
+  & \multirow{2}{*}{SindBERT\_large \cite{sindbert2024}} & \multirow{2}{*}{357M}
   & Turkish & 0.9895 & 0.9903 & \textbf{0} & 1.36 & 35.5 \\
   & & & Mixed & 0.9916 & 0.9920 & \textbf{0} & 1.36 & 474.2 \\
 \cline{2-9}
-  & \multirow{2}{*}{SindBERT\_base} & \multirow{2}{*}{126M}
+  & \multirow{2}{*}{SindBERT\_base \cite{sindbert2024}} & \multirow{2}{*}{126M}
   & Turkish & 0.9902 & 0.9910 & \textbf{0} & 0.49 & 17.0 \\
   & & & Mixed & 0.9918 & 0.9922 & \textbf{0} & 0.49 & 183.4 \\
 \hline
 
 %% TabiBERT
 \multirow{2}{*}{\textbf{TabiBERT}}
-  & \multirow{2}{*}{TabiBERT} & \multirow{2}{*}{400M}
+  & \multirow{2}{*}{TabiBERT \cite{tabibert2023}} & \multirow{2}{*}{400M}
   & Turkish & 0.9909 & 0.9917 & \textbf{0} & 0.58 & 51.5 \\
   & & & Mixed & 0.9904 & 0.9909 & \textbf{0} & 0.58 & 329.3 \\
 \hline
 
 %% BERTurk
 \multirow{2}{*}{\textbf{BERTurk}}
-  & \multirow{2}{*}{bert-base-turkish-cased} & \multirow{2}{*}{110M}
+  & \multirow{2}{*}{bert-base-turkish-cased \cite{stefan_schweter_2020_3770924}} & \multirow{2}{*}{110M}
   & Turkish & 0.9899 & 0.9907 & \textbf{0} & 0.44 & 15.8 \\
   & & & Mixed & 0.9887 & 0.9892 & \textbf{0} & 0.44 & 174.6 \\
 \hline
 
 %% XLM-R
 \multirow{2}{*}{\textbf{XLM-R}}
-  & \multirow{2}{*}{xlm-roberta-base} & \multirow{2}{*}{278M}
+  & \multirow{2}{*}{xlm-roberta-base \cite{xlm_roberta2019}} & \multirow{2}{*}{278M}
   & Turkish & 0.9878 & 0.9887 & \textbf{0} & 1.06 & 17.2 \\
   & & & Mixed & 0.9916 & 0.9920 & \textbf{0} & 1.06 & 177.9 \\
 \hline
 
 %% DistilBERT
 \multirow{2}{*}{\textbf{DistilBERT}}
-  & \multirow{2}{*}{distilbert-base-turkish-cased} & \multirow{2}{*}{68M}
+  & \multirow{2}{*}{distilbert-base-turkish-cased \cite{distilbert_turkish2020}} & \multirow{2}{*}{68M}
   & Turkish & 0.9843 & 0.9854 & \textbf{0} & \textbf{0.28} & \textbf{9.1} \\
   & & & Mixed & 0.9573 & 0.9580 & \textbf{0} & \textbf{0.28} & 99.3 \\
 \hline
 
 %% mDeBERTa
 \multirow{2}{*}{\textbf{mDeBERTa}}
-  & \multirow{2}{*}{mdeberta-v3-base} & \multirow{2}{*}{278M}
+  & \multirow{2}{*}{mdeberta-v3-base \cite{mdeberta2021}} & \multirow{2}{*}{278M}
   & Turkish & 0.4545 & 0.0000 & \textbf{0} & 0.58 & 45.5 \\
   & & & Mixed & 0.4727 & 0.0000 & \textbf{0} & 0.58 & 273.7 \\
 \hline
@@ -367,15 +367,15 @@ This thesis formulates the empirical conclusion that unless a Generative model i
 Unlike the generative models assessed in Section 4.1, the 11 Encoder-Only models natively mapped inputs to binary classification logits mathematically, executing with precisely 0 formatting errors across all evaluations. The empirical hierarchy constructed from these 11 architectures firmly establishes encoders as the supreme paradigm for phishing interdiction on network edges.
 
 \subsection{Monolingual Distillation: Edge Speed Champions}
-The smallest architecture tested, \textit{DistilBERT-Turkish} (68.1M parameters), fundamentally redefined speed standards. It processed the entire evaluation corpus in mere seconds (achieving an almost 120x latency advantage over TinyLlama) while maintaining a strict 98.4\% F1-Score against native Turkish threats. Despite suffering a 3\% diagnostic degradation when exposed to English-dominant Mixed sets (highlighting monolingual vulnerability), it proved that ultra-lightweight encoders offer unprecedented real-time IoT gateway security.
+The smallest architecture tested, \textit{DistilBERT-Turkish} (68.1M parameters) \cite{distilbert_turkish2020}, fundamentally redefined speed standards. It processed the entire evaluation corpus in mere seconds (achieving an almost 120x latency advantage over TinyLlama) while maintaining a strict 98.4\% F1-Score against native Turkish threats. Despite suffering a 3\% diagnostic degradation when exposed to English-dominant Mixed sets (highlighting monolingual vulnerability), it proved that ultra-lightweight encoders offer unprecedented real-time IoT gateway security.
 
 \subsection{The Localization Theorem: Safely Scaling Turkish Models}
-An unexpected anomaly emerged when evaluating heavily scaled monolingual encoders. \textit{SindBERT-Base} (126M), trained on 312 GB of pure Turkish text, established the Turkish National Phishing Detection Record by capturing a 99.10\% localized F1-Score. However, when vertically scaling this identical pre-training data to the heavier \textit{SindBERT-Large} (357M), the F1-Score paradoxically degraded to 98.95\%. 
+An unexpected anomaly emerged when evaluating heavily scaled monolingual encoders. \textit{SindBERT-Base} (126M) \cite{sindbert2024}, trained on 312 GB of pure Turkish text, established the Turkish National Phishing Detection Record by capturing a 99.10\% localized F1-Score. However, when vertically scaling this identical pre-training data to the heavier \textit{SindBERT-Large} (357M), the F1-Score paradoxically degraded to 98.95\%. 
 
-This definitively isolates an "Overfitting Paradox": heavily scaling parameter weights entirely upon a single localized language forces lexical memorization rather than semantic generalization. Conversely, the \textit{TabiBERT} architecture ($\sim$400M parameters), pre-trained on a much smaller but highly-curated 124 GB academic multilingual corpus, outperformed SindBERT by achieving 99.09\% on the Turkish baseline. This isolates the theorem: In encoder pre-training, high-quality curated instruction data strictly outperforms vast quantities of web-scraped monolingual corpora.
+This definitively isolates an "Overfitting Paradox": heavily scaling parameter weights entirely upon a single localized language forces lexical memorization rather than semantic generalization. Conversely, the \textit{TabiBERT} architecture ($\sim$400M parameters) \cite{tabibert2023}, pre-trained on a much smaller but highly-curated 124 GB academic multilingual corpus, outperformed SindBERT by achieving 99.09\% on the Turkish baseline. This isolates the theorem: In encoder pre-training, high-quality curated instruction data strictly outperforms vast quantities of web-scraped monolingual corpora.
 
 \subsection{Theoretical Bounds: Multilingual Dominance}
-The global peak of the thesis was established not by a Turkish-specific model, but by \textit{mmBERT-Base} (307M). Harnessing ModernBERT's advanced Rotary Embeddings against 1,800 integrated languages \cite{warner2025smarter}, mmBERT entirely decomposed the linguistic barrier. It achieved a 99.51\% F1-Score on the Mixed dataset (The absolute World Record of this thesis) and an equally devastating 99.34\% on the isolated Turkish dataset.
+The global peak of the thesis was established not by a Turkish-specific model, but by \textit{mmBERT-Base} (307M) \cite{mmbert2024}. Harnessing ModernBERT's advanced Rotary Embeddings against 1,800 integrated languages \cite{warner2024modernbert}, mmBERT entirely decomposed the linguistic barrier. It achieved a 99.51\% F1-Score on the Mixed dataset (The absolute World Record of this thesis) and an equally devastating 99.34\% on the isolated Turkish dataset.
 
 This shatters the localized linguistic hypothesis. It proves empirically that phishing detection is not exclusively a morphological language task, but a universal psychological "intent" recognition problem. A natively multilingual architecture mathematically decodes the universal vectors of deception across 1,800 languages, executing detection globally faster and 30x more efficiently than the world's most intelligent Generative LLMs.
 
