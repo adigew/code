@@ -205,7 +205,7 @@ During inference, models were constrained to output a maximum of exactly 5 new t
 Beyond quantitative performance, this thesis implements a \textbf{Dual-Layer Interpretability Framework (DLIF)} to validate the models' decision-making logic. This framework is designed to bridge the gap between bidirectional visual intuition (how the model perceives the text) and linear causal reasoning (how the model explains its conclusion).
 
 \subsection{The Duality of Intuition and Reasoning}
-The DLIF works on the principle that a single source of truth is often insufficient for security forensics. We treat the Encoder-based attention patterns as "Intuition"—a rapid, non-verbal signal of where the risk is concentrated. We treat the Decoder-based Chain-of-Thought as "Reasoning"—a structured, verbalized explanation that justifies the intuition. By matching these two layers, we can identify cases where a model correctly flags a threat but for the wrong reasons (e.g., focusing on a name rather than a link), which is critical for identifying model bias.
+The DLIF works on the principle that a single source of truth is often insufficient for security forensics. We treat the Encoder-based attention patterns as "Intuition," a rapid, non-verbal signal of where the risk is concentrated. We treat the Decoder-based Chain-of-Thought as "Reasoning," a structured, verbalized explanation that justifies the intuition. By matching these two layers, we can identify cases where a model correctly flags a threat but for the wrong reasons (e.g., focusing on a name rather than a link), which is critical for identifying model bias.
 
 \subsection{Visual Attention Extraction (Encoder Layer)}
 The interpretability for encoder-only models (specifically mmBERT) is derived from the \textbf{Self-Attention Weights} of the final Transformer layer. The following extraction pipeline was implemented:
@@ -218,7 +218,7 @@ The interpretability for encoder-only models (specifically mmBERT) is derived fr
 For the generative paradigm (Llama-3.2), interpretability was achieved through two distinct mechanisms: \textbf{Attention Sink Filtering} and \textbf{Causal Rationalization}.
 
 \begin{enumerate}
-    \item \textbf{Attention Sink Filtering:} Unlike Encoders, Decoder models frequently assign a massive, disproportionate amount of attention to the initial "BOS" (Beginning of Sentence) token to stabilize the Softmax distribution—a phenomenon known as the \textit{Attention Sink}. To isolate the meaningful semantic focus on the email body, the first token was systematically filtered from the visualization, and the remaining causal weights were re-normalized.
+    \item \textbf{Attention Sink Filtering:} Unlike Encoders, Decoder models frequently assign a massive, disproportionate amount of attention to the initial "BOS" (Beginning of Sentence) token to stabilize the Softmax distribution (a phenomenon known as the \textit{Attention Sink}). To isolate the meaningful semantic focus on the email body, the first token was systematically filtered from the visualization, and the remaining causal weights were re-normalized.
     \item \textbf{Rationale Generation (CoT):} Instead of the binary prompt used for benchmarking, a secondary \textbf{Chain-of-Thought (CoT)} prompt was instantiated to extract the underlying "Nedensellik" (Causality):
 \end{enumerate}
 
