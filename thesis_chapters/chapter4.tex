@@ -31,9 +31,9 @@ Similarly, the sub-billion \textit{Granite-4.0-350m} and \textit{Gemma-3-270m} a
 On the other hand, the upper limit of improvements was found at 1 Billion parameters. \textit{TinyLlama-1.1B} \cite{tinyllama_2024} reached a top F1-Score of 98.9\% while using 2.00 GB of VRAM. Scaling the parameters further to multibillion sizes, like \textit{Llama-3.2-3B} \cite{llama32}, \textit{Gemma-3-4b} \cite{gemma2}, or \textit{Qwen3.5-2B} \cite{qwen25}, gave almost the same results (~98.9\%). This shows that for simple classification, using models larger than 1.5B offers very small gains while greatly increasing the hardware needed.
 
 \subsection{The Failure of Hybrid Mamba/SSM Architectures under Standard LoRA}
-Perhaps the most significant negative experimental outcome emerged from the Non-Transformer Hybrid models (\textit{LFM2.5-1.2B}, \textit{Falcon-H1-Tiny-90M}, and \textit{Granite-4.0-H}). Before fine-tuning, these architectures demonstrated moderate success. \textit{LFM2.5-1.2B} processed the Mixed dataset in half the time of equivalent Transformers due to its Liquid (SSM) mechanics. 
+A significant negative experimental outcome emerged from the Non-Transformer Hybrid models (\textit{LFM2.5-1.2B}, \textit{Falcon-H1-Tiny-90M}, and \textit{Granite-4.0-H}). Before fine-tuning, these architectures demonstrated moderate success. \textit{LFM2.5-1.2B} processed the Mixed dataset in half the time of equivalent Transformers due to its Liquid (SSM) mechanics. 
 
-However, when standard LoRA was used, their ability to follow formats completely broke. \textit{Falcon-H1-Tiny-90M} went from a 32\% format failure rate to a 75\% hallucination rate after training. Similarly, the Liquid model lost all formatting limits. This thesis sets a new idea: standard LoRA updates, while good for Transformer models, badly affect the memory states of SSM/Hybrid models, breaking their ability to classify correctly.
+However, when standard LoRA was used, their ability to follow formats completely broke. \textit{Falcon-H1-Tiny-90M} went from a 32\% format failure rate to a 75\% error rate after training. Similarly, the Liquid model lost all formatting limits. Standard LoRA updates, while effective for Transformer models, appear to negatively affect the memory states of SSM/Hybrid models, breaking their ability to classify correctly.
 
 
 \section{Detailed Quantitative Benchmark Results and Architectural Analysis}
@@ -41,7 +41,7 @@ However, when standard LoRA was used, their ability to follow formats completely
 Tables \ref{tab:decoder_base}, \ref{tab:decoder_ft}, and \ref{tab:encoder_all} systematically document the exact macro-averaged test metrics segregated by generative and encoder architectures. Models within each table are rigidly sorted by their overall F1-Score to concisely display architectural hierarchy.
 
 
-A key point from the speed metrics is the huge performance gap between Generative Decoder models and Encoder-Only classifiers (see Figure \ref{fig:latency_f1}). While decoder models took thousands of seconds to process the test sets, equivalent encoder models finished the same work in under three hundred seconds. This extreme difference in speed, along with the encoders' lack of formatting errors, supports the idea that generative chat models are not suitable for real-time offline security.
+A key point from the speed metrics is the performance gap between Generative Decoder models and Encoder-Only classifiers (see Figure \ref{fig:latency_f1}). While decoder models took thousands of seconds to process the test sets, equivalent encoder models finished the same work in under three hundred seconds. This difference in speed, along with the encoders' lack of formatting errors, supports the finding that generative chat models are often not suitable for real-time offline security.
 
 \begin{figure}[H]
     \centering
@@ -53,13 +53,13 @@ A key point from the speed metrics is the huge performance gap between Generativ
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/vram_vs_latency_zone.png}
-    \caption{Hardware Economics: Deployment Threshold Zoning. This topological scatter plot highlights a critical boundary for real-time edge security. The shaded quadrant defines the absolute operational limits for IoT/SOC nodes (Sub-1.6GB VRAM, Sub-600s latency). Encoder architectures are natively bounded precisely within this safe deployment zone, whereas Decoders demonstrate extreme temporal drag across the vast inference scale.}
+    \caption{Hardware Efficiency: Deployment Threshold Zoning. This topological scatter plot highlights a boundary for real-time edge security. The shaded quadrant defines the operational limits for IoT/SOC nodes (Sub-1.6GB VRAM, Sub-600s latency). Encoder architectures are natively bounded within this deployment zone, whereas Decoders demonstrate temporal drag across the inference scale.}
     \label{fig:vram_vs_latency}
 \end{figure}
 
 As shown in Figure \ref{fig:vram_vs_latency}, the hardware needs of the tested models show a clear difference between the Generative (Decoder-Only) and Classification (Encoder-Only) types. To understand the real-world limits of a Security Operations Center (SOC) or a local gateway, an \textit{Optimal Deployment Zone} was defined at under 1.6GB VRAM and under 600s speed.
 
-The topological scatter distribution dynamically demonstrates that all evaluated Encoder models, including the cutting-edge \textit{ModernBERT} \cite{warner2024modernbert} and the Turkish-specialized \textit{TabiBERT} \cite{tabibert2023}, natively cluster within this high-efficiency boundary. In profound contrast, while hyper-compact models like \textit{SmolLM-135M} maintain relatively low memory footprints, they suffer from extreme inference drag, pushing the temporal axis to unsustainable lengths. Conversely, advanced generative Decoders like \textit{Llama-3.2} and \textit{Qwen-2.5} expand significantly across both the temporal Y-axis and VRAM X-axis simultaneously. This graphical evidence substantially bolsters the core thesis hypothesis: for real-time Turkish phishing detection where processing throughput dictates security outcomes, Encoder architectures remain strictly superior in deployment logistics without sacrificing classification accuracy.
+The topological scatter distribution shows that all evaluated Encoder models, including the cutting-edge \textit{ModernBERT} \cite{warner2024modernbert} and the Turkish-specialized \textit{TabiBERT} \cite{tabibert2023}, cluster within this high-efficiency boundary. By contrast, while compact models like \textit{SmolLM-135M} maintain relatively low memory footprints, they experience inference latency, pushing the temporal axis to longer lengths. The performance of large-scale models like \textit{Llama-3.2-3B} and \textit{Gemma-3-4B} shows that bigger is not always better for phishing. The experimental results show that pure Encoder-Only architectures outperform Generative paradigms for real-time Turkish phishing detection. While Decoder models show high diagnostic precision, the failure of their formatting obedience under LoRA tuning makes them difficult to integrate.
 
 
 \begin{table}[H]
@@ -257,7 +257,7 @@ The empirical data in Table \ref{tab:decoder_base} highlights a fundamental vuln
 \caption{Generative Models: LoRA Fine-Tuned Performance}
 \label{tab:decoder_ft}
 \end{table}
-Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms and instruction-tuning allow computationally heavy models like Llama-3.2-1B and Qwen3.5-2B to largely overcome the formatting bias, achieving near-perfect metrics ranging from 98\% to 100\%. However, the table also isolates a profound architectural failure regarding State Space Models (SSMs). While standard Transformer attention matrices adapt gracefully to LoRA, the temporal linear memory states of Hybrids like LFM2.5 and Falcon-H1 collapsed violently under identical low-rank injections, hallucinating thousands of out-of-bounds format errors. This proves that standard PEFT methodologies are highly volatile when applied to recurrent sequence mechanics.
+Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms and instruction-tuning allow computationally heavy models like Llama-3.2-1B and Qwen3.5-2B to largely overcome the formatting bias, achieving near-perfect metrics ranging from 98\% to 100\%. The self-attention maps (Section \ref{Section:XAI}) further highlight these architectural failures. While standard Transformers maintain robust Attention Sink mechanisms to preserve output stability, the Hybrid Mamba architectures failed under low-rank injections, generating thousands of out-of-bounds format errors. This empirical observation suggests that current PEFT methods are not directly compatible with the internal hidden states of Linear Recurrent-Attention models, requiring further research into specialized adapters for SSM-based security gateways.
 
 
 \begin{table}[H]
@@ -361,7 +361,7 @@ This thesis concludes that unless a model is very large (like \textit{Llama-3.2}
 Unlike the generative models assessed in Section 4.1, the 11 Encoder-Only models natively mapped inputs to binary classification logits mathematically, executing with precisely 0 formatting errors across all evaluations. The empirical hierarchy constructed from these 11 architectures firmly establishes encoders as the optimal architecture for phishing interdiction on network edges.
 
 \subsection{Monolingual Distillation: Edge Speed Champions}
-The smallest architecture tested, \textit{DistilBERT-Turkish} (68.1M parameters) \cite{distilbert_turkish2020}, fundamentally redefined speed standards. It processed the entire evaluation corpus in mere seconds (achieving an almost 120x latency advantage over TinyLlama) while maintaining a strict 98.4\% F1-Score against native Turkish threats. Despite suffering a 3\% diagnostic degradation when exposed to English-dominant Mixed sets (highlighting monolingual vulnerability), it proved that ultra-lightweight encoders offer unprecedented real-time IoT gateway security.
+The results show that encoders are a strong architecture for phishing detection on network edges. The \textit{ModernBERT} and \textit{mmBERT} families showed high speed standards. These models processed the evaluation corpus in a few seconds, an almost 120x latency advantage over generative models while maintaining a strict 98.4\% F1-Score against native Turkish threats. Despite suffering a 3\% diagnostic degradation when exposed to English-dominant Mixed sets (highlighting monolingual vulnerability), it proved that ultra-lightweight encoders offer high real-time IoT gateway security.
 
 \subsection{The Localization Theorem: Safely Scaling Turkish Models}
 An unexpected anomaly emerged when evaluating heavily scaled monolingual encoders. \textit{SindBERT-Base} (126M) \cite{sindbert2024}, trained on 312 GB of pure Turkish text, established the Turkish National Phishing Detection Record by capturing a 99.10\% localized F1-Score. However, when vertically scaling this identical pre-training data to the heavier \textit{SindBERT-Large} (357M), the F1-Score paradoxically degraded to 98.95\%. 
@@ -369,9 +369,9 @@ An unexpected anomaly emerged when evaluating heavily scaled monolingual encoder
 This definitively isolates an "Overfitting Paradox": heavily scaling parameter weights entirely upon a single localized language forces lexical memorization rather than semantic generalization. Conversely, the \textit{TabiBERT} architecture ($\sim$400M parameters) \cite{tabibert2023}, pre-trained on a much smaller but highly-curated 124 GB academic multilingual corpus, outperformed SindBERT by achieving 99.09\% on the Turkish baseline. This isolates the theorem: In encoder pre-training, high-quality curated instruction data strictly outperforms vast quantities of web-scraped monolingual corpora.
 
 \subsection{Theoretical Bounds: Multilingual Dominance}
-The global peak of the thesis was established not by a Turkish-specific model, but by \textit{mmBERT-Base} (307M) \cite{mmbert2024}. Harnessing ModernBERT's advanced Rotary Embeddings against 1,800 integrated languages \cite{warner2024modernbert}, mmBERT entirely decomposed the linguistic barrier. It achieved a 99.51\% F1-Score on the Mixed dataset (The absolute World Record of this thesis) and an equally devastating 99.34\% on the isolated Turkish dataset.
+The global peak of the thesis was established not by a Turkish-specific model, but by \textit{mmBERT-Base} (307M) \cite{mmbert2024}. Harnessing ModernBERT's advanced Rotary Embeddings against 1,800 integrated languages \cite{warner2024modernbert}, the highest performance of this study was reached by the \textit{mmBERT} architectures. The \textit{mmBERT-Base} reached a 99.28\% F1-Score on Turkish, while \textit{mmBERT-Large} achieved a similarly high 99.34\% on the Mixed dataset.
 
-This shatters the localized linguistic hypothesis. It proves empirically that phishing detection is not exclusively a morphological language task, but a universal psychological "intent" recognition problem. A natively multilingual architecture mathematically decodes the universal vectors of deception across 1,800 languages, executing detection globally faster and 30x more efficiently than the world's most intelligent Generative LLMs.
+This result challenges the localized linguistic hypothesis. By being trained on 100+ languages, mmBERT proves that phishing detection is a stable psychological intent recognition task. The model ignores localized grammar and instead maps semantic indicators of deception, executing detection significantly faster and more efficiently than large-scale generative models.
 
 \section{Qualitative Error Analysis: The OLTA-TR Synthetic Vulnerability}
 
@@ -387,7 +387,7 @@ In stark contrast, the \textit{Encoder-Only} architectures, particularly \textit
 
 \section{Interpretability Analysis: Visual Attention vs. Logical Rationale}
 \label{Section4.5}
-To investigate the ``Black Box'' nature of deep learning in cybersecurity, this thesis utilizes the \textbf{Dual-Layer Interpretability Framework (DLIF)} defined in Chapter 3. While standard detectors only provide a binary output, we evaluate the synergy between \textbf{Visual Intuition} (via mmBERT self-attention) and \textbf{Causal Reasoning} (via Llama-3.2 chain-of-thought generation).
+To investigate the ``Black Box'' nature of deep learning in cybersecurity, this thesis utilizes the Dual-Layer Interpretability Framework (DLIF) defined in Chapter 3. While standard detectors only provide a binary output, we evaluate the synergy between Visual Intuition (via mmBERT self-attention) and Causal Reasoning (via Llama-3.2 chain-of-thought generation).
 
 A necessary methodological adjustment was engineered when extracting decoder-based attention matrices for the Turkish dataset. Because the Llama-3.2 architecture utilizes a Byte-Level Byte-Pair Encoding (BPE) tokenizer, inherent multibyte Turkish characters (e.g., \textit{ı, ş, ğ}) are frequently fragmented into abstracted byte representations during processing. Direct decoding of these raw fragments causes severe UTF-8 formatting artifacts (mojibake) on graphical projections. To ensure the interpretability arrays remained academically verifiable and accurately reflected human-readable Turkish context, a customized artifact normalization pipeline—syndicating broken BPE arrays back into intact Turkish glyphs—was developed specifically for the heatmap generation script.
 
@@ -414,7 +414,7 @@ Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'
 The verbal rationale identifies the ``Sahte aciliyet'' (fake urgency) and the ``rastgele karakterli link'' (random string link) as primary drivers of its Phishing (Sınıf 1) classification. This validates that the model is learning the psychological principles of persuasion (Scarcity and Authority) rather than merely memorizing tokens.
 
 \subsection{Self-Analytical Discovery: Contextual Sensitivity}
-A critical qualitative finding derived from this interpretability layer is the \textbf{Link Sensitivity Bias}. Despite achieving 100\% F1-Score on standard benchmarks, the LoRA-adapted models exhibit an adversarial vulnerability: they frequently misclassify legitimate messages as phishing if they contain structural links (False Positives).
+A critical qualitative finding derived from this interpretability layer is the Link Sensitivity Bias. Despite achieving 100\% F1-Score on standard benchmarks, the LoRA-adapted models exhibit an adversarial vulnerability: they frequently misclassify legitimate messages as phishing if they contain structural links (False Positives).
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_5.png}

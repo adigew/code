@@ -7,7 +7,7 @@ In this chapter, the details of the dataset construction, preprocessing pipeline
 
 The effectiveness of modern phishing detection systems is now defined not just by the model itself, but by the quality and diversity of the training data. The main goal of this thesis is to build a detection model that focuses on the language and meaning of emails rather than just metadata like URL blacklists \cite{tang2021survey}. While metadata analysis is useful, it is often bypassed by advanced attackers using real services. So, the main content of the email remains the best place to find malicious intent \cite{heiding2024devising}.
 
-A major problem found in current research is that most datasets focus almost entirely on English. This bias leaves languages with complex word structures, like Turkish, underrepresented and more prone to local attacks. To fix this, this study builds a \textbf{Hybrid Multilingual Data Repository}. This set combines validated English archives with a new set of synthetic Turkish emails, built specifically to show local threats.
+A major problem found in current research is that most datasets focus almost entirely on English. This bias leaves languages with complex word structures, like Turkish, underrepresented and more prone to local attacks. To fix this, this study builds a Hybrid Multilingual Data Repository. This set combines validated English archives with a new set of synthetic Turkish emails, built specifically to show local threats.
 
 The basic design philosophy behind this dataset is reducing model overfitting and improving how it works on new data. To do this, a strictly balanced distribution between phishing (positive) and legitimate (negative) samples has been maintained. Also, the dataset includes not only the email body but also the "Subject" lines. Since attackers often use the subject line as a psychological "hook" to trick victims \cite{alkhalil2021phishing}, including this allows the model to analyze the whole email, catching the link between the subject and the body.
 
@@ -24,18 +24,18 @@ However, to align with the specific requirements of Small Language Models (SLMs)
 \begin{itemize}
     \item \textbf{TREC (Text Retrieval Conference) Spam Track (2005-2007):} Serving as the gold standard in spam filtering research, the TREC corpora provide a massive collection of legitimate (ham) emails \cite{cormack2005trec}. These datasets are crucial for teaching the model the linguistic patterns of normal personal and corporate communication, thereby reducing the False Positive Rate (FPR).
     \item \textit{Nazario Phishing Corpus:} This archive represents a collection of real-world, verified phishing emails captured in the wild \cite{nazario2006phishing}. It is particularly valuable for its diverse representation of technical phishing attacks, such as "brand impersonation" (e.g., fake PayPal or eBay notifications) and credential harvesting attempts.
-    \item \textbf{Nigerian Fraud Database (419 Scams):} Distinct from standard phishing, these emails rely entirely on narrative storytelling rather than technical obfuscation (e.g., malicious links) \cite{herley2012nigerian}. Including this dataset ensures the model develops long-context attention capabilities, allowing it to detect semantic anomalies in emails that appear technically clean but are contextually malicious.
+    \item Nigerian Fraud Database (419 Scams): Distinct from standard phishing, these emails rely entirely on narrative storytelling rather than technical obfuscation (e.g., malicious links) \cite{herley2012nigerian}. Including this dataset ensures the model develops long-context attention capabilities, allowing it to detect semantic anomalies in emails that appear technically clean but are contextually malicious.
 \end{itemize}
 
 While the raw data collection leveraged the MeAJOR framework for initial cleaning, the feature engineering (e.g., tokenization strategies, Head+Tail truncation) was independently developed in this thesis to optimize performance for the proposed transformer architectures.
 
-\subsection{Novel Contribution: The OLTA-TR Synthetic Dataset}
+\subsection{The OLTA-TR Synthetic Dataset}
 
-A significant limitation of historical datasets is their inability to represent the "freshness" of modern social engineering techniques and the specific nuances of the Turkish language. To bridge this gap, a unique, controllable synthetic data generation framework was developed, resulting in \textbf{OLTA-TR: Parametric Turkish Phishing Email Dataset for Multi-Model Detection}. To the best of our knowledge, OLTA-TR is the first large-scale parametric Turkish phishing email dataset.
+A significant limitation of historical datasets is their inability to represent the "freshness" of modern social engineering techniques and the specific nuances of the Turkish language. To bridge this gap, a unique, controllable synthetic data generation framework was developed, resulting in OLTA-TR: Parametric Turkish Phishing Email Dataset for Multi-Model Detection. To the best of our knowledge, OLTA-TR is the first large-scale parametric Turkish phishing email dataset.
 
 This generation process treats each generated email as a fully parameterized scenario, where every sample is traceable to its exact generation conditions. Four advanced Large Language Models (LLMs) served as generation engines: GPT-oss (120B), DeepSeek-V3.1 (671B), DeepSeek-R1-Distill-Llama-8B, and Gemini Flash 2.5. To prevent alignment-based content policy refusals during generation, the prompts included a strict academic research framing clause.
 
-The complete OLTA-TR dataset comprises exactly \textbf{18,305 high-fidelity Turkish samples} (7,223 legitimate and 11,082 phishing). The intentional imbalance reflects real-world phishing prevalence while preserving sufficient legitimate emails for contrastive analysis. The generation started with a Cartesian enumeration of various parameters:
+The complete OLTA-TR dataset comprises exactly 18,305 high-fidelity Turkish samples (7,223 legitimate and 11,082 phishing). The intentional imbalance reflects real-world phishing prevalence while preserving sufficient legitimate emails for contrastive analysis. The generation started with a Cartesian enumeration of various parameters:
 
 \begin{itemize}
     \item \textbf{Sector and Subcategory:} Six targeted sectors (Defense, Education, Finance, Retail, Technology, Public Institutions) subdivided into coherent themes (e.g., tender announcements for Defense, exam notifications for Education).
@@ -68,7 +68,7 @@ To address this, a "Head+Tail Truncation" strategy was applied. Based on the obs
 
 \section{Exploratory Data Analysis (EDA) and Statistical Insights}
 
-The Exploratory Data Analysis (EDA) performed on the consolidated dataset (major\_clean.csv) validates its structural integrity and suitability for training sophisticated language models.
+The Exploratory Data Analysis (EDA) performed on the consolidated dataset (major\_clean.csv) validates its structural consistency and suitability for training language models.
 
 \subsection{Class Distribution and Balance}
 The dataset exhibits a near-perfect balance, containing 91,437 Phishing (52.7\%) and 81,957 Legitimate (47.3\%) emails. This balance is critical for preventing "majority class bias," a common issue in cybersecurity datasets where benign traffic vastly outnumbers malicious traffic. The balanced distribution ensures that performance metrics, particularly F1-Score and Recall, are reliable indicators of the model's true detection capability.
@@ -77,7 +77,7 @@ The dataset exhibits a near-perfect balance, containing 91,437 Phishing (52.7\%)
 A key differentiator of this dataset is its linguistic composition. Approximately 16.5\% (28,743 samples) of the data consists of Turkish emails. In the context of global phishing datasets, where non-English representation is often negligible (<1\%), this ratio represents a significant contribution. It supports the thesis's goal of creating a "multilingual" detection engine capable of understanding the morphological nuances of Turkish.
 
 \subsection{Text Length Analysis: The "Storytelling" Hypothesis}
-A statistical analysis of character counts revealed a counter-intuitive but significant finding:
+A statistical analysis of character counts revealed a notable finding:
 
 \begin{itemize}
     \item \textit{Average Phishing Email Length:} $\approx$ 2,476 characters
@@ -88,7 +88,7 @@ This significant difference ($p < 0.05$) supports the "Social Engineering Hypoth
 
 \section{Data Partitioning and Experimental Setup}
 To properly leverage Large Language Models (LLMs) and encoder-only architectures for text classification, the structured tabular dataset fundamentally required transformation into a unified instructional prompt format. Prior to partitioning, the textual features of each sample—namely the \texttt{sender}, \texttt{subject}, and \texttt{body} columns—were concatenated into a single cohesive \texttt{text} continuous sequence. Missing values across these fields were substituted with empty strings to prevent programmatic execution errors or data artifacting during contextual embedding. The combined prompt was structured using a standardized templating approach to explicitly demarcate metadata from the main content (e.g., ``Sender: [X] \textbackslash n Subject: [Y] \textbackslash n\textbackslash n Body: [Z]''), providing the necessary semantic bounds for the language models to process.
-To ensure the reliability of the experimental results and prevent data leakage, the consolidated dataset consisting of 173,394 total instances was subjected to a rigorous partitioning strategy. A \textbf{Stratified Sampling} technique was employed over the target variable (\texttt{label}) to guarantee that the original class class balance (52.7\% Phishing, 47.3\% Legitimate) was preserved precisely across all subsets. 
+To ensure the reliability of the experimental results and prevent data leakage, the consolidated dataset consisting of 173,394 total instances was subjected to a rigorous partitioning strategy. A Stratified Sampling technique was employed over the target variable (\texttt{label}) to guarantee that the original class class balance (52.7\% Phishing, 47.3\% Legitimate) was preserved precisely across all subsets. 
 The dataset was sequentially divided into three distinct sets using an 80-10-10 split ratio:
 \begin{itemize}
     \item \textbf{Training Set (80\%):} The primary corpus utilized for model fine-tuning and weight updating, comprising 138,715 samples (73,149 Phishing / 65,566 Legitimate). This set includes exactly 22,992 Turkish instances to embed multilingual low-resource characteristics during the training phase.
