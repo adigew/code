@@ -257,7 +257,7 @@ The empirical data in Table \ref{tab:decoder_base} highlights a fundamental vuln
 \caption{Generative Models: LoRA Fine-Tuned Performance}
 \label{tab:decoder_ft}
 \end{table}
-Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms and instruction-tuning allow computationally heavy models like Llama-3.2-1B and Qwen3.5-2B to largely overcome the formatting bias, achieving near-perfect metrics ranging from 98\% to 100\%. The self-attention maps (Section \ref{Section:XAI}) further highlight these architectural failures. While standard Transformers maintain robust Attention Sink mechanisms to preserve output stability, the Hybrid Mamba architectures failed under low-rank injections, generating thousands of out-of-bounds format errors. This empirical observation suggests that current PEFT methods are not directly compatible with the internal hidden states of Linear Recurrent-Attention models, requiring further research into specialized adapters for SSM-based security gateways.
+Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms and instruction-tuning allow computationally heavy models like Llama-3.2-1B and Qwen3.5-2B to largely overcome the formatting bias, achieving near-perfect metrics ranging from 98\% to 100\%. The self-attention maps (Section \ref{Section4.5}) further highlight these architectural failures. While standard Transformers maintain robust Attention Sink mechanisms to preserve output stability, the Hybrid Mamba architectures failed under low-rank injections, generating thousands of out-of-bounds format errors. This empirical observation suggests that current PEFT methods are not directly compatible with the internal hidden states of Linear Recurrent-Attention models, requiring further research into specialized adapters for SSM-based security gateways.
 
 
 \begin{table}[H]
@@ -281,11 +281,11 @@ Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms an
 
 %% ModernBERT
 \multirow{4}{*}{\textbf{ModernBERT}}
-  & \multirow{2}{*}{ModernBERT-large \cite{warner2025modernbert}} & \multirow{2}{*}{395M}
+  & \multirow{2}{*}{ModernBERT-large \cite{warner2025smarter}} & \multirow{2}{*}{395M}
   & Turkish & 0.9868 & 0.9878 & \textbf{0} & 1.51 & 78.9 \\
   & & & Mixed & 0.9936 & 0.9939 & \textbf{0} & 1.51 & 593.8 \\
 \cline{2-9}
-  & \multirow{2}{*}{ModernBERT-base \cite{warner2025modernbert}} & \multirow{2}{*}{149M}
+  & \multirow{2}{*}{ModernBERT-base \cite{warner2025smarter}} & \multirow{2}{*}{149M}
   & Turkish & 0.9836 & 0.9848 & \textbf{0} & 0.58 & 45.1 \\
   & & & Mixed & 0.9926 & 0.9930 & \textbf{0} & 0.58 & 305.8 \\
 \hline
