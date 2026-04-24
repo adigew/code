@@ -119,7 +119,7 @@ Since these models are large, full training is too expensive. Therefore, \textbf
 The Decoder experimental pipeline involved a two-phase assessment:
 \begin{enumerate}
     \item \textbf{Zero-Shot (Base) Evaluation:} Utilizing the un-tuned base weights coupled with a rigorous instructional prompt (``Analyze the following email and provide ONLY the number 1 for Phishing...").
-    \item \textbf{LoRA Fine-Trained Evaluation:} Inference utilizing the surgically adapted LoRA weights optimized via \textit{Unsloth SFTTrainer} over 1 epoch.
+    \item \textbf{LoRA Fine-Trained Evaluation:} Inference utilizing the surgically adapted LoRA weights optimized via the \textit{HuggingFace SFTTrainer} over 1 epoch.
 \end{enumerate}
 
 \subsection{Encoder-Only Models (Classification Paradigm)}
@@ -156,14 +156,14 @@ A core research question of this thesis is the feasibility of deploying advanced
 This specific hardware limitation fundamentally drove the experimental methodology:
 \begin{itemize}
     \item Generative models exceeding 1.5 Billion parameters necessitated \textbf{4-bit NormalFloat (NF4) quantization} to fit within the 16GB VRAM constraint.
-    \item Extreme attention optimization, including \textit{FlashAttention-2} kernels (via the Unsloth framework) and Gradient Checkpointing, were mandatory to prevent Out-Of-Memory (OOM) failures during long-context email processing.
+    \item Extreme attention optimization, including \textit{FlashAttention-2} kernels and Gradient Checkpointing, were mandatory to prevent Out-Of-Memory (OOM) failures during long-context email processing.
 \end{itemize}
 
 \subsection{Hyperparameter Optimization Strategy}
 Rather than engaging in exhaustive, model-specific hyperparameter search (which masks architectural superiority behind computational brute-force), uniform, empirically robust hyperparameter templates were instantiated.
 
 \textit{For Decoder-Only / Hybrid Models (LoRA Fine-Tuning):}
-The Parameter-Efficient Fine-Tuning (PEFT) utilized the Unsloth library's \cite{unsloth2024} optimized SFTTrainer with the following constant configurations:
+The Parameter-Efficient Fine-Tuning (PEFT) utilized the standard \textit{HuggingFace SFTTrainer} and \texttt{peft} libraries with the following constant configurations. While the Linux-only \textit{Unsloth} framework was initially considered for training speed, standard HuggingFace libraries were prioritized to ensure environment stability and cross-platform compatibility with the local Windows workstation used for initial development.
 \begin{itemize}
     \item \textbf{LoRA Configuration:} Rank ($r$) = 16, Alpha ($\alpha$) = 16, Dropout = 0 (to preserve deterministic gradient updates) \cite{hu2022lora}.
     \item \textbf{Target Modules:} All linear attention projections (\texttt{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj}) were targeted to maximize syntactic learning without updating the core MLP weights.
