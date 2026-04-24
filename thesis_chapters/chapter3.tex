@@ -184,19 +184,12 @@ While the Encoders naturally map inputs to binary logits, the Decoder-only LLMs 
 
 A deterministic, zero-shot structured template was designed for every training row and inference request:
 
-\vspace{1em}
-\noindent\begin{minipage}{\linewidth}
-\begin{verbatim}
-Analyze the following email and determine if it is Phishing (1) 
-or Legitimate (0). Provide ONLY the number 1 or 0 as your response.
-
-Email:
-{text}
-
-Prediction: {label}
-\end{verbatim}
-\end{minipage}
-\vspace{1em}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/prompt_benchmarking.png}
+    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models.}
+    \label{fig:prompt_benchmarking}
+\end{figure}
 
 During inference, models were constrained to output a maximum of exactly 5 new tokens (\texttt{max\_new\_tokens=5}) with temperature sampling disabled (\texttt{do\_sample=False}). This strict formatting forces the billion-parameter engines to collapse their complex textual understandings into a programmatic classification framework, allowing a direct mathematical comparison against the Encoder architectures.
 
@@ -222,13 +215,11 @@ For the generative paradigm (Llama-3.2), interpretability was achieved through t
     \item \textbf{Rationale Generation (CoT):} Instead of the binary prompt used for benchmarking, a secondary \textbf{Chain-of-Thought (CoT)} prompt was instantiated to extract the underlying "Nedensellik" (Causality):
 \end{enumerate}
 
-\begin{verbatim}
-[Prompt Template]
-Sen bir Siber Güvenlik Analistisin. Aşağıdaki epostayı incele. 
-Adım adım analiz et ve neden phishing olduğunu veya olmadığını açıkla.
-Yanıtını şu formatta ver:
-Analiz: <nedenler>
-Karar: <1 veya 0>
-\end{verbatim}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/prompt_xai.png}
+    \caption{Dual-Layer XAI Prompt Template: The bilingual instruction set used to extract causal rationale (Nedensellik) alongside the classification decision.}
+    \label{fig:prompt_xai}
+\end{figure}
 
 By forcing the model to generate the "Analiz" (Analysis) segment prior to the "Karar" (Decision), the architecture is compelled to align its internal state with verbalized reasoning. These Turkish rationales were then extracted to provide a "Reasoning Layer" that complements the "Intuition Layer" of the encoders.
