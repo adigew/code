@@ -1,7 +1,16 @@
 \chapter{Research Methodology and Dataset Design}
 \label{chp:b3}
 
-In this chapter, the details of the dataset construction, preprocessing pipelines, and the experimental design principles are presented.
+In this chapter, the details of the dataset construction, preprocessing pipelines, and the experimental design principles are presented. Figure \ref{fig:overall_methodology} provides a high-level visual roadmap of the entire research architecture, illustrating the integrated flow from raw data engineering to the final interpretability-driven evaluation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/overall.drawio.pdf}
+    \caption{Unified Research Methodology and Implementation Pipeline: The framework is structured into four functional layers: (1) Data Engineering for hybrid multilingual corpus design, (2) Multi-Modal Training across Encoder and Decoder paradigms, (3) Dual-Layer Interpretability (DLIF) for forensic validation, and (4) Computation and Resource Optimization under 16GB VRAM constraints.}
+    \label{fig:overall_methodology}
+\end{figure}
+
+The workflow illustrated in Figure \ref{fig:overall_methodology} serves as the technical backbone of this thesis. It begins with the extraction of the MeAJOR benchmark and the generation of the parametric OLTA-TR Turkish dataset. These inputs are funneled through a specialized preprocessing pipeline to ensure feature consistency. The core of the methodology lies in the dual-paradigm training phase, where Encoder models are full-parameter fine-tuned and Decoder models are surgically adapted via QLoRA. This results in the Dual-Layer Interpretability Framework (DLIF), which matches visual attention with causal reasoning. Crucially, this entire process is executed within the strict resource boundaries of consumer-grade hardware, ensuring the feasibility of the proposed detection node in real-world SOC environments.
 
 \section{Dataset Creation and Theoretical Scope}
 
