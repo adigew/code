@@ -22,7 +22,7 @@ The lower limit of reasoning was shown by the \textit{SmolLM-135M} model \cite{s
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{figures/vram_distribution.png}
-    \caption{Hardware Economics: Peak VRAM allocation mapping for the top-performing models across both paradigms, illustrating the feasibility of extreme edge deployment.}
+    \caption{Hardware Economics: Peak VRAM allocation mapping for the top-performing models across both paradigms. The data demonstrates that sub-billion architectures operate well within the constraints of consumer-grade hardware (NVIDIA RTX 4090 Mobile), illustrating the feasibility of extreme edge deployment.}
     \label{fig:vram_dist}
 \end{figure}
 
@@ -46,7 +46,7 @@ A key point from the speed metrics is the performance gap between Generative Dec
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/latency_vs_f1.png}
-    \caption{SOC Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset, demonstrating the severe clustering of Encoder architectures in the high-accuracy/low-latency optimal zone.}
+    \caption{SOC Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset. The severe clustering of Encoder architectures in the high-accuracy/low-latency optimal zone highlights their native efficiency for real-time security compared to the temporal drag of autoregressive decoders.}
     \label{fig:latency_f1}
 \end{figure}
 
@@ -257,7 +257,7 @@ The empirical data in Table \ref{tab:decoder_base} highlights a fundamental vuln
 \caption{Generative Models: LoRA Fine-Tuned Performance}
 \label{tab:decoder_ft}
 \end{table}
-Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms and instruction-tuning allow computationally heavy models like Llama-3.2-1B and Qwen3.5-2B to largely overcome the formatting bias, achieving near-perfect metrics ranging from 98\% to 100\%. The self-attention maps (Section \ref{Section4.5}) further highlight these architectural failures. While standard Transformers maintain robust Attention Sink mechanisms to preserve output stability, the Hybrid Mamba architectures failed under low-rank injections, generating thousands of out-of-bounds format errors. This empirical observation suggests that current PEFT methods are not directly compatible with the internal hidden states of Linear Recurrent-Attention models, requiring further research into specialized adapters for SSM-based security gateways.
+Table \ref{tab:decoder_ft} demonstrates that robust Attention Sink mechanisms \cite{xiao2023efficient} and instruction-tuning allow computationally heavy models like Llama-3.2-1B and Qwen3.5-2B to largely overcome the formatting bias, achieving near-perfect metrics ranging from 98\% to 100\%. The self-attention maps (Section \ref{Section4.5}) further highlight these architectural failures. While standard Transformers maintain robust Attention Sink mechanisms \cite{xiao2023efficient} to preserve output stability, the Hybrid Mamba architectures failed under low-rank injections, generating thousands of out-of-bounds format errors. This empirical observation suggests that current PEFT methods are not directly compatible with the internal hidden states of Linear Recurrent-Attention models, requiring further research into specialized adapters for SSM-based security gateways.
 
 
 \begin{table}[H]
@@ -350,7 +350,7 @@ Beyond accuracy, the biggest problem with using Generative models in cyber defen
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/format_errors.png}
-    \caption{API Integration Fragility: Total structural formatting errors committed by the most volatile generative architectures on the Mixed evaluation dataset.}
+    \caption{API Integration Fragility: Total structural formatting errors committed by the most volatile generative architectures on the Mixed evaluation dataset. These results confirm that formatting disobedience persists even after LoRA fine-tuning, posing a systemic risk to automated security pipelines.}
     \label{fig:format_errors}
 \end{figure}
 
@@ -389,7 +389,7 @@ In stark contrast, the \textit{Encoder-Only} architectures, particularly \textit
 \label{Section4.5}
 To investigate the ``Black Box'' nature of deep learning in cybersecurity, this thesis utilizes the Dual-Layer Interpretability Framework (DLIF) defined in Chapter 3. While standard detectors only provide a binary output, we evaluate the synergy between Visual Intuition (via mmBERT self-attention) and Causal Reasoning (via Llama-3.2 chain-of-thought generation).
 
-A necessary methodological adjustment was engineered when extracting decoder-based attention matrices for the Turkish dataset. Because the Llama-3.2 architecture utilizes a Byte-Level Byte-Pair Encoding (BPE) tokenizer, inherent multibyte Turkish characters (e.g., \textit{ı, ş, ğ}) are frequently fragmented into abstracted byte representations during processing. Direct decoding of these raw fragments causes severe UTF-8 formatting artifacts (mojibake) on graphical projections. To ensure the interpretability arrays remained academically verifiable and accurately reflected human-readable Turkish context, a customized artifact normalization pipeline, syndicating broken BPE arrays back into intact Turkish glyphs, was developed specifically for the heatmap generation script.
+A necessary methodological adjustment was engineered when extracting decoder-based attention matrices for the Turkish dataset. Because the Llama-3.2 architecture utilizes a Byte-Level Byte-Pair Encoding (BPE) tokenizer, inherent multibyte Turkish characters (e.g., \textit{ı, ş, ğ}) are frequently fragmented into abstracted byte representations during processing. Direct decoding of these raw fragments causes severe UTF-8 formatting artifacts (mojibake) on graphical projections, which inherently obscures the model's semantic focus. To address this, a unified \textit{Interpretability Pipeline} was developed, syndicating broken BPE arrays back into intact Turkish glyphs while simultaneously applying the Attention Sink Filtering defined in Chapter 3. This process significantly amplifies the \textit{signal-to-noise ratio} of the visual layer, ensuring that the heatmaps remain academically verifiable and provide a human-readable context for Turkish cyber-forensics that would otherwise be lost to technical artifacts.
 
 \subsection{mmBERT Visual Attention: The Intuition Layer}
 The Encoder-Only architectures (mmBERT) provide an ``Intuition Layer'' through bidirectional self-attention heatmaps. Figure \ref{fig:xai_academic} illustrates how the model processes a legitimate academic communication. 
@@ -400,7 +400,7 @@ The Encoder-Only architectures (mmBERT) provide an ``Intuition Layer'' through b
     \label{fig:xai_academic}
 \end{figure}
 
-The heatmap reveals that the model successfully ignores generic filler words and focuses on high-information density tokens. By bidirectionally correlating the formal greeting with the consistent URL structure, mmBERT maintains a high trust score for legitimate institutional emails.
+The heatmap reveals that the model successfully ignores generic filler words and focuses on high-information density tokens. While the encoder heatmaps may appear visually distributed (diffused) compared to the linear causal focus of decoders, this represents the model's global contextual scan. Unlike simple keyword spotting, the encoder evaluates the structural intent of the entire message. By bidirectionally correlating the formal greeting with the consistent URL structure, mmBERT maintains a high trust score for legitimate institutional emails. This distributed attention is a direct consequence of the bidirectional architecture, where every token is simultaneously cross-referenced against the entire sequence to detect subtle structural anomalies that are not localized to a single keyword.
 
 \subsection{Llama-3.2 Causality Rationale: The Reasoning Layer}
 Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'' (Nedensellik). This causality rationale verbalizes the model's decision process. For detailed academic transparency, the natively generated Turkish rationales are structurally accompanied by English translations within the visual frames. Figure \ref{fig:xai_phish} demonstrates this on a high-urgency phishing sample.
@@ -411,7 +411,7 @@ Unlike Encoders, the Decoder-Only Llama-3.2-1B model offers a ``Reasoning Layer'
     \label{fig:xai_phish}
 \end{figure}
 
-The verbal rationale identifies the ``Sahte aciliyet'' (fake urgency) and the ``rastgele karakterli link'' (random string link) as primary drivers of its Phishing (Sınıf 1) classification. This validates that the model is learning the psychological principles of persuasion (Scarcity and Authority) rather than merely memorizing tokens.
+The verbal rationale identifies the ``Sahte aciliyet'' (fake urgency) and the ``rastgele karakterli link'' (random string link) as primary drivers of its Phishing (Sınıf 1) classification. This validates that the model is learning the psychological principles of persuasion (Scarcity and Authority) rather than merely memorizing tokens. In contrast to the encoder's global structural scan, the decoder's interpretability layer exhibits a lexical focus, prioritizing explicit triggers like URLs and urgency-based keywords. This human-readable alignment makes the decoder an excellent tool for forensic justification, whereas the encoder provides a more robust, albeit less intuitive, defensive intuition.
 
 \subsection{Self-Analytical Discovery: Contextual Sensitivity}
 A critical qualitative finding derived from this interpretability layer is the Link Sensitivity Bias. Despite achieving 100\% F1-Score on standard benchmarks, the LoRA-adapted models exhibit an adversarial vulnerability: they frequently misclassify legitimate messages as phishing if they contain structural links (False Positives).

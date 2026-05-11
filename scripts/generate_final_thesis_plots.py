@@ -51,16 +51,33 @@ def get_attention_and_pred(model, tokenizer, text, is_decoder=False):
     avg_attn = torch.mean(last_layer_attn, dim=0).cpu().numpy()
     target_ids = inputs['input_ids'][0][start_idx:end_idx].tolist()
     
+    # Official Byte-to-Unicode mapping for Llama/GPT-2 tokenizers
+    def get_byte_map():
+        bs = list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1)) + list(range(ord("®"), ord("ÿ") + 1))
+        cs = bs[:]
+        n = 0
+        for b in range(256):
+            if b not in bs:
+                bs.append(b)
+                cs.append(256 + n)
+                n += 1
+        return {chr(n): b for n, b in zip(cs, bs)}
+    
+    byte_decoder = get_byte_map()
+    
     display_tokens = []
     for i in range(len(target_ids)):
         if is_decoder:
             raw_t = tokenizer.convert_ids_to_tokens([target_ids[i]])[0]
-            if isinstance(raw_t, bytes):
-                raw_t = raw_t.decode('utf-8', errors='replace')
-            raw_t = raw_t.replace("Ġ", "").replace(" ", "").replace("Ċ", "\n")
-            # Handle Turkish BPE Mojibake from Llama 3
-            raw_t = raw_t.replace("Ä", "").replace("±", "ı").replace("Å", "").replace("Ÿ", "ş").replace("Ã", "").replace("¼", "ü").replace("¶", "ö").replace("§", "ç").replace("°", "İ")
-            t_str = raw_t
+            # Map back to original bytes using the byte_decoder
+            try:
+                byte_array = bytes([byte_decoder[c] for c in raw_t])
+                t_str = byte_array.decode('utf-8', errors='replace')
+            except Exception:
+                t_str = raw_t # fallback
+            
+            # Clean structural markers but keep content
+            t_str = t_str.replace("Ġ", " ").replace("Ċ", "\n").replace(" ", " ")
         else:
             t_str = tokenizer.decode([target_ids[i]]).replace("##", "").strip()
             

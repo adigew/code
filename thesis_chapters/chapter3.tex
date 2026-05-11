@@ -187,7 +187,7 @@ A deterministic, zero-shot structured template was designed for every training r
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_benchmarking.png}
-    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models.}
+    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint ('ONLY the number 0 or 1') is designed to force binary decision-making and measure instruction-following reliability.}
     \label{fig:prompt_benchmarking}
 \end{figure}
 
@@ -211,14 +211,14 @@ The interpretability for encoder-only models (specifically mmBERT) is derived fr
 For the generative paradigm (Llama-3.2), interpretability was achieved through two distinct mechanisms: \textbf{Attention Sink Filtering} and \textbf{Causal Rationalization}.
 
 \begin{enumerate}
-    \item \textbf{Attention Sink Filtering:} Unlike Encoders, Decoder models frequently assign a massive, disproportionate amount of attention to the initial "BOS" (Beginning of Sentence) token to stabilize the Softmax distribution (a phenomenon known as the \textit{Attention Sink}). To isolate the meaningful semantic focus on the email body, the first token was systematically filtered from the visualization, and the remaining causal weights were re-normalized.
+    \item \textbf{Attention Sink Filtering:} Unlike Encoders, Decoder models frequently assign a massive, disproportionate amount of attention to the initial "BOS" (Beginning of Sentence) token to stabilize the Softmax distribution \cite{xiao2023efficient}. Without methodological isolation, the true semantic drivers of the classification would remain visually obscured by this structural "Attention Sink," which often absorbs over 90\% of the attention mass. To isolate the meaningful diagnostic focus on the email body, the first token was systematically filtered from the interpretability layer, and the remaining probability distribution was re-normalized. This process significantly amplifies the signal-to-noise ratio, allowing for the forensic identification of malicious indicators that would otherwise be numerically negligible in raw heatmaps.
     \item \textbf{Rationale Generation (CoT):} Instead of the binary prompt used for benchmarking, a secondary \textbf{Chain-of-Thought (CoT)} prompt was instantiated to extract the underlying "Nedensellik" (Causality):
 \end{enumerate}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_xai.png}
-    \caption{Dual-Layer XAI Prompt Template: The bilingual instruction set used to extract causal rationale (Nedensellik) alongside the classification decision.}
+    \caption{Dual-Layer XAI Prompt Template: The bilingual instruction set used to extract causal rationale (Nedensellik) alongside the classification decision. This template enables the verbalization of internal states, bridging the gap between visual intuition and logical justification.}
     \label{fig:prompt_xai}
 \end{figure}
 

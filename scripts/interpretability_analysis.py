@@ -6,7 +6,27 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
 
-def clean_token(token):
+# Global byte decoder for Llama/GPT-2 tokenizers
+def get_byte_decoder():
+    bs = list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1)) + list(range(ord("®"), ord("ÿ") + 1))
+    cs = bs[:]
+    n = 0
+    for b in range(256):
+        if b not in bs:
+            bs.append(b)
+            cs.append(256 + n)
+            n += 1
+    return {chr(n): b for n, b in zip(cs, bs)}
+
+BYTE_DECODER = get_byte_decoder()
+
+def clean_token(token, is_decoder=False):
+    if is_decoder:
+        try:
+            byte_array = bytes([BYTE_DECODER[c] for c in token])
+            token = byte_array.decode('utf-8', errors='replace')
+        except Exception:
+            pass
     return token.replace(" ", " ").replace("_", " ").replace("##", "").replace("Ġ", " ").replace("Ċ", "\n").strip()
 
 def get_attention_and_pred(model, tokenizer, text, is_decoder=False):
@@ -18,7 +38,7 @@ def get_attention_and_pred(model, tokenizer, text, is_decoder=False):
         inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=512).to(model.device)
         
     raw_tokens = tokenizer.convert_ids_to_tokens(inputs['input_ids'][0])
-    display_tokens = [clean_token(t) for t in raw_tokens]
+    display_tokens = [clean_token(t, is_decoder=is_decoder) for t in raw_tokens]
     
     with torch.no_grad():
         outputs = model(**inputs, output_attentions=True)
