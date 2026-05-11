@@ -105,10 +105,13 @@ The dataset was sequentially divided into three distinct sets using an 80-10-10 
     \item \textbf{General Test Set (Mixed - 10\%):} A rigorously isolated subset evaluated exclusively for final performance charting reported in Chapter 4. It comprises 17,340 samples with an identical internal class distribution, accounting for 2,869 Turkish inputs among the predominant English data.
 \end{itemize}
 \subsection{Isolation of the Low-Resource Test Set}
-A central objective of this research is measuring robustness within the low-resource constraints of the Turkish language. To facilitate this targeted evaluation, a secondary, entirely homogenous test partition was deterministically extracted.
+A central objective of this research is measuring robustness within the low-resource constraints of the Turkish language. To facilitate this, a \textbf{Dual-Evaluation Strategy} was implemented, following the principles of cross-lingual robustness benchmarking established in recent multilingual NLP research \cite{conneau2020unsupervised, hu2020xtreme}. Performance is reported across two distinct benchmarks to isolate linguistic variables from general classification capabilities:
+
 \begin{itemize}
-    \item \textbf{Turkish-Only Test Set:} Directly filtered from the General Test Set, this specialized subset contains precisely 2,869 samples exclusively in the Turkish language. The phishing representation within this sub-population naturally emerged slightly asymmetric (54.5\% Phishing), reflecting the inherent distribution of the collected Turkish corpus.
+    \item \textbf{Mixed Test Set (General Benchmark):} Evaluates the model's global performance across the entire 17,340 samples, representing a realistic, multilingual real-world traffic stream where English is predominant.
+    \item \textbf{Turkish-Only Test Set (Robustness Benchmark):} Directly filtered from the General Test Set, this specialized subset contains precisely 2,869 samples exclusively in the Turkish language. This sub-evaluation measures the model's resistance to "Low-Resource Decay"—the drop in performance often seen when models transition from high-resource (English) to lower-resource (Turkish) contexts.
 \end{itemize}
+
 This multi-tiered stratification strategy guarantees that foundational benchmarks reflect the models' overall generalization capability, while simultaneously enabling a robust, zero-leakage evaluation protocol localized entirely on the Turkish target domain.
 
 \section{Model Architectures and Selection Criteria}
@@ -220,7 +223,7 @@ The interpretability for encoder-only models (specifically mmBERT) is derived fr
 For the generative paradigm (Llama-3.2), interpretability was achieved through two distinct mechanisms: \textbf{Attention Sink Filtering} and \textbf{Causal Rationalization}.
 
 \begin{enumerate}
-    \item \textbf{Attention Sink Filtering:} Unlike Encoders, Decoder models frequently assign a massive, disproportionate amount of attention to the initial "BOS" (Beginning of Sentence) token to stabilize the Softmax distribution \cite{xiao2023efficient}. Without methodological isolation, the true semantic drivers of the classification would remain visually obscured by this structural "Attention Sink," which often absorbs over 90\% of the attention mass. To isolate the meaningful diagnostic focus on the email body, the first token was systematically filtered from the interpretability layer, and the remaining probability distribution was re-normalized. This process significantly amplifies the signal-to-noise ratio, allowing for the forensic identification of malicious indicators that would otherwise be numerically negligible in raw heatmaps.
+    \item \textbf{Attention Sink Filtering:} Unlike Encoders, Decoder models frequently assign a massive, disproportionate amount of attention to the initial "BOS" (Beginning of Sentence) token to stabilize the Softmax distribution \cite{xiao2024efficient}. Without methodological isolation, the true semantic drivers of the classification would remain visually obscured by this structural "Attention Sink," which often absorbs over 90\% of the attention mass. To isolate the meaningful diagnostic focus on the email body, the first token was systematically filtered from the interpretability layer, and the remaining probability distribution was re-normalized. This process significantly amplifies the signal-to-noise ratio, allowing for the forensic identification of malicious indicators that would otherwise be numerically negligible in raw heatmaps.
     \item \textbf{Rationale Generation (CoT):} Instead of the binary prompt used for benchmarking, a secondary \textbf{Chain-of-Thought (CoT)} prompt was instantiated to extract the underlying "Nedensellik" (Causality):
 \end{enumerate}
 
