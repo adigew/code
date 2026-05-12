@@ -19,6 +19,15 @@ Natural Language Processing (NLP) is an interdisciplinary field that bridges com
 \subsection{Transformer Architecture and Attention Mechanisms}
 The introduction of the Transformer model changed the field of NLP. Unlike earlier models that processed words one by one, Transformers look at the entire text at once. The core of this model is the "self-attention" mechanism, which mathematically decides how much each word should affect the meaning of others in a sentence. This ability to understand long-range connections and context is very effective for catching the deceptive stories used in advanced phishing.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/transformers.png}
+    \caption{The Original Transformer Architecture \cite{vaswani2017attention}. This architecture forms the foundational baseline for all models evaluated in this research, providing the structural basis for both bidirectional encoder and causal decoder paradigms.}
+    \label{fig:transformers_foundation}
+\end{figure}
+
+As illustrated in Figure \ref{fig:transformers_foundation}, the architecture consists of two primary components: the encoder (left) and the decoder (right). The encoder block is designed to generate deep, bidirectional contextual representations of the input sequence, which serves as the architectural basis for models like mmBERT and ModernBERT evaluated in this research. Conversely, the decoder block utilizes causal masking to enable autoregressive text generation, forming the foundation for generative models such as Llama-3.2 and Qwen. This thesis specifically investigates how these two distinct paradigms diverge in their ability to detect deceptive intent and provide forensic interpretability.
+
 \subsection{Lightweight Language Models (SLMs)}
 While standard Large Language Models are characterized by billions of parameters and high computational requirements, they often introduce latency and data privacy risks when deployed via cloud APIs for sensitive tasks like email filtering. Lightweight Language Models (frequently referred to as Small Language Models or SLMs) address these limitations. Through techniques such as knowledge distillation, parameter pruning, and weight quantization, these models achieve a reduced footprint. This compact size allows them to be deployed locally on constrained hardware, ensuring that sensitive organizational data stays within the internal network while maintaining the inference speeds required for real-time analysis.
 
