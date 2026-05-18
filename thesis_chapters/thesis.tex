@@ -76,8 +76,8 @@
 % Name and Surname
 \author{Nesil Bor} 
 % Thesis Title English and Turkish
-\title{A Multilingual Content-Based Phishing Email Detection Framework Using Traditional and Transformer-Based Language Models} 
-\turkishtitle{Geleneksel ve Transformer Tabanlı Dil Modellerini Kullanan Çok Dilli İçerik Tabanlı Kimlik Avı E-postası Tespit Çerçevesi} 
+\title{A Multilingual Content-Based Phishing Email Detection Framework Using Generative and Encoder-Based Language Models} 
+\turkishtitle{Üretken ve Kodlayıcı Dil Modellerine Dayalı Çok Dilli ve İçerik Tabanlı Kimlik Avı Tespit Çerçevesi} 
 
 \date{JUNE 2026} 
 
@@ -103,16 +103,17 @@
 
 % Abstract in English
 \abstract{
-This thesis presents a detailed empirical evaluation of 26 language models, comparing the effectiveness of Generative (Decoder-Only/Hybrid) and Classification (Encoder-Only) models for phishing email detection in low-resource environments. Focusing on both Turkish and English, this study questions the use of generative language models in real-time Security Operations Centers (SOC). Experimental results reveal a critical 'Integration Problem' in Generative models, which showed severe formatting issues (up to 74\%) when used with deterministic API systems, along with major speed bottlenecks. In contrast, lightweight Encoder-Only models followed formatting rules perfectly and were significantly faster. Specifically, the mmBERT model achieved the best result with a 99.51\% F1-Score, showing that phishing detection goes beyond language-specific patterns and is more about finding universal psychological intent. The study concludes that while Generative AI is good at conversation, strict Sequence Classification Encoders provide the best balance of security and cost for local, real-time enterprise defense.
+This thesis presents an empirical evaluation of 26 language models, comparing generative and classification architectures for phishing detection in resource-constrained environments. To address the scarcity of localized threat data, the study utilizes the collaboratively developed OLTA-TR dataset, a synthetic Turkish corpus based on Cialdini's Principles of Persuasion that enables intent-based detection. Edge deployment hardware constraints are mitigated using QLoRA quantization. Experimental results indicate that generative models exhibit a 'Helpful AI Bias', causing significant formatting inconsistencies (up to 74\%) and latency bottlenecks during API integration. In contrast, sub-billion parameter classification models maintained strict format compliance and sub-second inference speeds. Notably, mmBERT achieved a 99.51\% F1-Score, suggesting that phishing detection relies fundamentally on universal intent recognition rather than language-specific morphology. To support operational transparency, a Dual-Layer Interpretability Framework (DLIF) is introduced. Ultimately, while generative models offer conversational flexibility, fine-tuned classification models provide a more secure and practical approach for real-time enterprise defense.
 } 
 
 % Turkish Abstract
 \oz{
-Bu tez, düşük kaynaklı ortamlarda oltalama (phishing) e-postalarının tespiti için Üretken (Decoder/Hybrid) ve Sınıflandırma (Encoder) paradigmalarını kapsayan 26 dil modelinin deneysel bir karşılaştırmasını sunmaktadır. Türkçe ve İngilizce dil eksenleri üzerinde yoğunlaşan bu çalışma, büyük dil modellerinin (LLM) gerçek zamanlı Siber Güvenlik Operasyon Merkezlerinde (SOC) kullanımını sorgulamaktadır. Deneysel bulgular, deterministik API entegrasyonuna maruz bırakıldığında Generative modellerin \%74'e varan büyük formatlama hataları vererek 'Entegrasyon Sorunları' yaşadığını ve ciddi hız gecikmelerine yol açtığını ortaya koymuştur. Buna karşın, hafif Encoder modelleri format kurallarına tam uyum ve belirgin hız avantajları sergilemiştir. Özellikle, çok dilli mmBERT modeli \%99.51 F1-Skoru ile tezin en yüksek rekorunu elde etmiş ve oltalama tespitinin yerel dilden ziyade evrensel psikolojik niyet tanıma mekaniği olduğunu göstermiştir. Çalışma, Generative yapay zekanın sohbet yürütmede üstün olmasına rağmen, gerçek zamanlı izole ağ savunmalarında Sınıflandırma tabanlı (Encoder) modellerin en iyi güvenlik-maliyet oranını sağladığı sonucuna varmıştır.
+Bu tez, kısıtlı donanım ortamlarında kimlik avı tespiti için üretken ve sınıflandırma tabanlı 26 dil modelini karşılaştırmalı olarak incelemektedir. Yerel tehdit verisi eksikliğini gidermek amacıyla, Cialdini'nin İkna Prensipleri'ne dayanan ve ortaklaşa geliştirilen sentetik OLTA-TR Türkçe veri seti kullanılmış, böylece niyet tabanlı tespit hedeflenmiştir. Uç cihazlardaki donanım kısıtlamaları ise QLoRA niceleme yöntemleriyle aşılmıştır. Deneysel bulgular, üretken modellerin API entegrasyonu sırasında 'Yardımsever Yapay Zeka Yanlılığı' (Helpful AI Bias) göstererek \%74'e varan formatlama hatalarına ve hız düşüşlerine neden olduğunu göstermektedir. Buna karşılık, bir milyar parametrenin altındaki sınıflandırma modelleri format kurallarına kesin uyum sağlamış ve saniyenin altında çıkarım hızlarına ulaşmıştır. Özellikle mmBERT modeli \%99.51 F1-Skoru elde ederek, kimlik avı tespitinin dile özgü özelliklerden ziyade evrensel bir niyet tanıma süreci olduğuna işaret etmiştir. Operasyonel şeffaflık, Çift Katmanlı Yorumlanabilirlik Çerçevesi (DLIF) ile desteklenmiştir. Sonuç olarak, üretken modeller esneklik sunsa da, sınıflandırma modellerinin gerçek zamanlı kurumsal savunma için daha güvenli ve pratik bir yaklaşım sağladığı görülmüştür.
 } 
 
+
 % Dedication 
-\dedication{} 
+\dedication{To My Beloved Wife} 
 % Acknowledgements   
 \acknowledgments{
   I would like to express my deepest appreciation to my supervisor, Assoc. Prof. Dr. Aybar Can Acar, for his invaluable guidance.

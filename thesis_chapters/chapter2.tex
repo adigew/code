@@ -40,20 +40,36 @@ The traditional deployment of Large Language Models relies heavily on centralize
 To enable the deployment of deep learning models on these localized edge devices, specific optimization techniques are required. Methods such as model quantization, which reduces the numerical precision of model weights and activations (e.g., from 32-bit floating-point to INT8 or INT4), and pruning are used to compress the model size. These optimizations diminish the memory footprint and computational overhead, allowing Small Language Models (SLMs) to perform secure, low-latency, and localized threat detection without relying on external APIs.
 
 
-\subsection{Parameter-Efficient Fine-Tuning (PEFT) and LoRA}
+\subsection{The Structural Complexity of Turkish}
+The way words are built in a language affects the choice of NLP model. Turkish is a language with a complex suffix-based structure, where meaning is created by adding multiple suffixes to a root word. This leads to a very large vocabulary and a word order that changes based on context. Because of this, general models trained mostly on English often fail to grasp the specific properties of Turkish text. Catching localized social engineering requires models that truly understand how Turkish words are formed.
+
+\subsection{Model Optimization: PEFT, Quantization, and QLoRA}
 Adapting pre-trained language models to highly specific domains, such as identifying nuanced social engineering tactics, traditionally requires full fine-tuning. Full fine-tuning updates all internal model parameters, a process that demands prohibitive amounts of VRAM and computational power, making it practically infeasible for edge-oriented development cycles. Parameter-Efficient Fine-Tuning (PEFT) strategies emerge as a solution by isolating the training process to a minuscule fraction of the model's total parameters.
 
 Low-Rank Adaptation (LoRA) is currently the most prominent PEFT methodology. Instead of modifying the vast pre-trained weight matrices, LoRA freezes these original weights and injects small, trainable rank-decomposition matrices into the layers of the Transformer architecture. During the adaptation phase, only these low-rank matrices are updated. This mathematical approach achieves domain-specific performance that is highly competitive with full fine-tuning, while reducing the number of trainable parameters by orders of magnitude. Consequently, LoRA enables the rapid and hardware-efficient specialization of SLMs for targeted tasks like phishing detection.
 
-\subsection{The Structural Complexity of Turkish}
-The way words are built in a language affects the choice of NLP model. Turkish is a language with a complex suffix-based structure, where meaning is created by adding multiple suffixes to a root word. This leads to a very large vocabulary and a word order that changes based on context. Because of this, general models trained mostly on English often fail to grasp the specific properties of Turkish text. Catching localized social engineering requires models that truly understand how Turkish words are formed.
+A critical component of this study's "Edge AI" hypothesis involves reducing the memory footprint of billion-parameter models even further to fit into consumer-grade hardware. Quantization is the process of mapping continuous high-precision floating-point weights (usually FP32 or BF16) into lower-bit representations (e.g., INT8 or INT4). 
 
+This study specifically employs the \textit{4-bit NormalFloat (NF4)} data type, a core component of the QLoRA framework \cite{dettmers2023qlora}. Unlike standard integer quantization (e.g., INT4) which maps values into equally spaced intervals, NF4 is an information-theoretically optimal data type designed explicitly for zero-centered normal distributions—the typical statistical distribution of pre-trained neural network weights. By establishing asymmetric quantization bins based on the expected quantiles of a standard normal distribution, NF4 drastically minimizes information loss (quantization error). This mathematical alignment ensures that extreme outliers do not disproportionately skew the compressed representations. Consequently, this technique preserves the inferential reasoning capabilities of billion-parameter architectures (such as Llama-3.2-3B or Qwen2.5-1.5B) while reducing their VRAM footprint by nearly a factor of four, strictly adhering to the 16 GB hardware constraint of this research.
 
-
-\subsection{Quantization and 4-Bit NormalFloat (NF4)}
-A critical component of this study's "Edge AI" hypothesis involves reducing the memory footprint of billion-parameter models to fit into consumer-grade hardware. Quantization is the process of mapping continuous high-precision floating-point weights (usually FP32 or BF16) into lower-bit representations (e.g., INT8 or INT4). 
-
-This study uses the \textit{NormalFloat 4-bit (NF4)} method. NF4 is a way to compress model weights that works well with the typical data distribution found in large models. By using optimized intervals, NF4 loses less info than simpler methods, letting billion-parameter models keep most of their accuracy while using four times less VRAM. This step is needed to run models like Llama-3.2-3B or Qwen2.5-1.5B on the 16 GB hardware limit of this study.
+\begin{table}[H]
+    \centering
+    \caption{Comparison of Fine-Tuning and Quantization Paradigms. QLoRA represents the synergistic combination of LoRA and NF4 utilized in this study to achieve the optimal Security-to-Cost ratio for Edge AI.}
+    \label{tab:peft_comparison}
+    \renewcommand{\arraystretch}{1.3}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{l c c c l}
+        \hline\hline
+        \textbf{Training Paradigm} & \textbf{Original Weights Updated} & \textbf{Trainable Parameters} & \textbf{VRAM Requirement} & \textbf{Precision (Bit-Width)} \\
+        \hline
+        Full Fine-Tuning (FFT) & Yes (All Layers) & 100\% & Extremely High & FP32 / BF16 (16-32 bit) \\
+        LoRA (PEFT) & No (Injects Adapters) & $< 1\%$ & Medium & FP16 / BF16 (16-bit) \\
+        Pure Quantization & No (Inference Only) & 0\% & Very Low & INT4 / NF4 (4-bit) \\
+        \textbf{QLoRA (Thesis Focus)} & \textbf{No (Adapters Only)} & $\mathbf{< 1\%}$ & \textbf{Low (Edge Compatible)} & \textbf{NF4 Base + FP16 Adapters} \\
+        \hline\hline
+    \end{tabular}
+    }
+\end{table}
 
 
 \subsection{Attention Mechanisms as Interpretability Proxies}
