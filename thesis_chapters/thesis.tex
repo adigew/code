@@ -76,8 +76,8 @@
 % Name and Surname
 \author{Nesil Bor} 
 % Thesis Title English and Turkish
-\title{A Multilingual Content-Based Phishing Email Detection Framework Using Generative and Encoder-Based Language Models} 
-\turkishtitle{Üretken ve Kodlayıcı Dil Modellerine Dayalı Çok Dilli ve İçerik Tabanlı Kimlik Avı Tespit Çerçevesi} 
+\title{Generative versus Encoder-Based Language Models for Multilingual Phishing Email Detection} 
+\turkishtitle{Çok Dilli Kimlik Avı E-postası Tespitinde Üretken ve Kodlayıcı Dil Modellerinin Karşılaştırılması} 
 
 \date{JUNE 2026} 
 
@@ -98,17 +98,19 @@
 \affiliationv{Department, School} 
 
 % Keywords : English & Turkish, Comma seperated
-\keywords{phishing detection, generative language models, encoder models, low-resource languages, cybersecurity} 
-\anahtarklm{oltalama tespiti, üretken dil modelleri, kodlayıcı modeller, düşük kaynaklı diller, siber güvenlik} 
+\keywords{phishing email detection, generative language models, encoder models, low-resource languages, cybersecurity} 
+\anahtarklm{oltalama e-postası tespiti, üretken dil modelleri, kodlayıcı modeller, düşük kaynaklı diller, siber güvenlik} 
 
 % Abstract in English
 \abstract{
-This thesis presents an empirical evaluation of 26 language models, comparing generative and classification architectures for phishing detection in resource-constrained environments. To address the scarcity of localized threat data, the study utilizes the collaboratively developed OLTA-TR dataset, a synthetic Turkish corpus based on Cialdini's Principles of Persuasion that enables intent-based detection. Edge deployment hardware constraints are mitigated using QLoRA quantization. Experimental results indicate that generative models exhibit a 'Helpful AI Bias', causing significant formatting inconsistencies (up to 74\%) and latency bottlenecks during API integration. In contrast, sub-billion parameter classification models maintained strict format compliance and sub-second inference speeds. Notably, mmBERT achieved a 99.51\% F1-Score, suggesting that phishing detection relies fundamentally on universal intent recognition rather than language-specific morphology. To support operational transparency, a Dual-Layer Interpretability Framework (DLIF) is introduced. Ultimately, while generative models offer conversational flexibility, fine-tuned classification models provide a more secure and practical approach for real-time enterprise defense.
+\linespread{0.95}\selectfont\vspace*{-8mm}
+This thesis evaluates 26 language models to compare generative and classification architectures for phishing email detection in Security Operations Centers. A major challenge in modern cybersecurity is the lack of localized, psychologically accurate threat data for languages other than English. To address this gap, we used the collaboratively developed OLTA-TR dataset. Built on Cialdini's Principles of Persuasion, this synthetic Turkish corpus trains models to recognize manipulative intent rather than just filtering static keywords. Because endpoint security often requires running models locally, we managed hardware limitations using QLoRA fine-tuning and 4-bit quantization techniques. Experimental results combining the MeAJOR archive and OLTA-TR show that generative models consistently suffer from a 'helpful AI bias.' This specific bias caused formatting errors and critical latency issues when integrating these models into automated workflows. In contrast, smaller classification models followed format rules strictly and completed their analysis in under a second. Most notably, the mmBERT model achieved a 99.51\% F1-Score, showing that effective phishing email detection relies mostly on recognizing psychological intent rather than language-specific grammar. To explain how these models make decisions, we introduced a Dual-Layer Interpretability Framework. Ultimately, while generative models are flexible, fine-tuned classification models offer a more reliable and secure method for real-time defense.
 } 
 
 % Turkish Abstract
 \oz{
-Bu tez, kısıtlı donanım ortamlarında kimlik avı tespiti için üretken ve sınıflandırma tabanlı 26 dil modelini karşılaştırmalı olarak incelemektedir. Yerel tehdit verisi eksikliğini gidermek amacıyla, Cialdini'nin İkna Prensipleri'ne dayanan ve ortaklaşa geliştirilen sentetik OLTA-TR Türkçe veri seti kullanılmış, böylece niyet tabanlı tespit hedeflenmiştir. Uç cihazlardaki donanım kısıtlamaları ise QLoRA niceleme yöntemleriyle aşılmıştır. Deneysel bulgular, üretken modellerin API entegrasyonu sırasında 'Yardımsever Yapay Zeka Yanlılığı' (Helpful AI Bias) göstererek \%74'e varan formatlama hatalarına ve hız düşüşlerine neden olduğunu göstermektedir. Buna karşılık, bir milyar parametrenin altındaki sınıflandırma modelleri format kurallarına kesin uyum sağlamış ve saniyenin altında çıkarım hızlarına ulaşmıştır. Özellikle mmBERT modeli \%99.51 F1-Skoru elde ederek, kimlik avı tespitinin dile özgü özelliklerden ziyade evrensel bir niyet tanıma süreci olduğuna işaret etmiştir. Operasyonel şeffaflık, Çift Katmanlı Yorumlanabilirlik Çerçevesi (DLIF) ile desteklenmiştir. Sonuç olarak, üretken modeller esneklik sunsa da, sınıflandırma modellerinin gerçek zamanlı kurumsal savunma için daha güvenli ve pratik bir yaklaşım sağladığı görülmüştür.
+\linespread{0.95}\selectfont\vspace*{-8mm}
+Bu tez, Güvenlik Operasyon Merkezlerinde kimlik avı e-postası tespiti için üretken ve sınıflandırma tabanlı 26 dil modelini karşılaştırmalı olarak değerlendirmektedir. Modern siber güvenlikteki temel zorluklardan biri, İngilizce dışındaki diller için yerelleştirilmiş ve psikolojik derinliğe sahip tehdit verisinin eksikliğidir. Bu boşluğu doldurmak amacıyla, ortaklaşa geliştirilen sentetik OLTA-TR veri seti kullanılmıştır. Cialdini'nin İkna Prensipleri'ne dayanan bu Türkçe veri seti, modellerin sadece statik kelimeleri filtrelemek yerine doğrudan manipülatif niyeti tanımasını sağlar. Uç nokta güvenliği genellikle modellerin yerel olarak çalıştırılmasını gerektirdiğinden, donanım kısıtlamaları QLoRA ince ayar ve 4-bit niceleme yöntemleriyle aşılmıştır. MeAJOR arşivi ve OLTA-TR'yi birleştiren deneysel sonuçlar, üretken modellerin sürekli olarak bir 'yardımsever yapay zeka yanlılığı' gösterdiğini kanıtlamaktadır. Bu yanlılık, modelleri otomatik sistemlere entegre ederken ciddi format hatalarına ve gecikmelere yol açmıştır. Buna karşılık, daha küçük sınıflandırma modelleri format kurallarına tam olarak uymuş ve saniyenin altında işlem yapabilmiştir. Özellikle mmBERT modeli \%99.51 F1-Skoru elde ederek, etkili kimlik avı e-postası tespitinin dile özgü dilbilgisinden ziyade psikolojik niyeti tanımaya dayandığını göstermiştir. Bu modellerin kararlarını nasıl aldığını açıklamak için Çift Katmanlı Yorumlanabilirlik Çerçevesi sunulmuştur. Sonuç olarak, üretken modeller esnek olsa da, sınıflandırma modelleri gerçek zamanlı kurumsal savunma için çok daha güvenilir bir yöntem sunmaktadır.
 } 
 
 
@@ -116,7 +118,9 @@ Bu tez, kısıtlı donanım ortamlarında kimlik avı tespiti için üretken ve 
 \dedication{To My Beloved Wife} 
 % Acknowledgements   
 \acknowledgments{
-  I would like to express my deepest appreciation to my supervisor, Assoc. Prof. Dr. Aybar Can Acar, for his invaluable guidance.
+  I would like to express my deepest appreciation to my supervisor, Assoc. Prof. Dr. Aybar Can Acar, for his invaluable guidance, continuous encouragement, and insightful feedback throughout this research. His academic expertise and vision have been a guiding light in shaping the direction and depth of this thesis.
+
+  I would also like to extend my sincere thanks to my team leader and my teammates for their collaboration, advice, and continuous support during this journey. Their contributions have been instrumental in overcoming various challenges along the way. Lastly, I am profoundly grateful to my family and my beloved wife, Selcan Bor, for their unwavering patience and understanding during this demanding period. Their belief in me has been a constant source of motivation and strength.
 } 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
