@@ -73,11 +73,27 @@ Raw email data is inherently unstructured. To optimize this data for Deep Learni
 
 Exploratory Data Analysis (EDA) on the consolidated dataset validates its structural consistency and suitability for training language models through three key dimensions:
 
-\textbf{Class Distribution and Balance:} The dataset exhibits a near-perfect balance, containing 91,437 Phishing (52.7\%) and 81,957 Legitimate (47.3\%) emails. This balance is critical for preventing majority class bias, a common issue in cybersecurity datasets where benign traffic vastly outnumbers malicious traffic. This ensures that performance metrics, particularly F1-Score and Recall, reliably indicate true detection capability.
+\textbf{Class Distribution and Balance:} As illustrated in Figure \ref{fig:dataset_dashboard}A, the dataset exhibits a near-perfect balance, containing 91,437 Phishing (52.7\%) and 81,957 Legitimate (47.3\%) emails. This balance is critical for preventing majority class bias, a common issue in cybersecurity datasets where benign traffic vastly outnumbers malicious traffic. This ensures that performance metrics, particularly F1-Score and Recall, reliably indicate true detection capability.
 
-\textbf{Linguistic Diversity:} Approximately 16.5\% (28,743 samples) of the data consists of Turkish emails. In the context of global phishing datasets, where non-English representation is often negligible, this ratio represents a significant contribution, supporting the goal of creating a multilingual detection engine capable of processing Turkish morphology.
+\textbf{Linguistic Diversity:} As shown in Figure \ref{fig:dataset_dashboard}B, approximately 16.5\% (28,743 samples) of the data consists of Turkish emails. In the context of global phishing datasets, where non-English representation is often negligible, this ratio represents a significant contribution, supporting the goal of creating a multilingual detection engine capable of processing Turkish morphology.
 
-\textbf{Text Length Analysis (The Storytelling Hypothesis):} Statistical analysis of character counts revealed a significant divergence between classes. Phishing emails averaged $\approx$ 2,476 characters, while legitimate emails averaged $\approx$ 1,587 characters. This significant difference ($p < 0.05$) supports the Social Engineering Hypothesis. Legitimate emails tend to be transactional and concise. In contrast, modern phishing attacks rely on elaborate storytelling (e.g., explaining a frozen bank account or a fake inheritance claim) to suspend the victim's critical thinking. This finding validates the use of Large Language Models, which excel at processing such long-range semantic dependencies.
+\textbf{Text Length Analysis (The Storytelling Hypothesis):} Statistical analysis of character counts, visualized in the density estimate in Figure \ref{fig:body_length_kde}, revealed a significant divergence between classes. Phishing emails averaged $\approx$ 2,476 characters, while legitimate emails averaged $\approx$ 1,587 characters. This significant difference ($p < 0.05$) supports the Social Engineering Hypothesis. Legitimate emails tend to be transactional and concise. In contrast, modern phishing attacks rely on elaborate storytelling (e.g., explaining a frozen bank account or a fake inheritance claim) to suspend the victim's critical thinking. This finding validates the use of Large Language Models, which excel at processing such long-range semantic dependencies.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/dataset_dashboard.png}
+    \caption{Comprehensive Dataset Dashboard: (A) Global class distribution demonstrating near-perfect target balance. (B) Top 5 languages, highlighting the substantial Turkish (TR) subset. (C) Distribution of synthetic phishing samples across Cialdini's principles of persuasion. (D) Distribution of synthetic legitimate samples across diverse corporate sectors.}
+    \label{fig:dataset_dashboard}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/body_length_kde.png}
+    \caption{Kernel Density Estimate (KDE) of Email Body Lengths: The distribution illustrates a distinct long-tail pattern for Phishing emails (red) compared to Legitimate emails (blue), visually substantiating the Storytelling Hypothesis.}
+    \label{fig:body_length_kde}
+\end{figure}
+
+Collectively, these visual diagnostics confirm that the dataset is structurally sound. Furthermore, the dashboard illustrates the successful integration of the OLTA-TR synthetic parameters, maintaining strict equilibrium across Cialdini's principles of persuasion (Figure \ref{fig:dataset_dashboard}C) and legitimate corporate sectors (Figure \ref{fig:dataset_dashboard}D). This validates the dataset's readiness for the subsequent training phases.
 
 \section{Data Partitioning and Experimental Setup}
 To leverage LLMs and encoder architectures for text classification, the structured tabular dataset was transformed into a unified instructional prompt format. Prior to partitioning, the textual features of each sample (\texttt{sender}, \texttt{subject}, and \texttt{body}) were concatenated into a single cohesive sequence. Missing values were substituted with empty strings to prevent programmatic errors. The combined prompt was structured using a standardized template to explicitly demarcate metadata from main content (e.g., ``Sender: [X] \textbackslash n Subject: [Y] \textbackslash n\textbackslash n Body: [Z]''), providing necessary semantic bounds for the language models.
