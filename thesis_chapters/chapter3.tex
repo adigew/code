@@ -1,237 +1,223 @@
 \chapter{Research Methodology and Dataset Design}
 \label{chp:b3}
 
-In this chapter, the details of the dataset construction, preprocessing pipelines, and the experimental design principles are presented. Figure \ref{fig:overall_methodology} provides a high-level visual roadmap of the entire research architecture, illustrating the integrated flow from raw data engineering to the final interpretability-driven evaluation.
+This chapter details the dataset construction, preprocessing pipelines, and experimental design principles utilized in this research. The workflow serves as the technical backbone of this thesis, beginning with the extraction of the MeAJOR benchmark and the generation of the parametric OLTA-TR Turkish dataset. These inputs are funneled through a specialized preprocessing pipeline to ensure feature consistency. 
+
+The core methodology involves a dual-paradigm training phase, where Encoder models undergo full-parameter fine-tuning and Decoder models are adapted via QLoRA. This results in the Dual-Layer Interpretability Framework (DLIF), which correlates visual attention with causal reasoning. The entire process is executed within the strict resource boundaries of consumer-grade hardware, ensuring the feasibility of the proposed detection node in real-world Security Operations Center (SOC) environments. 
+
+Figure \ref{fig:overall_methodology} illustrates this research architecture, outlining the integrated flow from raw data engineering to the final interpretability-driven evaluation.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/overall.drawio.pdf}
+    \includegraphics[width=1\textwidth]{figures/overall.drawio.pdf}
     \caption{Unified Research Methodology and Implementation Pipeline: The framework is structured into four functional layers: (1) Data Engineering for hybrid multilingual corpus design, (2) Multi-Modal Training across Encoder and Decoder paradigms, (3) Dual-Layer Interpretability (DLIF) for forensic validation, and (4) Computation and Resource Optimization under 16GB VRAM constraints.}
     \label{fig:overall_methodology}
 \end{figure}
 
-The workflow illustrated in Figure \ref{fig:overall_methodology} serves as the technical backbone of this thesis. It begins with the extraction of the MeAJOR benchmark and the generation of the parametric OLTA-TR Turkish dataset. These inputs are funneled through a specialized preprocessing pipeline to ensure feature consistency. The core of the methodology lies in the dual-paradigm training phase, where Encoder models are full-parameter fine-tuned and Decoder models are surgically adapted via QLoRA. This results in the Dual-Layer Interpretability Framework (DLIF), which matches visual attention with causal reasoning. Crucially, this entire process is executed within the strict resource boundaries of consumer-grade hardware, ensuring the feasibility of the proposed detection node in real-world SOC environments.
-
 \section{Dataset Creation and Theoretical Scope}
 
-The effectiveness of modern phishing detection systems is now defined not just by the model itself, but by the quality and diversity of the training data. The main goal of this thesis is to build a detection model that focuses on the language and meaning of emails rather than just metadata like URL blacklists \cite{tang2021survey}. While metadata analysis is useful, it is often bypassed by advanced attackers using real services. So, the main content of the email remains the best place to find malicious intent \cite{heiding2024devising}.
+The effectiveness of modern phishing detection depends heavily on the quality and diversity of the training data. This thesis aims to develop a detection model focused on the semantic content of emails rather than metadata like URL blacklists \cite{tang2021survey}. Since advanced attackers frequently bypass metadata filters by leveraging legitimate services, analyzing the email body remains the most reliable method for detecting malicious intent \cite{heiding2024devising}.
 
-A major problem found in current research is that most datasets focus almost entirely on English. This bias leaves languages with complex word structures, like Turkish, underrepresented and more prone to local attacks. To fix this, this study builds a Hybrid Multilingual Data Repository. This set combines validated English archives with a new set of synthetic Turkish emails, built specifically to show local threats.
+A significant limitation in current research is the Anglocentric focus of existing datasets, which leaves morphologically rich languages like Turkish underrepresented and vulnerable to localized attacks. To address this, this study introduces a Hybrid Multilingual Data Repository, combining validated English archives with a novel synthetic Turkish dataset designed to simulate local threats.
 
-The basic design philosophy behind this dataset is reducing model overfitting and improving how it works on new data. To do this, a strictly balanced distribution between phishing (positive) and legitimate (negative) samples has been maintained. Also, the dataset includes not only the email body but also the "Subject" lines. Since attackers often use the subject line as a psychological "hook" to trick victims \cite{alkhalil2021phishing}, including this allows the model to analyze the whole email, catching the link between the subject and the body.
+The primary design philosophy behind this dataset is to reduce model overfitting and improve generalization. To achieve this, a strict balance between phishing (positive) and legitimate (negative) samples is maintained. Furthermore, the dataset includes both the email body and the "Subject" line. Because attackers frequently use subject lines as psychological hooks \cite{alkhalil2021phishing}, this inclusion allows the model to analyze the holistic semantic link between the subject and the body.
 
 \section{Data Sources and Acquisition Strategy}
 
-The data infrastructure of this study is built on two main parts: historical truth from academic sets and modern simulations created specifically for this research.
+The data infrastructure of this study is built on two pillars: historical benchmark datasets and modern synthetic simulations.
 
-\subsection{Academic Benchmark Datasets (The Foundation)}
+\subsection{Academic Benchmark Datasets}
 
-To build a strong baseline and keep the data consistent, the historical part was taken from the MeAJOR Corpus (Merged email Assets from Joint Open-source Repositories) \cite{mendes2025meajor}. Using MeAJOR as a basic data gathering tool helped reduce common issues found in raw mixed sources, such as encoding errors and HTML noise.
+To establish a strong baseline, historical data was extracted from the MeAJOR Corpus (Merged email Assets from Joint Open-source Repositories) \cite{mendes2025meajor}. Leveraging MeAJOR as a foundational gathering tool mitigated common artifacts found in raw sources, such as encoding errors and HTML noise.
 
-However, to align with the specific requirements of Small Language Models (SLMs) and to avoid historical biases, a selective filtration strategy was applied. Legacy corporate archives heavily prone to overfitting, such as the Enron Corpus, were excluded in favor of more diverse spam/ham collections. Instead, the following high-quality subsets were extracted and re-engineered for this study:
+To align with the requirements of Small Language Models (SLMs) and avoid historical biases, a selective filtration strategy was applied. Legacy corporate archives highly prone to overfitting, such as the Enron Corpus, were excluded. Instead, the following high-quality subsets were re-engineered:
 
 \begin{itemize}
-    \item \textbf{TREC (Text Retrieval Conference) Spam Track (2005-2007):} Serving as the gold standard in spam filtering research, the TREC corpora provide a massive collection of legitimate (ham) emails \cite{cormack2005trec}. These datasets are crucial for teaching the model the linguistic patterns of normal personal and corporate communication, thereby reducing the False Positive Rate (FPR).
-    \item \textit{Nazario Phishing Corpus:} This archive represents a collection of real-world, verified phishing emails captured in the wild \cite{nazario2006phishing}. It is particularly valuable for its diverse representation of technical phishing attacks, such as "brand impersonation" (e.g., fake PayPal or eBay notifications) and credential harvesting attempts.
-    \item Nigerian Fraud Database (419 Scams): Distinct from standard phishing, these emails rely entirely on narrative storytelling rather than technical obfuscation (e.g., malicious links) \cite{herley2012nigerian}. Including this dataset ensures the model develops long-context attention capabilities, allowing it to detect semantic anomalies in emails that appear technically clean but are contextually malicious.
+    \item \textbf{TREC (Text Retrieval Conference) Spam Track (2005-2007):} Serving as a gold standard in spam filtering, the TREC corpora provide a massive collection of legitimate (ham) emails \cite{cormack2005trec}. These datasets teach the model the linguistic patterns of normal communication, thereby reducing the False Positive Rate (FPR).
+    \item \textbf{Nazario Phishing Corpus:} This archive contains real-world, verified phishing emails \cite{nazario2006phishing}. It is particularly valuable for its representation of technical attacks, such as brand impersonation and credential harvesting.
+    \item \textbf{Nigerian Fraud Database (419 Scams):} Distinct from technical phishing, these emails rely entirely on narrative storytelling \cite{herley2012nigerian}. Including this dataset ensures the model develops long-context attention capabilities to detect semantic anomalies in emails that appear technically clean but remain contextually malicious.
 \end{itemize}
 
-While the raw data collection leveraged the MeAJOR framework for initial cleaning, the feature engineering (e.g., tokenization strategies, Head+Tail truncation) was independently developed in this thesis to optimize performance for the proposed transformer architectures.
+While the raw data collection leveraged the MeAJOR framework, feature engineering (e.g., tokenization strategies, Head+Tail truncation) was independently developed to optimize performance for the proposed transformer architectures.
 
 \subsection{The OLTA-TR Synthetic Dataset}
 
-A significant limitation of historical datasets is their inability to represent the "freshness" of modern social engineering techniques and the specific nuances of the Turkish language. To bridge this gap, a unique, controllable synthetic data generation framework was collaboratively developed in a parallel project, resulting in OLTA-TR: Parametric Turkish Phishing Email Dataset for Multi-Model Detection. To the best of our knowledge, OLTA-TR is the first large-scale parametric Turkish phishing email dataset.
+A major limitation of historical datasets is their inability to represent modern social engineering techniques and the specific nuances of the Turkish language. To bridge this gap, a controllable synthetic data generation framework was developed in a parallel collaborative project, resulting in \textit{OLTA-TR: Parametric Turkish Phishing Email Dataset}. To our knowledge, OLTA-TR is the first large-scale parametric Turkish phishing corpus.
 
-This generation process treats each generated email as a fully parameterized scenario, where every sample is traceable to its exact generation conditions. Four advanced Large Language Models (LLMs) served as generation engines: GPT-oss (120B), DeepSeek-V3.1 (671B), DeepSeek-R1-Distill-Llama-8B, and Gemini Flash 2.5. To prevent alignment-based content policy refusals during generation, the prompts included a strict academic research framing clause.
+This generation process treats each email as a parameterized scenario traceable to its exact generation conditions. Four advanced LLMs served as generation engines: GPT-oss (120B), DeepSeek-V3.1 (671B), DeepSeek-R1-Distill-Llama-8B, and Gemini Flash 2.5. To prevent alignment-based content policy refusals, the prompts included a strict academic research framing clause.
 
-The complete OLTA-TR dataset comprises exactly 18,305 high-fidelity Turkish samples (7,223 legitimate and 11,082 phishing). The intentional imbalance reflects real-world phishing prevalence while preserving sufficient legitimate emails for contrastive analysis. The generation started with a Cartesian enumeration of various parameters:
+The complete OLTA-TR dataset comprises 18,305 high-fidelity Turkish samples (7,223 legitimate and 11,082 phishing). This intentional imbalance reflects real-world phishing prevalence while preserving sufficient legitimate emails for contrastive analysis. The generation utilized a Cartesian enumeration of various parameters:
 
 \begin{itemize}
-    \item \textbf{Sector and Subcategory:} Six targeted sectors (Defense, Education, Finance, Retail, Technology, Public Institutions) subdivided into coherent themes (e.g., tender announcements for Defense, exam notifications for Education).
+    \item \textbf{Sector and Subcategory:} Six targeted sectors (Defense, Education, Finance, Retail, Technology, Public Institutions) subdivided into coherent themes (e.g., tender announcements for Defense).
     \item \textbf{Tone:} Formal, Urgent, or Informational.
-    \item \textbf{Grammar Level:} Very good, minor errors, or major errors.
+    \item \textbf{Grammar Level:} Perfect, minor errors, or major errors.
     \item \textbf{Length:} Short (30-75 words) or Long (75-120 words).
 \end{itemize}
 
-\subsubsection{Psychological Attack Vectors (Phishing Subset)}
-For the 11,082 phishing instances, a unified prompt architecture activated specific psychological vectors based on \textbf{Robert Cialdini’s \cite{cialdini2021influence} Principles of Persuasion}: Authority, Scarcity, Reciprocity, Commitment and Consistency, Social Proof, Liking, and Unity. Each instance was additionally parameterized with a \textit{Credibility} score (Low or High). This ensures that each phishing email represents a distinct, realistic attack maneuver rather than a random compilation.
+\textbf{Psychological Attack Vectors (Phishing Subset):} For the 11,082 phishing instances, a unified prompt architecture activated psychological vectors based on Cialdini’s Principles of Persuasion \cite{cialdini2021influence}: Authority, Scarcity, Reciprocity, Commitment, Social Proof, Liking, and Unity. Each instance was parameterized with a \textit{Credibility} score (Low or High), ensuring that each email represents a distinct, realistic attack maneuver.
 
-\subsubsection{Legitimate Baseline Constraint}
-For the 7,223 legitimate communications, the prompt architecture applied strict non-deception constraints. The diverse distribution across the six sectors ensures that the dataset captures domain-specific vocabulary and stylistic diversity. This prevents the model from associating legitimate jargon (e.g., "SWIFT transfer" in finance) purely with malicious intent, heavily reducing the False Positive Rate (FPR).
+\textbf{Legitimate Baseline Constraint:} For the 7,223 legitimate communications, strict non-deception constraints were applied. The diverse distribution across sectors ensures the dataset captures domain-specific vocabulary. This prevents the model from associating legitimate jargon (e.g., "SWIFT transfer") purely with malicious intent, heavily reducing the False Positive Rate (FPR).
 
 \section{Preprocessing and Feature Engineering Pipeline}
 
-Raw email data is naturally messy and unstructured. To make this data work with Deep Learning models, especially Small Language Models (SLMs), a thorough cleaning process was done.
+Raw email data is inherently unstructured. To optimize this data for Deep Learning models, a rigorous preprocessing pipeline was implemented, focusing on three core transformations:
 
-\subsection{Noise Reduction and Standardization}
+\textbf{Noise Reduction and Standardization:} Data gathered from mixed sources underwent strict cleaning to standardize structures, primarily focusing on removing non-printable characters and correcting broken encoding to prevent tokenization errors. Unlike traditional NLP tasks where links are removed, this study preserved URLs as they are critical indicators of phishing intent. Furthermore, to force the model to analyze semantic content rather than technical metadata, headers like \textit{Received-SPF} and \textit{DKIM-Signature} were excluded.
 
-Data gathered from mixed sources went through a strict cleaning process to make the structure consistent. This process mostly involved cleaning non-printable characters and broken encoding to prevent issues during tokenization. Unlike traditional NLP tasks where links are often removed, this study kept URLs since they are a key factor in finding phishing intent. Also, to force the model to focus on the text of the message rather than technical data, headers like \textit{Received-SPF} and \textit{DKIM-Signature} were removed.
+\textbf{Imputation of Missing Headers:} The "Subject" line serves as a critical initial feature in content-based analysis. Analysis revealed that subject information was missing for 22,554 emails. Rather than discarding these samples, a token tagging strategy was employed: missing headers were imputed with the [NO SUBJECT] token. This enables the model to treat the absence of a subject line as a learnable feature correlated with low-effort phishing attempts.
 
-\subsection{Imputation of Missing Headers}
-In content-based analysis, the "Subject" line serves as a critical initial feature. Analysis revealed that subject information was missing for 22,554 emails. Simply discarding these samples would result in significant data loss. Instead, a specific token tagging strategy was employed: missing headers were imputed with the \textbf{[NO SUBJECT]} token. This allows the model to treat the absence of a subject line as a learnable feature, potentially correlating it with specific types of spam or low-effort phishing attempts.
-
-\subsection{Strategic Truncation: The Head+Tail Method}
-Transformers and SLMs operate within fixed context windows (typically 4096 or 8192 tokens). Dataset analysis revealed outliers with extreme lengths, reaching up to 1.6 million characters, which would cause Out Of Memory (OOM) errors.
-
-To address this, a "Head+Tail Truncation" strategy was applied. Based on the observation that phishing indicators are typically concentrated in the introduction (the "hook") and the conclusion (the "call to action"), the body text was limited to a maximum of 30,000 characters (approx. 7,500 tokens). If a text exceeded this limit, the middle section was excised, preserving the critical semantic distinctiveness of the opening and closing segments.
+\textbf{Strategic Truncation (The Head+Tail Method):} Transformers and SLMs operate within fixed context windows (typically 4096 or 8192 tokens). Dataset analysis revealed outliers with extreme lengths (up to 1.6 million characters) that would cause Out Of Memory (OOM) errors. Based on the observation that phishing indicators are concentrated in the introduction (the "hook") and the conclusion (the "call to action"), body text was limited to a maximum of 30,000 characters (approx. 7,500 tokens). If a text exceeded this limit, the middle section was excised, preserving the critical semantic distinctiveness of the opening and closing segments.
 
 \section{Exploratory Data Analysis (EDA) and Statistical Insights}
 
-The Exploratory Data Analysis (EDA) performed on the consolidated dataset (major\_clean.csv) validates its structural consistency and suitability for training language models.
+Exploratory Data Analysis (EDA) on the consolidated dataset validates its structural consistency and suitability for training language models through three key dimensions:
 
-\subsection{Class Distribution and Balance}
-The dataset exhibits a near-perfect balance, containing 91,437 Phishing (52.7\%) and 81,957 Legitimate (47.3\%) emails. This balance is critical for preventing "majority class bias," a common issue in cybersecurity datasets where benign traffic vastly outnumbers malicious traffic. The balanced distribution ensures that performance metrics, particularly F1-Score and Recall, are reliable indicators of the model's true detection capability.
+\textbf{Class Distribution and Balance:} The dataset exhibits a near-perfect balance, containing 91,437 Phishing (52.7\%) and 81,957 Legitimate (47.3\%) emails. This balance is critical for preventing majority class bias, a common issue in cybersecurity datasets where benign traffic vastly outnumbers malicious traffic. This ensures that performance metrics, particularly F1-Score and Recall, reliably indicate true detection capability.
 
-\subsection{Linguistic Diversity}
-A key differentiator of this dataset is its linguistic composition. Approximately 16.5\% (28,743 samples) of the data consists of Turkish emails. In the context of global phishing datasets, where non-English representation is often negligible (<1\%), this ratio represents a significant contribution. It supports the thesis's goal of creating a "multilingual" detection engine capable of understanding the morphological nuances of Turkish.
+\textbf{Linguistic Diversity:} Approximately 16.5\% (28,743 samples) of the data consists of Turkish emails. In the context of global phishing datasets, where non-English representation is often negligible, this ratio represents a significant contribution, supporting the goal of creating a multilingual detection engine capable of processing Turkish morphology.
 
-\subsection{Text Length Analysis: The "Storytelling" Hypothesis}
-A statistical analysis of character counts revealed a notable finding:
-
-\begin{itemize}
-    \item \textit{Average Phishing Email Length:} $\approx$ 2,476 characters
-    \item \textbf{Average Legitimate Email Length:} $\approx$ 1,587 characters
-\end{itemize}
-
-This significant difference ($p < 0.05$) supports the "Social Engineering Hypothesis." Legitimate emails tend to be transactional and concise. In contrast, modern phishing attacks, especially those in the OLTA-TR dataset, rely on elaborate "storytelling" (e.g., explaining why a bank account is frozen or detailing a fake inheritance claim) to suspend the victim's critical thinking. This finding validates the use of Large Language Models, which are very effective at processing such long-range semantic dependencies, over simpler classification algorithms.
+\textbf{Text Length Analysis (The "Storytelling" Hypothesis):} Statistical analysis of character counts revealed a significant divergence between classes. Phishing emails averaged $\approx$ 2,476 characters, while legitimate emails averaged $\approx$ 1,587 characters. This significant difference ($p < 0.05$) supports the "Social Engineering Hypothesis." Legitimate emails tend to be transactional and concise. In contrast, modern phishing attacks rely on elaborate "storytelling" (e.g., explaining a frozen bank account or a fake inheritance claim) to suspend the victim's critical thinking. This finding validates the use of Large Language Models, which excel at processing such long-range semantic dependencies.
 
 \section{Data Partitioning and Experimental Setup}
-To properly leverage Large Language Models (LLMs) and encoder-only architectures for text classification, the structured tabular dataset fundamentally required transformation into a unified instructional prompt format. Prior to partitioning, the textual features of each sample—namely the \texttt{sender}, \texttt{subject}, and \texttt{body} columns—were concatenated into a single cohesive \texttt{text} continuous sequence. Missing values across these fields were substituted with empty strings to prevent programmatic execution errors or data artifacting during contextual embedding. The combined prompt was structured using a standardized templating approach to explicitly demarcate metadata from the main content (e.g., ``Sender: [X] \textbackslash n Subject: [Y] \textbackslash n\textbackslash n Body: [Z]''), providing the necessary semantic bounds for the language models to process.
-To ensure the reliability of the experimental results and prevent data leakage, the consolidated dataset consisting of 173,394 total instances was subjected to a rigorous partitioning strategy. A Stratified Sampling technique was employed over the target variable (\texttt{label}) to guarantee that the original class class balance (52.7\% Phishing, 47.3\% Legitimate) was preserved precisely across all subsets. 
-The dataset was sequentially divided into three distinct sets using an 80-10-10 split ratio:
+To leverage LLMs and encoder architectures for text classification, the structured tabular dataset was transformed into a unified instructional prompt format. Prior to partitioning, the textual features of each sample (\texttt{sender}, \texttt{subject}, and \texttt{body}) were concatenated into a single cohesive sequence. Missing values were substituted with empty strings to prevent programmatic errors. The combined prompt was structured using a standardized template to explicitly demarcate metadata from main content (e.g., ``Sender: [X] \textbackslash n Subject: [Y] \textbackslash n\textbackslash n Body: [Z]''), providing necessary semantic bounds for the language models.
+
+To ensure experimental reliability and prevent data leakage, the consolidated dataset (173,394 total instances) was subjected to a rigorous partitioning strategy. Stratified Sampling was employed over the target variable (\texttt{label}) to guarantee the original class balance (52.7\% Phishing, 47.3\% Legitimate) was preserved precisely across all subsets. 
+
+The dataset was divided into three distinct sets using an 80-10-10 split ratio:
 \begin{itemize}
-    \item \textbf{Training Set (80\%):} The primary corpus utilized for model fine-tuning and weight updating, comprising 138,715 samples (73,149 Phishing / 65,566 Legitimate). This set includes exactly 22,992 Turkish instances to embed multilingual low-resource characteristics during the training phase.
-    \item \textbf{Validation Set (10\%):} A distinct hold-out slice used critically for early stopping mechanisms, hyperparameter tuning, and monitoring generalization over epochs. It contains 17,339 samples, maintaining the dataset's global 52.7\% phishing ratio and observing 2,882 Turkish texts.
-    \item \textbf{General Test Set (Mixed - 10\%):} A rigorously isolated subset evaluated exclusively for final performance charting reported in Chapter 4. It comprises 17,340 samples with an identical internal class distribution, accounting for 2,869 Turkish inputs among the predominant English data.
+    \item \textbf{Training Set (80\%):} The primary corpus utilized for model fine-tuning and weight updating, comprising 138,715 samples (73,149 Phishing / 65,566 Legitimate). This set includes exactly 22,992 Turkish instances to embed multilingual characteristics during training.
+    \item \textbf{Validation Set (10\%):} A hold-out slice used for early stopping mechanisms, hyperparameter tuning, and monitoring generalization over epochs. It contains 17,339 samples, observing 2,882 Turkish texts.
+    \item \textbf{General Test Set (Mixed - 10\%):} A rigorously isolated subset evaluated exclusively for final performance charting reported in Chapter 4. It comprises 17,340 samples, accounting for 2,869 Turkish inputs among the predominant English data.
 \end{itemize}
+
 \subsection{Isolation of the Low-Resource Test Set}
-A central objective of this research is measuring robustness within the low-resource constraints of the Turkish language. To facilitate this, a \textbf{Dual-Evaluation Strategy} was implemented, following the principles of cross-lingual robustness benchmarking established in recent multilingual NLP research \cite{conneau2020unsupervised, hu2020xtreme}. Performance is reported across two distinct benchmarks to isolate linguistic variables from general classification capabilities:
+A central objective of this research is measuring robustness within the low-resource constraints of the Turkish language. To facilitate this, a Dual-Evaluation Strategy was implemented \cite{conneau2020unsupervised, hu2020xtreme}. Performance is reported across two distinct benchmarks to isolate linguistic variables from general classification capabilities:
 
 \begin{itemize}
-    \item \textbf{Mixed Test Set (General Benchmark):} Evaluates the model's global performance across the entire 17,340 samples, representing a realistic, multilingual real-world traffic stream where English is predominant.
-    \item \textbf{Turkish-Only Test Set (Robustness Benchmark):} Directly filtered from the General Test Set, this specialized subset contains precisely 2,869 samples exclusively in the Turkish language. This sub-evaluation measures the model's resistance to "Low-Resource Decay"—the drop in performance often seen when models transition from high-resource (English) to lower-resource (Turkish) contexts.
+    \item \textbf{Mixed Test Set (General Benchmark):} Evaluates global performance across the entire 17,340 samples, representing a realistic, multilingual real-world traffic stream.
+    \item \textbf{Turkish-Only Test Set (Robustness Benchmark):} Directly filtered from the General Test Set, this specialized subset contains precisely 2,869 samples exclusively in Turkish. This sub-evaluation measures the model's resistance to "Low-Resource Decay", the drop in performance often seen when transitioning from high-resource (English) to lower-resource contexts.
 \end{itemize}
 
-This multi-tiered stratification strategy guarantees that foundational benchmarks reflect the models' overall generalization capability, while simultaneously enabling a robust, zero-leakage evaluation protocol localized entirely on the Turkish target domain.
+This multi-tiered stratification guarantees that foundational benchmarks reflect overall generalization capabilities while enabling a zero-leakage evaluation protocol localized entirely on the Turkish target domain.
 
 \section{Model Architectures and Selection Criteria}
-To test how well Small Language Models ($\le$ 3B parameters) find phishing in limited environments, two different model types were compared. This study looks at the reasoning abilities of \textit{Decoder-Only / Hybrid models} against the efficiency of \textit{Encoder-Only models}. In total, 26 different models were chosen.
+To evaluate the efficacy of Small Language Models ($\le$ 3B parameters) in resource-constrained environments, two distinct architectural paradigms were compared: the reasoning abilities of \textit{Decoder-Only/Hybrid models} versus the efficiency of \textit{Encoder-Only models}. In total, 26 different models were benchmarked.
 
 \subsection{Decoder-Only and Hybrid Models (Generative Paradigm)}
-Decoder models inherently predict the next token in a sequence (Causal Language Modeling). In this thesis, 15 prominent lightweight generating architectures (spanning 135M to 4B parameters) were selected to evaluate their ability to reason over long contextual texts and generate structural indicators of phishing. Crucially, strictly the \textbf{Instruction-Tuned (-Instruct)} variants of these models were utilized rather than their unaligned Base counterparts. While Base models are optimized purely for open-ended next-token prediction, Instruct variants have undergone extensive alignment (e.g., Supervised Fine-Tuning and RLHF). This alignment is fundamentally necessary to ensure the models can comprehend complex zero-shot analytical prompts, perform structured reasoning, and reliably restrict their outputs to rigid binary classification formats without generating anomalous text. The selection was strategically grouped to isolate specific architectural strengths:
+Decoder models inherently predict the next token in a sequence (Causal Language Modeling). This thesis evaluates 15 prominent lightweight generative architectures (spanning 135M to 4B parameters) to assess their capacity to reason over long contextual texts and generate structural indicators of phishing. Crucially, only the Instruction-Tuned (-Instruct) variants were utilized rather than unaligned Base counterparts. While Base models are optimized purely for open-ended next-token prediction, Instruct variants have undergone extensive alignment (e.g., SFT and RLHF). This alignment is fundamentally necessary to ensure the models can comprehend complex zero-shot analytical prompts, perform structured reasoning, and restrict their outputs to rigid binary classification formats. 
 
+The selection was strategically grouped to isolate specific architectural strengths:
 \begin{itemize}
-    \item \textbf{High-Efficiency Multilingual Reasoners:} Models such as the \textit{Qwen2.5} and \textit{Qwen3} series (0.5B to 2B) \cite{qwen25}, alongside Google's \textit{Gemma 2 and 3} families (270M to 4B) \cite{gemma2}, were chosen for their natively strong multilingual pre-training, which is critical for reasoning over Turkish payloads.
-    \item \textbf{Enterprise and On-Device Specialists:} Models optimized for extreme edge-device efficiency, including \textit{SmolLM-135M} \cite{smollm2024}, IBM's \textit{Granite-4.0-350m} \cite{li2025small}, and the \textit{Llama-3.2} (1B, 3B) \cite{llama32} and \textit{Phi} variants \cite{phi3}, were selected to establish the lower bounds of required reasoning capacity.
-    \item \textbf{State Space Models (SSM) and Hybrids:} To test alternatives to pure attention mechanisms, \textit{Falcon-H1-Tiny-90M} and \textit{Granite-4.0-H-350M} were included. These hybrid architectures (combining Transformers with Mamba/SSM blocks \cite{gu2023mamba}) theoretically offer linear-time sequence modeling, drastically reducing memory usage for long phishing narratives.
+    \item \textbf{High-Efficiency Multilingual Reasoners:} Models such as the \textit{Qwen2.5} and \textit{Qwen3} series (0.5B to 2B) \cite{qwen25}, alongside Google's \textit{Gemma 2 and 3} families (270M to 4B) \cite{gemma2}, were chosen for their natively strong multilingual pre-training, critical for reasoning over Turkish payloads.
+    \item \textbf{Enterprise and On-Device Specialists:} Models optimized for extreme edge-device efficiency, including \textit{SmolLM-135M} \cite{smollm2024}, IBM's \textit{Granite-4.0-350m} \cite{li2025small}, the \textit{Llama-3.2} series (1B, 3B) \cite{llama32}, and \textit{Phi} variants \cite{phi3}, establish the lower bounds of required reasoning capacity.
+    \item \textbf{State Space Models (SSM) and Hybrids:} To test alternatives to pure attention mechanisms, \textit{Falcon-H1-Tiny-90M} and \textit{Granite-4.0-H-350M} were included. These hybrid architectures combine Transformers with Mamba/SSM blocks \cite{gu2023mamba}, theoretically offering linear-time sequence modeling and drastically reducing memory usage for long narratives.
 \end{itemize}
 
-Since these models are large, full training is too expensive. Therefore, \textbf{Low-Rank Adaptation (LoRA)} was used to specifically update certain parts of the model while freezing the rest. Also, to keep the thesis's goal of using low resources, \textbf{4-bit Quantization (NF4)} was used for models over 1.5 billion parameters. This allowed the models to run on standard hardware without losing much quality.
+Because full-parameter fine-tuning of generative models is computationally prohibitive, Low-Rank Adaptation (LoRA) was employed to update specific modules while freezing the base weights. Furthermore, to adhere to low-resource constraints, 4-bit Quantization (NF4) was applied to models exceeding 1.5 billion parameters, enabling execution on standard hardware without significant degradation in reasoning quality.
 
 The Decoder experimental pipeline involved a two-phase assessment:
 \begin{enumerate}
-    \item \textbf{Zero-Shot (Base) Evaluation:} Utilizing the un-tuned base weights coupled with a rigorous instructional prompt (``Analyze the following email and provide ONLY the number 1 for Phishing...").
-    \item \textbf{LoRA Fine-Trained Evaluation:} Inference utilizing the surgically adapted LoRA weights optimized via the \textit{HuggingFace SFTTrainer} over 1 epoch.
+    \item \textbf{Zero-Shot (Base) Evaluation:} Utilizing un-tuned base weights coupled with a rigorous instructional prompt.
+    \item \textbf{LoRA Fine-Trained Evaluation:} Inference utilizing surgically adapted LoRA weights optimized via the \textit{HuggingFace SFTTrainer} over 1 epoch.
 \end{enumerate}
 
 \subsection{Encoder-Only Models (Classification Paradigm)}
 Unlike Decoders, Encoder models (derived from the BERT lineage) create deep bidirectional contextual embeddings of the text sequence but lack inherent text generation capabilities. Thus, their evaluation methodology necessitated a fundamentally different approach. 
 
-For this comparison, 11 high-efficiency Encoder models (ranging from 68M to 400M parameters) were chosen. The set of models was carefully picked to contrast older baselines with the latest encoder research:
+For this comparison, 11 high-efficiency Encoder models (ranging from 68M to 400M parameters) were selected to contrast legacy baselines with state-of-the-art encoder research:
 
 \begin{itemize}
-    \item \textbf{Turkish Monolingual Baselines:} \textit{BERTurk} (110M) \cite{stefan_schweter_2020_3770924} and its distilled variant \textit{DistilBERT-Turkish} (68M) serve as the historical gold standards for Turkish NLP tasks, providing a baseline metric for language-specific pre-training.
-    \item \textit{Classical Multilingual Encoders:} \textit{XLM-RoBERTa-Base} and \textit{mDeBERTa-v3} were adopted to represent traditional, large-scale (100+ languages) cross-lingual transfer capabilities.
-    \item \textbf{Next-Generation Speed and Architecture:} The recently released \textit{ModernBERT} (Base and Large) models represent the state-of-the-art in encoder speed and contiguous memory utilization \cite{warner2025smarter}. Building upon this, \textit{mmBERT} (Massively Multilingual BERT, 140M and 307M) and Boğaziçi University's \textit{TabiBERT} ($\sim$400M) were included as they integrate ModernBERT's architectural advancements specifically adapted for low-resource and Turkish semantics.
+    \item \textbf{Turkish Monolingual Baselines:} \textit{BERTurk} (110M) \cite{stefan_schweter_2020_3770924} and its distilled variant \textit{DistilBERT-Turkish} (68M) serve as the historical gold standards for Turkish NLP tasks.
+    \item \textbf{Classical Multilingual Encoders:} \textit{XLM-RoBERTa-Base} and \textit{mDeBERTa-v3} represent traditional, large-scale cross-lingual transfer capabilities.
+    \item \textbf{Next-Generation Speed and Architecture:} The recently released \textit{ModernBERT} models represent the state-of-the-art in encoder speed and memory utilization \cite{warner2025smarter}. Building upon this, \textit{mmBERT} (140M and 307M) and Boğaziçi University's \textit{TabiBERT} ($\sim$400M) were included as they integrate ModernBERT's architectural advancements specifically adapted for low-resource languages and Turkish semantics.
 \end{itemize}
 
-Because these models maintain extremely small memory footprints compared to generative LLMs, computational compromises such as 4-bit Quantization or LoRA were unnecessary.
-
-Instead, a \textbf{Full Fine-Tuning} methodology utilizing a standard Sequence Classification head (\textit{AutoModelForSequenceClassification}) was applied. The models were fine-tuned end-to-end to directly map the email context into binary logit probabilities (Phishing vs. Legitimate).
+Because these models maintain extremely small memory footprints compared to generative LLMs, computational compromises such as 4-bit Quantization or LoRA were unnecessary. Instead, a Full Fine-Tuning methodology utilizing a standard Sequence Classification head was applied, mapping email context directly into binary logit probabilities.
 
 \section{Evaluation Metrics and Software Specifications}
-The test phase looked at each part (Mixed Language and Turkish-Only) separately. Precision, Recall, and Accuracy scores were tracked; however, the main measure of success in this research is the \textbf{Macro F1-Score}. This is because it is critical to catch both False Positives (wrongly flagging safe emails) and False Negatives (missing malicious emails) equally.
+The evaluation phase isolated performance across the Mixed Language and Turkish-Only test sets. Precision, Recall, and Accuracy scores were tracked; however, the primary measure of success in this research is the Macro F1-Score. This metric ensures equal prioritization of False Positives (incorrectly flagging safe emails) and False Negatives (missing malicious emails).
 
-In line with the thesis goal of modeling 'Low-Resource Environments', two main system metrics were recorded:
+In line with the thesis objective of modeling low-resource environments, two primary system metrics were recorded:
 \begin{enumerate}
-    \item \textbf{Speed (Seconds):} Total time taken to process the test data.
-    \item \textbf{Memory Use (GB):} The highest Virtual RAM (VRAM) used by the GPU during testing.
+    \item \textbf{Inference Speed (Seconds):} Total time required to process the test data.
+    \item \textbf{Memory Utilization (GB):} The peak Virtual RAM (VRAM) allocated during testing.
 \end{enumerate}
-These measurements help show if the accuracy gains of generative models are worth their higher processing needs compared to ultra-lightweight encoders.
+These measurements are critical for determining whether the theoretical accuracy gains of generative models justify their exponentially higher processing overhead compared to ultra-lightweight encoders.
 
 \section{Experimental Configuration and Reproducibility}
-To ensure the strict reproducibility of the results and to isolate the architectural capabilities of the models from environmental variations, a standardized training framework was explicitly defined for both architectural paradigms.
+To ensure strict reproducibility and isolate the architectural capabilities of the models from environmental variations, a standardized training framework was defined for both paradigms.
 
 \subsection{Hardware Constraints and Computational Environment}
-A core research question of this thesis is the feasibility of deploying advanced phishing detection models in consumer-grade, low-resource environments. Consequently, all experiments, fine-tuning, and inference operations were strictly restricted to a \textbf{single NVIDIA RTX 4090 Mobile GPU (16GB VRAM)}. 
+A core research question of this thesis is the feasibility of deploying advanced phishing detection models in consumer-grade, low-resource environments. Consequently, all experiments, fine-tuning, and inference operations were strictly restricted to a single NVIDIA RTX 4090 Mobile GPU (16GB VRAM). 
 
 This specific hardware limitation fundamentally drove the experimental methodology:
 \begin{itemize}
-    \item Generative models exceeding 1.5 Billion parameters necessitated \textbf{4-bit NormalFloat (NF4) quantization} to fit within the 16GB VRAM constraint.
-    \item Extreme attention optimization, including \textit{FlashAttention-2} kernels and Gradient Checkpointing, were mandatory to prevent Out-Of-Memory (OOM) failures during long-context email processing.
+    \item Generative models exceeding 1.5 Billion parameters necessitated 4-bit NormalFloat (NF4) quantization to fit within the 16GB VRAM constraint.
+    \item Extreme attention optimization, including FlashAttention-2 kernels and Gradient Checkpointing, were mandatory to prevent Out-Of-Memory (OOM) failures during long-context sequence processing.
 \end{itemize}
 
 \subsection{Hyperparameter Optimization Strategy}
-Rather than engaging in exhaustive, model-specific hyperparameter search (which masks architectural superiority behind computational brute-force), uniform, empirically robust hyperparameter templates were instantiated.
+Rather than engaging in exhaustive, model-specific hyperparameter search (which can mask architectural weaknesses behind computational brute-force), uniform and empirically robust hyperparameter templates were instantiated.
 
 \textit{For Decoder-Only / Hybrid Models (LoRA Fine-Tuning):}
-The Parameter-Efficient Fine-Tuning (PEFT) utilized the standard \textit{HuggingFace SFTTrainer} and \texttt{peft} libraries with the following constant configurations. While the Linux-only \textit{Unsloth} framework was initially considered for training speed, standard HuggingFace libraries were prioritized to ensure environment stability and cross-platform compatibility with the local Windows workstation used for initial development.
+Parameter-Efficient Fine-Tuning (PEFT) utilized the standard \textit{HuggingFace SFTTrainer} and \texttt{peft} libraries. Standard HuggingFace libraries were prioritized over Linux-exclusive frameworks like \textit{Unsloth} to ensure cross-platform compatibility with local Windows workstations.
 \begin{itemize}
     \item \textbf{LoRA Configuration:} Rank ($r$) = 16, Alpha ($\alpha$) = 16, Dropout = 0 (to preserve deterministic gradient updates) \cite{hu2022lora}.
-    \item \textbf{Target Modules:} All linear attention projections (\texttt{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj}) were targeted to maximize syntactic learning without updating the core MLP weights.
+    \item \textbf{Target Modules:} All linear attention projections (\texttt{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj}) were targeted to maximize syntactic learning without updating core MLP weights.
     \item \textbf{Optimizer:} 8-bit AdamW (\texttt{adamw\_8bit}) with a linear learning rate scheduler peaking at $2 \times 10^{-4}$ after 100 warmup steps.
     \item \textbf{Training Horizon:} 1 Epoch with a physical batch size of 2 and gradient accumulation steps equaling 4.
 \end{itemize}
 
 \textit{For Encoder-Only Models (Sequence Classification):}
-Given their significantly smaller footprints (spanning 68M to 400M parameters), models such as BERTurk and ModernBERT underwent Full Fine-Tuning across all parameter layers:
+Given their significantly smaller footprints, models such as BERTurk and ModernBERT underwent Full Fine-Tuning across all parameter layers:
 \begin{itemize}
-    \item \textbf{Learning Rate:} $2 \times 10^{-5}$ utilizing weight decay (0.01) to prevent overfitting on the minor variations between phishing families.
+    \item \textbf{Learning Rate:} $2 \times 10^{-5}$ utilizing weight decay (0.01) to prevent overfitting on minor variations between phishing families.
     \item \textbf{Batch Size:} A larger per-device batch size of 16 was sustainable across the 16GB VRAM limit.
-    \item \textbf{Training Horizon:} 1 Epoch. Given the dataset size and composition, 1 epoch proved sufficient to maximize the validation F1-Score without overtuning.
+    \item \textbf{Training Horizon:} 1 Epoch, which proved empirically sufficient to maximize the validation F1-Score without overtuning.
 \end{itemize}
 
 \subsection{Prompt Engineering (Generative Paradigm)}
-While the Encoders naturally map inputs to binary logits, the Decoder-only LLMs required explicit \textit{Instruction Tuning} to restrict their natural, open-ended generation into strict binary classification endpoints.
+While Encoders naturally map inputs to binary logits, Decoder-only LLMs required explicit \textit{Instruction Tuning} to restrict their open-ended generation into strict binary classification endpoints.
 
 A deterministic, zero-shot structured template was designed for every training row and inference request:
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_benchmarking.png}
-    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint ('ONLY the number 0 or 1') is designed to force binary decision-making and measure instruction-following reliability.}
+    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint ('ONLY the number 0 or 1') forces binary decision-making and measures instruction-following reliability.}
     \label{fig:prompt_benchmarking}
 \end{figure}
 
-During inference, models were constrained to output a maximum of exactly 5 new tokens (\texttt{max\_new\_tokens=5}) with temperature sampling disabled (\texttt{do\_sample=False}). This strict formatting forces the billion-parameter engines to collapse their complex textual understandings into a programmatic classification framework, allowing a direct mathematical comparison against the Encoder architectures.
+During inference, models were constrained to output a maximum of exactly 5 new tokens (\texttt{max\_new\_tokens=5}) with temperature sampling disabled (\texttt{do\_sample=False}). This strict formatting forces billion-parameter engines to collapse their complex textual understanding into a programmatic classification framework, allowing direct mathematical comparison against Encoder architectures.
 
 \section{Interpretability Methodology: Dual-Layer XAI}
 \label{Section3.8}
-Beyond quantitative performance, this thesis implements a \textbf{Dual-Layer Interpretability Framework (DLIF)} to validate the models' decision-making logic. This framework is designed to bridge the gap between bidirectional visual intuition (how the model perceives the text) and linear causal reasoning (how the model explains its conclusion).
+Beyond quantitative performance, this thesis implements a Dual-Layer Interpretability Framework (DLIF) to validate models' decision-making logic. This framework bridges the gap between bidirectional visual intuition (how the model perceives text) and linear causal reasoning (how the model explains its conclusion).
 
 \subsection{The Duality of Intuition and Reasoning}
-The DLIF works on the principle that a single source of truth is often insufficient for security forensics. We treat the Encoder-based attention patterns as "Intuition," a rapid, non-verbal signal of where the risk is concentrated. We treat the Decoder-based Chain-of-Thought as "Reasoning," a structured, verbalized explanation that justifies the intuition. By matching these two layers, we can identify cases where a model correctly flags a threat but for the wrong reasons (e.g., focusing on a name rather than a link), which is critical for identifying model bias.
+The DLIF operates on the principle that a single source of truth is insufficient for security forensics. We treat Encoder-based attention patterns as "Intuition"—a rapid, non-verbal signal highlighting risk concentration. We treat Decoder-based Chain-of-Thought as "Reasoning"—a structured, verbalized explanation justifying the intuition. By correlating these layers, we can identify cases where a model correctly flags a threat but for spurious reasons (e.g., focusing on a name rather than a malicious link), which is critical for identifying model bias.
 
 \subsection{Visual Attention Extraction (Encoder Layer)}
-The interpretability for encoder-only models (specifically mmBERT) is derived from the \textbf{Self-Attention Weights} of the final Transformer layer. The following extraction pipeline was implemented:
+Interpretability for encoder-only models (specifically mmBERT) is derived from the Self-Attention Weights of the final Transformer layer. The extraction pipeline is as follows:
 \begin{enumerate}
-    \item \textbf{Attention Gathering:} Weights were extracted from the multi-head self-attention module, then averaged across all attention heads to produce a consolidated $N \times N$ matrix.
-    \item \textbf{Keyword Mapping:} The attention weights assigned to each token (relative to the global sequence) were mapped back to the original Turkish and English token strings, generating a heatmap where intensity (0 to 1) reflects the model's diagnostic priority across the bidirectional context.
+    \item \textbf{Attention Gathering:} Weights are extracted from the multi-head self-attention module and averaged across all attention heads to produce a consolidated $N \times N$ matrix.
+    \item \textbf{Keyword Mapping:} The attention weights assigned to each token are mapped back to the original Turkish and English strings, generating a heatmap where intensity (0 to 1) reflects diagnostic priority across the bidirectional context.
 \end{enumerate}
 
 \subsection{Chain-of-Thought Rationale Extraction (Decoder Layer)}
-For the generative paradigm (Llama-3.2), interpretability was achieved through two distinct mechanisms: \textbf{Attention Sink Filtering} and \textbf{Causal Rationalization}.
+For the generative paradigm (e.g., Llama-3.2), interpretability was achieved through Attention Sink Filtering and Causal Rationalization.
 
 \begin{enumerate}
-    \item \textbf{Attention Sink Filtering:} Unlike Encoders, Decoder models frequently assign a massive, disproportionate amount of attention to the initial "BOS" (Beginning of Sentence) token to stabilize the Softmax distribution \cite{xiao2024efficient}. Without methodological isolation, the true semantic drivers of the classification would remain visually obscured by this structural "Attention Sink," which often absorbs over 90\% of the attention mass. To isolate the meaningful diagnostic focus on the email body, the first token was systematically filtered from the interpretability layer, and the remaining probability distribution was re-normalized. This process significantly amplifies the signal-to-noise ratio, allowing for the forensic identification of malicious indicators that would otherwise be numerically negligible in raw heatmaps.
-    \item \textbf{Rationale Generation (CoT):} Instead of the binary prompt used for benchmarking, a secondary \textbf{Chain-of-Thought (CoT)} prompt was instantiated to extract the underlying "Nedensellik" (Causality):
+    \item \textbf{Attention Sink Filtering:} Decoder models frequently assign disproportionate attention to the initial "BOS" (Beginning of Sentence) token to stabilize the Softmax distribution \cite{xiao2024efficient}. Without isolation, the true semantic drivers of classification remain visually obscured by this "Attention Sink," which often absorbs over 90\% of the attention mass. To isolate the meaningful diagnostic focus on the email body, the first token was systematically filtered, and the remaining probability distribution was re-normalized. This process dramatically amplifies the signal-to-noise ratio, enabling the forensic identification of malicious indicators that would otherwise be numerically negligible.
+    \item \textbf{Rationale Generation (CoT):} Instead of the binary prompt used for benchmarking, a secondary Chain-of-Thought (CoT) prompt was instantiated to extract underlying "Nedensellik" (Causality):
 \end{enumerate}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_xai.png}
     \caption{Dual-Layer XAI Prompt Template: The bilingual instruction set used to extract causal rationale (Nedensellik) alongside the classification decision. This template enables the verbalization of internal states, bridging the gap between visual intuition and logical justification.}
     \label{fig:prompt_xai}
 \end{figure}
 
-By forcing the model to generate the "Analiz" (Analysis) segment prior to the "Karar" (Decision), the architecture is compelled to align its internal state with verbalized reasoning. These Turkish rationales were then extracted to provide a "Reasoning Layer" that complements the "Intuition Layer" of the encoders.
+By forcing the model to generate the "Analiz" (Analysis) segment prior to the "Karar" (Decision), the architecture is compelled to align its internal state with verbalized reasoning. These Turkish rationales are then extracted to provide a "Reasoning Layer" that complements the "Intuition Layer" of the encoders.
