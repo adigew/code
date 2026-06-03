@@ -2,43 +2,43 @@
 \chapter{Introduction}
 \label{chp:b1}
 
-Artificial intelligence has shifted phishing from bulk spam to highly targeted, context-aware attacks. Traditional defense mechanisms, which rely on static rules and metadata signatures, struggle against modern social engineering. While Large Language Models (LLMs) offer powerful semantic reasoning, they face a critical limitation in real-time security: models capable of understanding attacker intent are often too computationally expensive for local endpoint deployment.
+Artificial intelligence has shifted phishing from bulk spam to highly targeted, context-aware attacks. Traditional defense mechanisms, which rely on static rules and metadata signatures, struggle against modern social engineering. While large language models (LLMs) offer powerful semantic reasoning, they face a critical limitation in real-time security: models capable of understanding attacker intent are often too computationally expensive for local endpoint deployment.
 
 This research addresses two main vulnerabilities in current phishing defense. First, existing cybersecurity datasets and detection systems are predominantly English, leaving morphologically rich languages like Turkish under-protected. Second, relying on cloud-based APIs for analysis creates latency issues and data privacy risks for enterprise environments. To resolve this, this thesis explores a shift from centralized AI toward localized Edge AI solutions.
 
-The main objective of this study is to evaluate Small Language Models (SLMs), specifically those under 1.5 billion parameters, for direct deployment on edge devices like browser extensions or security gateways. By focusing on Turkish, this research aims to bridge a linguistic gap in cybersecurity literature while setting a hardware-efficient benchmark for real-time, privacy-preserving threat detection.
+The main objective of this study is to evaluate small language models (SLMs), specifically those under 1.5 billion parameters, for direct deployment on edge devices like browser extensions or security gateways. By focusing on Turkish, this research aims to bridge a linguistic gap in cybersecurity literature while setting a hardware-efficient benchmark for real-time, privacy-preserving threat detection.
 
-This study compares Encoder-Only and Decoder-Only architectures to examine the trade-off between speed and reasoning depth. Encoder-Only models (like ModernBERT) provide fast inference and stable outputs for classification. In contrast, Decoder-Only models (such as the Qwen or Phi series) offer stronger reasoning capabilities that may better identify the psychological traps of social engineering. We evaluate whether compact Decoder models, optimized via quantization and parameter-efficient fine-tuning, can match the low-VRAM and sub-second latency profiles of standard Encoder architectures.
+This study compares encoder-only and decoder-only architectures to examine the trade-off between speed and reasoning depth. Encoder-only models (like ModernBERT) provide fast inference and stable outputs for classification. In contrast, decoder-only models (such as the Qwen or Phi series) offer stronger reasoning capabilities that may better identify the psychological traps of social engineering. We evaluate whether compact decoder models, optimized via quantization and parameter-efficient fine-tuning, can match the low-VRAM and sub-second latency profiles of standard encoder architectures.
 
-For training and evaluation, we use the collaboratively developed OLTA-TR dataset. Based on Cialdini’s principles of persuasion, this synthetic Turkish corpus trains models to recognize manipulative intent rather than memorizing static keywords. Ultimately, this thesis seeks an optimal balance between security and computational cost, aiming for a robust, localized defense mechanism that preserves user privacy without sacrificing system performance.
+For training and evaluation, we use the collaboratively developed OLTA-TR dataset. Based on Cialdini's principles of persuasion, this synthetic Turkish corpus trains models to recognize manipulative intent rather than memorizing static keywords. Ultimately, this thesis seeks an optimal balance between security and computational cost, aiming for a robust, localized defense mechanism that preserves user privacy without sacrificing system performance.
 
 \section{Research Questions}
 
 Phishing detection in resource-constrained environments requires efficient models. While LLMs excel at semantic analysis, their high computational cost makes them impractical for edge devices. This study compares small encoder-only and decoder-only language models for edge deployment in multilingual contexts. The following research questions guide this investigation:
 
 \begin{itemize}
-    \item \textbf{RQ1: Comparative Performance Architectures:} How do small Encoder-Only and Decoder-Only language models ($\le$ 3B parameters) compare across macro-averaged Accuracy and F1-Score when detecting phishing intent in both Turkish and English payloads?
+    \item \textbf{RQ1: Comparative Performance Architectures:} How do small encoder-only and decoder-only language models ($\le$ 3B parameters) compare across macro-averaged accuracy and F1-Score when detecting phishing intent in both Turkish and English payloads?
 
     \item \textbf{RQ2: Hardware and Security Operations Center (SOC) Efficiency:} What are the quantitative trade-offs regarding inference latency and peak VRAM allocation when deploying task-specifically fine-tuned small models in localized, edge-based security environments?
 
-    \item \textbf{RQ3: Structural Reliability and Integration Consistency:} To what extent do Generative (Decoder-Only) models suffer from ``Helpful AI Bias'' and formatting failures, and how does this affect their viability for deterministic API integration compared to pure classification Encoders?
+    \item \textbf{RQ3: Structural Reliability and Integration Consistency:} To what extent do generative (decoder-only) models suffer from ``helpful AI bias'' and formatting failures, and how does this affect their viability for deterministic API integration compared to pure classification encoders?
 
     \item \textbf{RQ4: Multilingual vs. Monolingual Superiority:} Does a massively multilingual pre-training paradigm (e.g., mmBERT) strictly outperform specialized monolingual models (e.g., BERTurk, SindBERT) in detecting localized Turkish phishing attacks, and does this suggest a universal psychological intent vector?
 
-    \item \textbf{RQ5: Impact of Psychological Synthetic Data:} How does training on the OLTA-TR synthetic dataset, procedurally generated using Cialdini's Principles of Persuasion, impact the models' ability to generalize against sophisticated social engineering narratives compared to traditional static archives?
+    \item \textbf{RQ5: Impact of Psychological Synthetic Data:} How does training on the OLTA-TR synthetic dataset, procedurally generated using Cialdini's principles of persuasion, impact the models' ability to generalize against sophisticated social engineering narratives compared to traditional static archives?
 
-    \item \textbf{RQ6: Hybrid (SSM) Stability:} How do innovative State Space Model (SSM) architectures like Mamba compare to standard Transformers in terms of stability under Parameter-Efficient Fine-Tuning (LoRA) for binary text classification?
+    \item \textbf{RQ6: Hybrid (SSM) Stability:} How do innovative state space model (SSM) architectures like Mamba compare to standard transformers in terms of stability under parameter-efficient fine-tuning (LoRA) for binary text classification?
 \end{itemize}
 
 \section{Contributions of the Study}
 
-This thesis makes several contributions to the implementation of Natural Language Processing (NLP) for cybersecurity in low-resource environments:
+This thesis makes several contributions to the implementation of natural language processing (NLP) for cybersecurity in low-resource environments:
 
 \begin{itemize}
     \item \textbf{Using the OLTA-TR Dataset:} By incorporating over 18,000 Turkish phishing samples based on Cialdini's principles of persuasion, this study addresses the scarcity of localized, psychologically accurate threat data.
-    \item \textbf{Cross-Paradigm Benchmarking:} We evaluate 26 language models across Generative (Decoder-Only/Hybrid) and Classification (Encoder-Only) architectures, documenting the trade-offs between VRAM consumption, latency, and F1-Score.
-    \item \textbf{Identifying Integration Constraints:} We show that Generative models, even after LoRA fine-tuning, exhibit a ``helpful AI bias.'' This bias leads to formatting errors during API integration, making them less reliable for deterministic, real-time defense.
-    \item \textbf{Multilingual Intent Recognition:} Using the \textit{mmBERT} architecture (which achieved a 99.51\% F1-Score), we demonstrate that phishing detection relies more on universal psychological intent than on language-specific syntax. This suggests that Massively Multilingual Encoders are highly effective for localized edge deployment.
+    \item \textbf{Cross-Paradigm Benchmarking:} We evaluate 26 language models across generative (decoder-only/hybrid) and classification (encoder-only) architectures, documenting the trade-offs between VRAM consumption, latency, and F1-Score.
+    \item \textbf{Identifying Integration Constraints:} We show that generative models, even after LoRA fine-tuning, exhibit a ``helpful AI bias.'' This bias leads to formatting errors during API integration, making them less reliable for deterministic, real-time defense.
+    \item \textbf{Multilingual Intent Recognition:} Using the \textit{mmBERT} architecture (which achieved a 99.51\% F1-Score), we demonstrate that phishing detection relies more on universal psychological intent than on language-specific syntax. This suggests that massively multilingual encoders are highly effective for localized edge deployment.
 \end{itemize}
 
 \section{Organization of the Thesis}
@@ -47,9 +47,9 @@ The remainder of this thesis is organized into five chapters:
 
 \begin{itemize}
     \item \textbf{Chapter 1 - Introduction:} Outlines the problem landscape, research questions, and primary contributions of the study.
-    \item \textbf{Chapter 2 - Background and Theoretical Framework:} Reviews the psychological mechanics of social engineering, the evolution of the Transformer architecture, and existing literature on Turkish cyber defense and Small Language Models (SLMs).
+    \item \textbf{Chapter 2 - Background and Theoretical Framework:} Reviews the psychological mechanics of social engineering, the evolution of the transformer architecture, and existing literature on Turkish cyber defense and small language models (SLMs).
     \item \textbf{Chapter 3 - Research Methodology and Dataset Curation:} Details the experimental setup, the integration of the OLTA-TR dataset, and the optimization pipelines (e.g., 4-bit quantization and truncation) used to adapt models for edge deployment.
     \item \textbf{Chapter 4 - Empirical Analysis and Comparative Results:} Presents the findings from benchmarking 26 architectures, analyzing metrics such as F1-Score and VRAM usage alongside qualitative interpretability heatmaps.
-    \item \textbf{Chapter 5 - Conclusion and Strategic Recommendations:} Summarizes the experimental outcomes, highlights the effectiveness of Multilingual Encoders for real-time defense, and outlines directions for future research.
+    \item \textbf{Chapter 5 - Conclusion and Strategic Recommendations:} Summarizes the experimental outcomes, highlights the effectiveness of multilingual encoders for real-time defense, and outlines directions for future research.
 \end{itemize}
 
