@@ -3,7 +3,7 @@
 
 This chapter details the dataset construction, preprocessing pipelines, and experimental design principles utilized in this research. The workflow serves as the technical backbone of this thesis, beginning with the extraction of the MeAJOR benchmark and the generation of the parametric OLTA-TR Turkish dataset. These inputs are funneled through a specialized preprocessing pipeline to ensure feature consistency. 
 
-The core methodology involves a dual-paradigm training phase, where encoder models undergo full-parameter fine-tuning and decoder models are adapted via QLoRA. This results in the Dual-Layer Interpretability Framework (DLIF), which correlates visual attention with causal reasoning. The entire process is executed within the strict resource boundaries of consumer-grade hardware, ensuring the feasibility of the proposed detection node in real-world Security Operations Center (SOC) environments. 
+The core methodology involves a dual-paradigm training phase, where encoder models undergo full-parameter fine-tuning and decoder models are adapted via QLoRA. This results in the Dual-Layer Interpretability Framework (DLIF), which correlates visual attention with causal reasoning. The entire process is executed within the strict resource boundaries of consumer-grade hardware, ensuring the feasibility of the proposed detection node in real-world, resource-constrained endpoint environments. 
 
 Figure \ref{fig:overall_methodology} illustrates this research architecture, outlining the integrated flow from raw data engineering to the final interpretability-driven evaluation.
 
@@ -211,7 +211,7 @@ During inference, models were constrained to output a maximum of exactly 5 new t
 \label{Section3.8}
 Beyond quantitative performance, this thesis implements a Dual-Layer Interpretability Framework (DLIF) to validate models' decision-making logic. This framework bridges the gap between bidirectional visual intuition (how the model perceives text) and linear causal reasoning (how the model explains its conclusion).
 
-The DLIF operates on the principle that a single source of truth is insufficient for security forensics. We treat encoder-based attention patterns as intuition—a rapid, non-verbal signal highlighting risk concentration. We treat decoder-based chain-of-thought as reasoning—a structured, verbalized explanation justifying the intuition. By correlating these layers, we can identify cases where a model correctly flags a threat but for spurious reasons (e.g., focusing on a name rather than a malicious link), which is critical for identifying model bias.
+The DLIF operates on the principle that a single source of truth is insufficient for security forensics. We treat encoder-based attention patterns as intuition, which serves as a rapid, non-verbal signal highlighting risk concentration. We treat decoder-based chain-of-thought as reasoning, which provides a structured, verbalized explanation justifying the intuition. By correlating these layers, we can identify cases where a model correctly flags a threat but for spurious reasons (e.g., focusing on a name rather than a malicious link), which is critical for identifying model bias.
 
 \subsection{Visual Attention Extraction (Encoder Layer)}
 Interpretability for encoder-only models (specifically mmBERT) is derived from the self-attention weights of the final transformer layer. The extraction pipeline is as follows:

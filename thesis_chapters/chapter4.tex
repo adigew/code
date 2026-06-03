@@ -10,7 +10,7 @@ Before training the models, testing the basic abilities of the 15 decoder-only a
 \subsection{Instruction-Following Challenges and Linguistic Bias}
 A key finding from testing these models was about how well they followed instructions. The models were told to ONLY output "0" or "1". The \textit{Qwen3-0.6B} model, despite its good logic (98.5\% accuracy on valid guesses), had a severe formatting failure rate of 74.1\% on the Mixed dataset. Instead of giving a single number, it kept giving long, conversational explanations. This was seen across the \textit{Gemma} and \textit{Phi} models, showing a major problem called \textit{helpful AI bias}: modern models often prioritize being conversational over following a specific format.
 
-Testing the \textit{Kumru-2B} model gave new insights into how well models stay on track in specific languages. Large global models (like Llama and Qwen) had trouble with "explanation bias"—when given Turkish prompts, they often explained the context in English. On the other hand, when tested only on Turkish, \textit{Kumru-2B} followed instructions perfectly, with almost no format errors. Since it was working in its native language, it stayed more stable. When tested on the English-dominant Mixed dataset, its errors increased to about 30\%, supporting the idea that models are more stable when kept within their original language.
+Testing the \textit{Kumru-2B} model gave new insights into how well models stay on track in specific languages. Large global models (like Llama and Qwen) had trouble with "explanation bias", frequently explaining the context in English when given Turkish prompts. On the other hand, when tested only on Turkish, \textit{Kumru-2B} followed instructions perfectly, with almost no format errors. Since it was working in its native language, it stayed more stable. When tested on the English-dominant Mixed dataset, its errors increased to about 30\%, supporting the idea that models are more stable when kept within their original language.
 
 \section{LoRA Fine-Tuning Results: Diminishing Returns and Architectural Failures}
 
@@ -46,18 +46,18 @@ A key point from the speed metrics is the performance gap between generative dec
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/latency_vs_f1.png}
-    \caption{SOC Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset. The severe clustering of Encoder architectures in the high-accuracy/low-latency optimal zone highlights their native efficiency for real-time security compared to the temporal drag of autoregressive decoders.}
+    \caption{Inference Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset. The severe clustering of Encoder architectures in the high-accuracy/low-latency optimal zone highlights their native efficiency for real-time security compared to the temporal drag of autoregressive decoders.}
     \label{fig:latency_f1}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/vram_vs_latency_zone.png}
-    \caption{Hardware Efficiency: Deployment Threshold Zoning. This topological scatter plot highlights a boundary for real-time edge security. The shaded quadrant defines the operational limits for IoT/SOC nodes (Sub-1.6GB VRAM, Sub-600s latency). Encoder architectures are natively bounded within this deployment zone, whereas Decoders demonstrate temporal drag across the inference scale.}
+    \caption{Hardware Efficiency: Deployment Threshold Zoning. This topological scatter plot highlights a boundary for real-time edge security. The shaded quadrant defines the operational limits for resource-constrained edge nodes (Sub-1.6GB VRAM, Sub-600s latency). Encoder architectures are natively bounded within this deployment zone, whereas Decoders demonstrate temporal drag across the inference scale.}
     \label{fig:vram_vs_latency}
 \end{figure}
 
-As shown in Figure \ref{fig:vram_vs_latency}, the hardware needs of the tested models show a clear difference between the generative (decoder-only) and classification (encoder-only) types. To understand the real-world limits of a Security Operations Center (SOC) or a local gateway, an \textit{Optimal Deployment Zone} was defined at under 1.6GB VRAM and under 600s speed.
+As shown in Figure \ref{fig:vram_vs_latency}, the hardware needs of the tested models show a clear difference between the generative (decoder-only) and classification (encoder-only) types. To understand the real-world limits of a local security gateway, an \textit{Optimal Deployment Zone} was defined at under 1.6GB VRAM and under 600s speed.
 
 The topological scatter distribution shows that all evaluated encoder models, including the cutting-edge \textit{ModernBERT} \cite{warner2025smarter} and the Turkish-specialized \textit{TabiBERT} \cite{tabibert2023}, cluster within this high-efficiency boundary. By contrast, while compact models like \textit{SmolLM-135M} maintain relatively low memory footprints, they experience inference latency, pushing the temporal axis to longer lengths. The performance of large-scale models like \textit{Llama-3.2-3B} and \textit{Gemma-3-4B} shows that bigger is not always better for phishing. The experimental results show that pure encoder-only architectures outperform generative paradigms for real-time Turkish phishing detection. While decoder models show high diagnostic precision, the failure of their formatting obedience under LoRA tuning makes them difficult to integrate.
 
@@ -422,7 +422,7 @@ A critical qualitative finding derived from this interpretability layer is the L
     \label{fig:xai_bias}
 \end{figure}
 
-As shown in Figure \ref{fig:xai_bias}, the model's rationale confirms that it prioritizes the ``structural presence of a link'' over the ``legitimacy of the sender context.'' Documenting this bias in a SOC environment allows human analysts to understand \textit{why} a safe email was quarantined, significantly reducing the verification load. This dual-layer analysis proves that combining encoder-based visual intuition with decoder-based logical reasoning offers a robust, transparent defense mechanism. The bidirectional verification of encoders acts as a natural immune system against linear narrative manipulation that frequently deceives causal LLMs.
+As shown in Figure \ref{fig:xai_bias}, the model's rationale confirms that it prioritizes the ``structural presence of a link'' over the ``legitimacy of the sender context.'' Documenting this bias in real-world deployment allows human analysts to understand \textit{why} a safe email was quarantined, significantly reducing the verification load. This dual-layer analysis proves that combining encoder-based visual intuition with decoder-based logical reasoning offers a robust, transparent defense mechanism. The bidirectional verification of encoders acts as a natural immune system against linear narrative manipulation that frequently deceives causal LLMs.
 
 This chapter comprehensively cataloged the empirical performance of 26 independent language models operating within a highly constrained privacy-preserving phishing detection environment. The empirical evidence rigidly dictates that encoder-only architectures (specifically \textit{mmBERT} and \textit{ModernBERT}) unilaterally dominate generative counterparts in both diagnostic precision (F1 $>$ 99.5\%) and real-time execution speeds (achieving sub-300 second latencies compared to multihour generative lags). 
 
