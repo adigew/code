@@ -55,7 +55,7 @@ The complete OLTA-TR dataset comprises 18,305 high-fidelity Turkish samples (7,2
     \item \textbf{Length:} Short (30-75 words) or Long (75-120 words).
 \end{itemize}
 
-\textbf{Psychological Attack Vectors (Phishing Subset):} For the 11,082 phishing instances, a unified prompt architecture activated psychological vectors based on Cialdini’s Principles of Persuasion \cite{cialdini2021influence}: Authority, Scarcity, Reciprocity, Commitment, Social Proof, Liking, and Unity. Each instance was parameterized with a Credibility score (Low or High), ensuring that each email represents a distinct, realistic attack maneuver.
+\textbf{Psychological Attack Vectors (Phishing Subset):} For the 11,082 phishing instances, a unified prompt architecture activated psychological vectors based on Cialdini's Principles of Persuasion \cite{cialdini2021influence}: Authority, Scarcity, Reciprocity, Commitment, Social Proof, Liking, and Unity. Each instance was parameterized with a Credibility score (Low or High), ensuring that each email represents a distinct, realistic attack maneuver.
 
 \textbf{Legitimate Baseline Constraint:} For the 7,223 legitimate communications, strict non-deception constraints were applied. The diverse distribution across sectors ensures the dataset captures domain-specific vocabulary. This prevents the model from associating legitimate jargon (e.g., SWIFT transfer) purely with malicious intent, heavily reducing the False Positive Rate (FPR).
 
@@ -201,7 +201,7 @@ A deterministic, zero-shot structured template was designed for every training r
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_benchmarking.png}
-    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint ('ONLY the number 0 or 1') forces binary decision making and measures instruction-following reliability.}
+    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint (\texttt{ONLY the number 0 or 1}) forces binary decision making and measures instruction-following reliability.}
     \label{fig:prompt_benchmarking}
 \end{figure}
 
