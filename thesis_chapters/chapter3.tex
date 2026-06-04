@@ -135,7 +135,7 @@ Because full-parameter fine-tuning of generative models is computationally prohi
 The decoder experimental pipeline involved a two-phase assessment:
 \begin{enumerate}
     \item \textbf{Zero-Shot (Base) Evaluation:} Utilizing untuned base weights coupled with a rigorous instructional prompt.
-    \item \textbf{LoRA Fine-Trained Evaluation:} Inference utilizing surgically adapted LoRA weights optimized via the HuggingFace SFTTrainer over 1 epoch.
+    \item \textbf{LoRA Fine-Trained Evaluation:} Inference utilizing surgically adapted LoRA weights optimized via the HuggingFace \texttt{SFTTrainer} over 1 epoch.
 \end{enumerate}
 
 \subsection{Encoder-Only Models (Classification Paradigm)}
@@ -177,7 +177,7 @@ This specific hardware limitation fundamentally drove the experimental methodolo
 Rather than engaging in exhaustive, model-specific hyperparameter search (which can mask architectural weaknesses behind computational brute force), uniform and empirically robust hyperparameter templates were instantiated.
 
 \textbf{For Decoder-Only / Hybrid Models (LoRA Fine-Tuning):}
-Parameter-Efficient Fine-Tuning (PEFT) utilized the standard HuggingFace SFTTrainer and \texttt{peft} libraries. Standard HuggingFace libraries were prioritized over Linux-exclusive frameworks like Unsloth to ensure cross-platform compatibility with local Windows workstations.
+Parameter-Efficient Fine-Tuning (PEFT) utilized the standard HuggingFace \texttt{SFTTrainer} and \texttt{peft} libraries. Standard HuggingFace libraries were prioritized over Linux-exclusive frameworks like Unsloth to ensure cross-platform compatibility with local Windows workstations.
 \begin{itemize}
     \item \textbf{LoRA Configuration:} Rank ($r$) = 16, Alpha ($\alpha$) = 16, Dropout = 0 (to preserve deterministic gradient updates) \cite{hu2022lora}.
     \item \textbf{Target Modules:} All linear attention projections (\texttt{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj}) were targeted to maximize syntactic learning without updating core MLP weights.
