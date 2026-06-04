@@ -46,14 +46,14 @@ A key point from the speed metrics is the performance gap between generative dec
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/latency_vs_f1.png}
-    \caption{Inference Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset. The severe clustering of Encoder architectures in the high-accuracy/low-latency optimal zone highlights their native efficiency for real-time security compared to the temporal drag of autoregressive decoders.}
+    \caption{Inference Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset. The severe clustering of encoder architectures in the high-accuracy/low-latency optimal zone highlights their native efficiency for real-time security compared to the temporal drag of autoregressive decoders.}
     \label{fig:latency_f1}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/vram_vs_latency_zone.png}
-    \caption{Hardware Efficiency: Deployment Threshold Zoning. This topological scatter plot highlights a boundary for real-time edge security. The shaded quadrant defines the operational limits for resource-constrained edge nodes (Sub-1.6GB VRAM, Sub-600s latency). Encoder architectures are natively bounded within this deployment zone, whereas Decoders demonstrate temporal drag across the inference scale.}
+    \caption{Hardware Efficiency: Deployment Threshold Zoning. This topological scatter plot highlights a boundary for real-time edge security. The shaded quadrant defines the operational limits for resource-constrained edge nodes (Sub-1.6GB VRAM, Sub-600s latency). Within this deployment zone, encoder architectures are natively bounded, whereas decoders demonstrate temporal drag across the inference scale.}
     \label{fig:vram_vs_latency}
 \end{figure}
 
@@ -396,7 +396,7 @@ The encoder-only architectures (mmBERT) provide an intuition layer through bidir
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_1.png}
-    \caption{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training sub-domain, while the Decoder Rationale provides a logical grounding in Turkish, accompanied by an English structural translation.}
+    \caption{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training sub-domain, while the decoder rationale provides a logical grounding in Turkish, accompanied by an English structural translation.}
     \label{fig:xai_academic}
 \end{figure}
 
