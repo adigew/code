@@ -125,7 +125,7 @@ Causal decoder models inherently predict the next token in a sequence (causal la
 
 The selection was strategically grouped to isolate specific architectural strengths:
 \begin{itemize}
-    \item \textbf{High-Efficiency Multilingual Reasoners:} Models such as the Qwen2.5 and Qwen3 series (0.5B to 2B) \cite{qwen25}, alongside Google's Gemma 3 family (270M to 1B) \cite{gemma2}, were chosen for their natively strong multilingual pre-training, critical for reasoning over Turkish payloads.
+    \item \textbf{High-Efficiency Multilingual Reasoners:} Models such as the Qwen2.5 and Qwen3 series (0.5B to 2B) \cite{qwen25}, alongside Google's Gemma 3 family (270M to 1B) \cite{gemma2}, were chosen for their natively strong multilingual pretraining, critical for reasoning over Turkish payloads.
     \item \textbf{Enterprise and On-Device Specialists:} Models optimized for extreme edge-device efficiency, including SmolLM-135M \cite{smollm2024}, IBM's Granite-4.0-350m \cite{li2025small}, the Llama-3.2 series (1B) \cite{llama32}, and Phi variants (3.8B) \cite{phi3}, establish the lower bounds of required reasoning capacity.
     \item \textbf{State Space Models (SSM) and Hybrids:} To test alternatives to pure attention mechanisms, Falcon-H1-Tiny-90M and Granite-4.0-H-350M were included. These hybrid architectures combine Transformers with Mamba/SSM blocks \cite{gu2023mamba}, theoretically offering linear-time sequence modeling and drastically reducing memory usage for long narratives.
 \end{itemize}
@@ -134,7 +134,7 @@ Because full-parameter fine-tuning of generative models is computationally prohi
 
 The decoder experimental pipeline involved a two-phase assessment:
 \begin{enumerate}
-    \item \textbf{Zero-Shot (Base) Evaluation:} Utilizing un-tuned base weights coupled with a rigorous instructional prompt.
+    \item \textbf{Zero-Shot (Base) Evaluation:} Utilizing untuned base weights coupled with a rigorous instructional prompt.
     \item \textbf{LoRA Fine-Trained Evaluation:} Inference utilizing surgically adapted LoRA weights optimized via the HuggingFace SFTTrainer over 1 epoch.
 \end{enumerate}
 
@@ -174,7 +174,7 @@ This specific hardware limitation fundamentally drove the experimental methodolo
 \end{itemize}
 
 \subsection{Hyperparameter Optimization Strategy}
-Rather than engaging in exhaustive, model-specific hyperparameter search (which can mask architectural weaknesses behind computational brute-force), uniform and empirically robust hyperparameter templates were instantiated.
+Rather than engaging in exhaustive, model-specific hyperparameter search (which can mask architectural weaknesses behind computational brute force), uniform and empirically robust hyperparameter templates were instantiated.
 
 \textbf{For Decoder-Only / Hybrid Models (LoRA Fine-Tuning):}
 Parameter-Efficient Fine-Tuning (PEFT) utilized the standard HuggingFace SFTTrainer and \texttt{peft} libraries. Standard HuggingFace libraries were prioritized over Linux-exclusive frameworks like Unsloth to ensure cross-platform compatibility with local Windows workstations.
@@ -201,7 +201,7 @@ A deterministic, zero-shot structured template was designed for every training r
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_benchmarking.png}
-    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint ('ONLY the number 0 or 1') forces binary decision-making and measures instruction-following reliability.}
+    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint ('ONLY the number 0 or 1') forces binary decision making and measures instruction-following reliability.}
     \label{fig:prompt_benchmarking}
 \end{figure}
 
@@ -211,7 +211,7 @@ During inference, models were constrained to output a maximum of exactly 5 new t
 \label{Section3.8}
 Beyond quantitative performance, this thesis implements a Dual-Layer Interpretability Framework (DLIF) to validate models' decision-making logic. This framework bridges the gap between bidirectional visual intuition (how the model perceives text) and linear causal reasoning (how the model explains its conclusion).
 
-The DLIF operates on the principle that a single source of truth is insufficient for security forensics. We treat encoder-based attention patterns as intuition, which serves as a rapid, non-verbal signal highlighting risk concentration. We treat decoder-based chain-of-thought as reasoning, which provides a structured, verbalized explanation justifying the intuition. By correlating these layers, we can identify cases where a model correctly flags a threat but for spurious reasons (e.g., focusing on a name rather than a malicious link), which is critical for identifying model bias.
+The DLIF operates on the principle that a single source of truth is insufficient for security forensics. We treat encoder-based attention patterns as intuition, which serves as a rapid, nonverbal signal highlighting risk concentration. We treat decoder-based chain-of-thought as reasoning, which provides a structured, verbalized explanation justifying the intuition. By correlating these layers, we can identify cases where a model correctly flags a threat but for spurious reasons (e.g., focusing on a name rather than a malicious link), which is critical for identifying model bias.
 
 \subsection{Visual Attention Extraction (Encoder Layer)}
 Interpretability for encoder-only models (specifically mmBERT) is derived from the self-attention weights of the final transformer layer. The extraction pipeline is as follows:
