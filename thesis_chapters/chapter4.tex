@@ -22,7 +22,7 @@ The lower limit of reasoning was shown by the SmolLM-135M model \cite{smollm2024
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{figures/vram_distribution.png}
-    \caption{Hardware Economics: Peak VRAM allocation mapping for the top-performing models across both paradigms. The data demonstrates that sub-billion architectures operate well within the constraints of consumer-grade hardware (NVIDIA RTX 4090 Mobile), illustrating the feasibility of extreme edge deployment.}
+    \caption[Hardware Economics: Peak VRAM Allocation Mapping]{Hardware Economics: Peak VRAM allocation mapping for the top-performing models across both paradigms. The data demonstrates that sub-billion architectures operate well within the constraints of consumer-grade hardware (NVIDIA RTX 4090 Mobile), illustrating the feasibility of extreme edge deployment.}
     \label{fig:vram_dist}
 \end{figure}
 
@@ -46,14 +46,14 @@ A key point from the speed metrics is the performance gap between generative dec
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/latency_vs_f1.png}
-    \caption{Inference Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset. The severe clustering of encoder architectures in the high-accuracy/low-latency optimal zone highlights their native efficiency for real-time security compared to the temporal drag of autoregressive decoders.}
+    \caption[Inference Economics: Latency vs. F1-Score]{Inference Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset. The severe clustering of encoder architectures in the high-accuracy/low-latency optimal zone highlights their native efficiency for real-time security compared to the temporal drag of autoregressive decoders.}
     \label{fig:latency_f1}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/vram_vs_latency_zone.png}
-    \caption{Hardware Efficiency: Deployment Threshold Zoning. This topological scatter plot highlights a boundary for real-time edge security. The shaded quadrant defines the operational limits for resource-constrained edge nodes (Sub-1.6GB VRAM, Sub-600s latency). Within this deployment zone, encoder architectures are natively bounded, whereas decoders demonstrate temporal drag across the inference scale.}
+    \caption[Hardware Efficiency: Deployment Threshold Zoning]{Hardware Efficiency: Deployment Threshold Zoning. This topological scatter plot highlights a boundary for real-time edge security. The shaded quadrant defines the operational limits for resource-constrained edge nodes (Sub-1.6GB VRAM, Sub-600s latency). Within this deployment zone, encoder architectures are natively bounded, whereas decoders demonstrate temporal drag across the inference scale.}
     \label{fig:vram_vs_latency}
 \end{figure}
 
@@ -350,7 +350,7 @@ Beyond accuracy, the biggest problem with using generative models in cyber defen
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/format_errors.png}
-    \caption{API Integration Fragility: Total structural formatting errors committed by the most volatile generative architectures on the Mixed evaluation dataset. These results confirm that formatting disobedience persists even after LoRA fine-tuning, posing a systemic risk to automated security pipelines.}
+    \caption[API Integration Fragility: Structural Formatting Errors]{API Integration Fragility: Total structural formatting errors committed by the most volatile generative architectures on the Mixed evaluation dataset. These results confirm that formatting disobedience persists even after LoRA fine-tuning, posing a systemic risk to automated security pipelines.}
     \label{fig:format_errors}
 \end{figure}
 
@@ -396,7 +396,7 @@ The encoder-only architectures (mmBERT) provide an intuition layer through bidir
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_1.png}
-    \caption{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training subdomain, while the decoder rationale provides a logical grounding in Turkish, accompanied by an English structural translation.}
+    \caption[Dual-Layer Interpretability (Safe Case)]{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training subdomain, while the decoder rationale provides a logical grounding in Turkish, accompanied by an English structural translation.}
     \label{fig:xai_academic}
 \end{figure}
 
@@ -407,7 +407,7 @@ Unlike encoders, the decoder-only Llama-3.2-1B model offers a reasoning layer (N
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_3.png}
-    \caption{Adversarial Analysis (Phishing): The model isolates the sahte aciliyet (fake urgency) and rastgele karakterli (random character) link as the primary risk factors in the bilingual rationale.}
+    \caption[Adversarial Analysis (Phishing): Rationale Verification]{Adversarial Analysis (Phishing): The model isolates the sahte aciliyet (fake urgency) and rastgele karakterli (random character) link as the primary risk factors in the bilingual rationale.}
     \label{fig:xai_phish}
 \end{figure}
 
@@ -418,7 +418,7 @@ A critical qualitative finding derived from this interpretability layer is the L
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_5.png}
-    \caption{Model Bias Analysis: Evidence of link sensitivity bias. The model flags a transaction confirmation as phishing primarily due to the presence of an internal link, highlighting a priority for future work in context-aware link verification.}
+    \caption[Model Bias Analysis: Link Sensitivity Detection]{Model Bias Analysis: Evidence of link sensitivity bias. The model flags a transaction confirmation as phishing primarily due to the presence of an internal link, highlighting a priority for future work in context-aware link verification.}
     \label{fig:xai_bias}
 \end{figure}
 

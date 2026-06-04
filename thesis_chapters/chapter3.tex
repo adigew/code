@@ -10,7 +10,7 @@ Figure \ref{fig:overall_methodology} illustrates this research architecture, out
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/overall.drawio.pdf}
-    \caption{Unified Research Methodology and Implementation Pipeline: The framework is structured into four functional layers: (1) Data Engineering for hybrid multilingual corpus design, (2) Multi-Modal Training across encoder and decoder paradigms, (3) Dual-Layer Interpretability (DLIF) for forensic validation, and (4) Computation and Resource Optimization under 16GB VRAM constraints.}
+    \caption[Unified Research Methodology and Implementation Pipeline]{Unified Research Methodology and Implementation Pipeline: The framework is structured into four functional layers: (1) Data Engineering for hybrid multilingual corpus design, (2) Multi-Modal Training across encoder and decoder paradigms, (3) Dual-Layer Interpretability (DLIF) for forensic validation, and (4) Computation and Resource Optimization under 16GB VRAM constraints.}
     \label{fig:overall_methodology}
 \end{figure}
 
@@ -82,14 +82,14 @@ Exploratory Data Analysis (EDA) on the consolidated dataset validates its struct
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/dataset_dashboard.png}
-    \caption{Comprehensive Dataset Dashboard: (A) Global class distribution demonstrating near-perfect target balance. (B) Top 5 languages, highlighting the substantial Turkish (TR) subset. (C) Distribution of synthetic phishing samples across Cialdini's principles of persuasion. (D) Distribution of synthetic legitimate samples across diverse corporate sectors.}
+    \caption[Comprehensive Dataset Dashboard]{Comprehensive Dataset Dashboard: (A) Global class distribution demonstrating near-perfect target balance. (B) Top 5 languages, highlighting the substantial Turkish (TR) subset. (C) Distribution of synthetic phishing samples across Cialdini's principles of persuasion. (D) Distribution of synthetic legitimate samples across diverse corporate sectors.}
     \label{fig:dataset_dashboard}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/body_length_kde.png}
-    \caption{Kernel Density Estimate (KDE) of Email Body Lengths: The distribution illustrates a distinct long-tail pattern for Phishing emails (red) compared to Legitimate emails (blue), visually substantiating the Storytelling Hypothesis.}
+    \caption[Kernel Density Estimate (KDE) of Email Body Lengths]{Kernel Density Estimate (KDE) of Email Body Lengths: The distribution illustrates a distinct long-tail pattern for Phishing emails (red) compared to Legitimate emails (blue), visually substantiating the Storytelling Hypothesis.}
     \label{fig:body_length_kde}
 \end{figure}
 
@@ -201,7 +201,7 @@ A deterministic, zero-shot structured template was designed for every training r
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_benchmarking.png}
-    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint (\texttt{ONLY the number 0 or 1}) forces binary decision-making and measures instruction-following reliability.}
+    \caption[Benchmarking Prompt Template]{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint (\texttt{ONLY the number 0 or 1}) forces binary decision-making and measures instruction-following reliability.}
     \label{fig:prompt_benchmarking}
 \end{figure}
 
@@ -231,7 +231,7 @@ For the generative paradigm (e.g., Llama-3.2), interpretability was achieved thr
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_xai.png}
-    \caption{Dual-Layer XAI Prompt Template: The bilingual instruction set used to extract causal rationale (Nedensellik) alongside the classification decision. This template enables the verbalization of internal states, bridging the gap between visual intuition and logical justification.}
+    \caption[Dual-Layer XAI Prompt Template]{Dual-Layer XAI Prompt Template: The bilingual instruction set used to extract causal rationale (Nedensellik) alongside the classification decision. This template enables the verbalization of internal states, bridging the gap between visual intuition and logical justification.}
     \label{fig:prompt_xai}
 \end{figure}
 
