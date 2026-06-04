@@ -1,31 +1,44 @@
 import re
 import os
 
-def find_quotes(text):
-    # Match standard quotes "..."
-    std_quotes = re.findall(r'"([^"]*)"', text)
-    # Match LaTeX quotes ``...''
-    latex_quotes = re.findall(r'``([^`]*)' + "''", text)
-    # Match single quotes `...'
-    single_quotes = re.findall(r"`([^']*)'", text)
+chapter_files = [
+    "thesis.tex",
+    "chapter1.tex",
+    "chapter2.tex",
+    "chapter3.tex",
+    "chapter4.tex",
+    "chapter5.tex"
+]
+
+base_dir = r"c:\Users\nesil.bor\Desktop\Folders\master\thesis\code\thesis_chapters"
+
+for filename in chapter_files:
+    filepath = os.path.join(base_dir, filename)
+    if not os.path.exists(filepath):
+        print(f"File not found: {filepath}")
+        continue
     
-    return std_quotes + latex_quotes + single_quotes
-
-base_path = r'c:\Users\nesil.bor\Desktop\Folders\master\thesis\code\thesis_chapters'
-files = ['chapter1.tex', 'chapter2.tex', 'chapter3.tex', 'chapter4.tex', 'chapter5.tex']
-
-all_found = {}
-
-for f in files:
-    path = os.path.join(base_path, f)
-    if os.path.exists(path):
-        with open(path, 'r', encoding='utf-8') as file:
-            content = file.read()
-            quotes = find_quotes(content)
-            if quotes:
-                all_found[f] = list(set(quotes)) # unique quotes per file
-
-for f, quotes in all_found.items():
-    print(f"--- {f} ---")
-    for q in sorted(quotes):
-        print(f"- {q}")
+    with open(filepath, 'r', encoding='utf-8') as f:
+        content = f.read()
+    
+    print(f"\n==================== {filename} ====================")
+    
+    # 1. Find latex quotes ``...''
+    latex_quotes = re.finditer(r'``([^`]*)' + "''", content)
+    # 2. Find standard quotes "..."
+    std_quotes = re.finditer(r'"([^"]*)"', content)
+    # 3. Find \textit{...}
+    textit_instances = re.finditer(r'\\textit\{([^{}]+)\}', content)
+    
+    # Find lines for latex quotes
+    for match in latex_quotes:
+        line_num = content.count('\n', 0, match.start()) + 1
+        print(f"[LaTeX Quote] Line {line_num}: {match.group(0)}")
+        
+    for match in std_quotes:
+        line_num = content.count('\n', 0, match.start()) + 1
+        print(f"[Std Quote] Line {line_num}: {match.group(0)}")
+        
+    for match in textit_instances:
+        line_num = content.count('\n', 0, match.start()) + 1
+        print(f"[Italic] Line {line_num}: {match.group(0)}")
