@@ -149,7 +149,7 @@ Beyond text classification, recent studies have explored multimodal and vector-b
 
 A significant gap in the literature is the Anglocentric focus of most phishing detection research. Attacks targeting specific linguistic regions, such as Türkiye, often bypass global security filters that are not optimized for the complex structure of the local language.
 
-Gülserliler et al. \cite{gulserliler2025turkish} addressed this by developing a Turkish-specific detection mechanism. Their study highlighted that global vendors' mechanisms often fail to detect Turkish-language phishing emails effectively. By fine-tuning a large language model on a Turkish dataset, they achieved high accuracy rates that English-centric models could not replicate, validating the need for native-language processing in regional cybersecurity.
+Gülserliler et al. \cite{gulserliler2025turkish} addressed this by developing a Turkish-specific detection mechanism. Their study highlighted that global vendors' mechanisms often fail to detect Turkish-language phishing emails effectively. By fine-tuning a large language model on a Turkish dataset, they achieved high-accuracy rates that English-centric models could not replicate, validating the need for native-language processing in regional cybersecurity.
 
 Building on the need for efficient local deployment, Körpe et al. \cite{korpe2025lightweight} proposed a lightweight approach for Turkish phishing detection. Utilizing the ELECTRA-Small-Turkish model, they employed low-rank adaptation (LoRA) for fine-tuning. Their work demonstrates that high performance (97\% accuracy) can be achieved in a low-resource language using parameter-efficient techniques, making local deployment feasible. This aligns with the taxonomy established by Wang et al. \cite{wang2025comprehensive}, who identify PEFT methods like LoRA as critical for adapting SLMs to domain-specific knowledge while preserving computational efficiency.
 
@@ -181,7 +181,7 @@ The integration of XAI into phishing detection aims to provide evidence-based re
 
 Uddin and Sarker \cite{uddin2024explainable} addressed model opacity by integrating LIME and Transformer Interpret algorithms with a DistilBERT classifier. They demonstrated that visualizing which specific words contributed to the classification significantly enhances interpretability, facilitating root cause analysis for false positives.
 
-Moving beyond technical transparency, Nguyen et al. \cite{nguyen2024utilizing} introduced a framework that utilizes LLMs to generate natural language warnings. Instead of merely labeling an email, their system explains why an email is suspicious. Their user study indicated that descriptive warnings significantly improve user decision making compared to static alert banners.
+Moving beyond technical transparency, Nguyen et al. \cite{nguyen2024utilizing} introduced a framework that utilizes LLMs to generate natural language warnings. Instead of merely labeling an email, their system explains why an email is suspicious. Their user study indicated that descriptive warnings significantly improve user decision-making compared to static alert banners.
 
 The ChatSpamDetector system proposed by Koide et al. \cite{koide2024chatspamdetector} converts raw email data into structured prompts, leveraging models like GPT-4 to classify emails with near-perfect accuracy while generating detailed rationales. However, relying on massive cloud-based proprietary models introduces privacy and latency bottlenecks for real-time organizational communication.
 

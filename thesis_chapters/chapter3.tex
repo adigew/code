@@ -67,7 +67,7 @@ Raw email data is inherently unstructured. To optimize this data for Deep Learni
 
 \textbf{Imputation of Missing Headers:} The Subject line serves as a critical initial feature in content-based analysis. Analysis revealed that subject information was missing for 22,554 emails. Rather than discarding these samples, a token tagging strategy was employed: missing headers were imputed with the [NO SUBJECT] token. This enables the model to treat the absence of a subject line as a learnable feature correlated with low-effort phishing attempts.
 
-\textbf{Strategic Truncation (The Head+Tail Method):} Transformers and SLMs operate within fixed context windows (typically 4096 or 8192 tokens). Dataset analysis revealed outliers with extreme lengths (up to 1.6 million characters) that would cause Out Of Memory (OOM) errors. Based on the observation that phishing indicators are concentrated in the introduction (the hook) and the conclusion (the call to action), body text was limited to a maximum of 30,000 characters (approx. 7,500 tokens). If a text exceeded this limit, the middle section was excised, preserving the critical semantic distinctiveness of the opening and closing segments.
+\textbf{Strategic Truncation (The Head+Tail Method):} Transformers and SLMs operate within fixed context windows (typically 4096 or 8192 tokens). Dataset analysis revealed outliers with extreme lengths (up to 1.6 million characters) that would cause Out-Of-Memory (OOM) errors. Based on the observation that phishing indicators are concentrated in the introduction (the hook) and the conclusion (the call to action), body text was limited to a maximum of 30,000 characters (approx. 7,500 tokens). If a text exceeded this limit, the middle section was excised, preserving the critical semantic distinctiveness of the opening and closing segments.
 
 \section{Exploratory Data Analysis (EDA) and Statistical Insights}
 
@@ -201,7 +201,7 @@ A deterministic, zero-shot structured template was designed for every training r
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/prompt_benchmarking.png}
-    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint (\texttt{ONLY the number 0 or 1}) forces binary decision making and measures instruction-following reliability.}
+    \caption{Benchmarking Prompt Template: A standardized zero-shot instruction format used to evaluate the diagnostic precision of Generative models. The strict constraint (\texttt{ONLY the number 0 or 1}) forces binary decision-making and measures instruction-following reliability.}
     \label{fig:prompt_benchmarking}
 \end{figure}
 
