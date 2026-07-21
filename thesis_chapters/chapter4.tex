@@ -28,7 +28,7 @@ The lower limit of reasoning was shown by the SmolLM-135M model \cite{smollm2024
 
 Similarly, the sub-billion Granite-4.0-350m and Gemma-3-270m architectures performed adequately, though they failed to map the semantic depths of complex OLTA-TR narrative subsets.
 
-On the other hand, the upper limit of improvements was found at 1 billion parameters. TinyLlama-1.1B \cite{tinyllama_2024} reached a top F1-Score of 98.9\% while using 2.00 GB of VRAM. Scaling the parameters further to larger sizes, like Llama-3.2-1B \cite{llama32}, Gemma-3-1B \cite{gemma2}, or Qwen3.5-2B \cite{qwen25}, gave almost the same results (~98.9\%). This shows that for simple classification, using models larger than 1.5B offers very small gains while greatly increasing the hardware needed.
+On the other hand, the upper limit of improvements was found at 1 billion parameters. TinyLlama-1.1B \cite{tinyllama_2024} reached a top F1-Score of 98.9\% while using 2.00 GB of VRAM. Scaling the parameters further to larger sizes, like Llama-3.2-1B \cite{llama32}, Gemma-3-1B \cite{gemma2}, or Qwen3.5-2B \cite{qwen25}, gave almost the same results ($\approx$98.9\%). This shows that for simple classification, using models larger than 1.5B offers very small gains while greatly increasing the hardware needed.
 
 \subsection{The Failure of Hybrid Mamba/SSM Architectures under Standard LoRA}
 A significant negative experimental outcome emerged from the non-transformer hybrid models (LFM2.5-1.2B, Falcon-H1-Tiny-90M, and Granite-4.0-H). Before fine-tuning, these architectures demonstrated moderate success. LFM2.5-1.2B processed the Mixed dataset in half the time of equivalent transformers due to its Liquid (SSM) mechanics. 
