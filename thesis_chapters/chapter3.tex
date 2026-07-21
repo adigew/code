@@ -10,7 +10,7 @@ Figure \ref{fig:overall_methodology} illustrates this research architecture, out
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/overall.drawio.pdf}
-    \caption[Unified Research Methodology and Implementation Pipeline]{Unified Research Methodology and Implementation Pipeline: The framework is structured into four functional layers: (1) Data Engineering for hybrid multilingual corpus design, (2) Multi-Modal Training across encoder and decoder paradigms, (3) Dual-Layer Interpretability (DLIF) for forensic validation, and (4) Computation and Resource Optimization under 16GB VRAM constraints.}
+    \caption[Unified Research Methodology and Implementation Pipeline]{Unified Research Methodology and Implementation Pipeline: The framework is structured into four functional layers: (1) Data Engineering for hybrid multilingual corpus design, (2) Training across encoder and decoder paradigms, (3) Dual-Layer Interpretability (DLIF) for forensic validation, and (4) Computation and Resource Optimization under 16GB VRAM constraints.}
     \label{fig:overall_methodology}
 \end{figure}
 
@@ -20,7 +20,7 @@ The effectiveness of modern phishing detection depends heavily on the quality an
 
 A significant limitation in current research is the Anglocentric focus of existing datasets, which leaves morphologically rich languages like Turkish underrepresented and vulnerable to localized attacks. To address this, this study introduces a Hybrid Multilingual Data Repository, combining validated English archives with a novel synthetic Turkish dataset designed to simulate local threats.
 
-The primary design philosophy behind this dataset is to reduce model overfitting and improve generalization. To achieve this, a strict balance between phishing (positive) and legitimate (negative) samples is maintained. Furthermore, the dataset includes both the email body and the Subject line. Because attackers frequently use subject lines as psychological hooks \cite{alkhalil2021phishing}, this inclusion allows the model to analyze the holistic semantic link between the subject and the body.
+The primary design philosophy behind this dataset is to reduce model overfitting and improve generalization. To achieve this, a close balance between phishing (positive) and legitimate (negative) samples is maintained. Furthermore, the dataset includes both the email body and the Subject line. Because attackers frequently use subject lines as psychological hooks \cite{alkhalil2021phishing}, this inclusion allows the model to analyze the holistic semantic link between the subject and the body.
 
 \section{Data Sources and Acquisition Strategy}
 
@@ -103,7 +103,7 @@ To ensure experimental reliability and prevent data leakage, the consolidated da
 The dataset was divided into three distinct sets using an 80-10-10 split ratio:
 \begin{itemize}
     \item \textbf{Training Set (80\%):} The primary corpus utilized for model fine-tuning and weight updating, comprising 138,715 samples (73,149 Phishing / 65,566 Legitimate). This set includes exactly 22,992 Turkish instances to embed multilingual characteristics during training.
-    \item \textbf{Validation Set (10\%):} A hold-out slice used for early stopping mechanisms, hyperparameter tuning, and monitoring generalization over epochs. It contains 17,339 samples, observing 2,882 Turkish texts.
+    \item \textbf{Validation Set (10\%):} A hold-out slice used for early stopping mechanisms, hyperparameter tuning, and monitoring generalization over epochs. It contains 17,339 samples, with 2,882 Turkish texts.
     \item \textbf{General Test Set (Mixed - 10\%):} A rigorously isolated subset evaluated exclusively for final performance charting reported in Chapter 4. It comprises 17,340 samples, accounting for 2,869 Turkish inputs among the predominant English data.
 \end{itemize}
 
@@ -180,7 +180,7 @@ Rather than engaging in exhaustive, model-specific hyperparameter search (which 
 Parameter-Efficient Fine-Tuning (PEFT) utilized the standard HuggingFace \texttt{SFTTrainer} and \texttt{peft} libraries. Standard HuggingFace libraries were prioritized over Linux-exclusive frameworks like Unsloth to ensure cross-platform compatibility with local Windows workstations.
 \begin{itemize}
     \item \textbf{LoRA Configuration:} Rank ($r$) = 16, Alpha ($\alpha$) = 16, Dropout = 0 (to preserve deterministic gradient updates) \cite{hu2022lora}.
-    \item \textbf{Target Modules:} All linear attention projections (\texttt{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj}) were targeted to maximize syntactic learning without updating core MLP weights.
+    \item \textbf{Target Modules:} All linear attention projections (\texttt{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj}) were targeted to maximize syntactic learning without updating base weights.
     \item \textbf{Optimizer:} 8-bit AdamW (\texttt{adamw\_8bit}) with a linear learning rate scheduler peaking at $2 \times 10^{-4}$ after 100 warmup steps.
     \item \textbf{Training Horizon:} 1 Epoch with a physical batch size of 2 and gradient accumulation steps equaling 4.
 \end{itemize}

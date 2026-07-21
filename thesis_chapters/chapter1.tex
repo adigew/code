@@ -6,7 +6,7 @@ Artificial intelligence has shifted phishing from bulk spam to highly targeted, 
 
 This research addresses two main vulnerabilities in current phishing defense. First, existing cybersecurity datasets and detection systems are predominantly English, leaving morphologically rich languages like Turkish underprotected. Second, relying on cloud-based APIs for analysis creates latency issues and data privacy risks for enterprise environments. To resolve this, this thesis explores a shift from centralized AI toward localized Edge AI solutions.
 
-The main objective of this study is to evaluate small language models (SLMs), specifically those under 1.5 billion parameters, for direct deployment on edge devices like browser extensions or security gateways. By focusing on Turkish, this research aims to bridge a linguistic gap in cybersecurity literature while setting a hardware-efficient benchmark for real-time, privacy-preserving threat detection.
+The main objective of this study is to evaluate small language models (SLMs), specifically those under 3 billion parameters, for direct deployment on edge devices like browser extensions or security gateways. By focusing on Turkish, this research aims to bridge a linguistic gap in cybersecurity literature while setting a hardware-efficient benchmark for real-time, privacy-preserving threat detection.
 
 This study compares encoder-only and decoder-only architectures to examine the trade-off between speed and reasoning depth. While encoder-only models (like ModernBERT) provide fast inference and stable outputs for classification, decoder-only models (such as the Qwen or Phi series) offer stronger reasoning capabilities that may better identify the psychological traps of social engineering. We evaluate whether compact decoder models, optimized via quantization and parameter-efficient fine-tuning, can match the low-VRAM and sub-second latency profiles of standard encoder architectures.
 
@@ -53,3 +53,4 @@ The remainder of this thesis is organized into five chapters:
     \item \textbf{Chapter 5 - Conclusion and Strategic Recommendations:} Summarizes the experimental outcomes, highlights the effectiveness of multilingual encoders for real-time defense, and outlines directions for future research.
 \end{itemize}
 
+    
