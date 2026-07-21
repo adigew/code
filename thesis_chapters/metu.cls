@@ -784,12 +784,14 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 \vskip0.5cm plus0pt minus2mm \nointerlineskip
  \vbox{\parbox{14.25cm}{\singlespacing \expthr@@{\@dispcommitteememberiii \\ \expthr@@{\@dispaffiliationiii}}
  \hfill \rule{3cm}{1pt}}}
+\ifp@hd
 \vskip0.5cm plus0pt minus2mm \nointerlineskip
  \vbox{\parbox{14.25cm}{\singlespacing \expthr@@{\@dispcommitteememberiv \\ \expthr@@{\@dispaffiliationiv}}
  \hfill \rule{3cm}{1pt}}}
 \vskip0.5cm plus0pt minus2mm \nointerlineskip
  \vbox{\parbox{14.25cm}{\singlespacing \expthr@@{\@dispcommitteememberv \\ \expthr@@{\@dispaffiliationv}}
  \hfill \rule{3cm}{1pt}}}
+\fi
 \vskip1.5cm plus0pt minus2mm \nointerlineskip
  \vbox{\parbox{14.25cm}{\bf
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\@datelabel:
