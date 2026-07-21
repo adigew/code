@@ -46,7 +46,7 @@ A major limitation of historical datasets is their inability to represent modern
 
 This generation process treats each email as a parameterized scenario traceable to its exact generation conditions. Four advanced LLMs served as generation engines: GPT-oss (120B), DeepSeek-V3.1 (671B), DeepSeek-R1-Distill-Llama-8B, and Gemini Flash 2.5. To prevent alignment-based content policy refusals, the prompts included a strict academic research framing clause.
 
-The complete OLTA-TR dataset comprises 18,305 high-fidelity Turkish samples (7,223 legitimate and 11,082 phishing). This intentional imbalance reflects real-world phishing prevalence while preserving sufficient legitimate emails for contrastive analysis. The generation utilized a Cartesian enumeration of various parameters:
+The complete OLTA-TR dataset comprises 18,305 high-fidelity Turkish samples (7,223 legitimate and 11,082 phishing). While this distribution does not reflect the sparse prevalence of phishing in real-world email traffic where benign messages constitute the vast majority, it prioritizes a dense representation of diverse threat vectors to train robust classifiers while preserving sufficient legitimate emails for contrastive analysis. The generation utilized a Cartesian enumeration of various parameters:
 
 \begin{itemize}
     \item \textbf{Sector and Subcategory:} Six targeted sectors (Defense, Education, Finance, Retail, Technology, Public Institutions) subdivided into coherent themes (e.g., tender announcements for Defense).
