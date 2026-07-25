@@ -38,7 +38,7 @@ However, when standard LoRA was used, their ability to follow formats completely
 
 \section{Detailed Quantitative Benchmark Results and Architectural Analysis}
 
-Tables \ref{tab:decoder_base}, \ref{tab:decoder_ft}, and \ref{tab:encoder_all} systematically document the exact macro-averaged test metrics segregated by generative and encoder architectures. Models within each table are sorted by their overall F1-Score to concisely display architectural hierarchy.
+Tables \ref{tab:decoder_base}, \ref{tab:decoder_ft}, and \ref{tab:encoder_all} systematically document the exact macro-averaged test metrics segregated by generative and encoder architectures. Models within each table are grouped by architectural family to concisely display the performance hierarchy across different model lineages.
 
 
 A key point from the speed metrics is the performance gap between generative decoder models and encoder-only classifiers (see Figure \ref{fig:latency_f1}). While decoder models took thousands of seconds to process the test sets, equivalent encoder models finished the same work in under three hundred seconds. This difference in speed, along with the encoders' lack of formatting errors, supports the finding that generative chat models are often not suitable for real-time offline security.
