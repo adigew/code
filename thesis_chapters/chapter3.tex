@@ -35,7 +35,7 @@ To align with the requirements of Small Language Models (SLMs) and avoid histori
 \begin{itemize}
     \item \textbf{TREC (Text Retrieval Conference) Spam Track (2005-2007):} Serving as a gold standard in spam filtering, the TREC corpora provide a massive collection of legitimate (ham) emails \cite{cormack2005trec}. These datasets teach the model the linguistic patterns of normal communication, thereby reducing the False Positive Rate (FPR).
     \item \textbf{Nazario Phishing Corpus:} This archive contains real-world, verified phishing emails \cite{nazario2006phishing}. It is particularly valuable for its representation of technical attacks, such as brand impersonation and credential harvesting.
-    \item \textbf{Nigerian Fraud Database (419 Scams):} Distinct from technical phishing, these emails rely entirely on narrative storytelling \cite{herley2012nigerian}. Including this dataset ensures the model develops long-context attention capabilities to detect semantic anomalies in emails that appear technically clean but remain contextually malicious.
+    \item \textbf{Nigerian Fraud Database (419 Scams):} Distinct from technical phishing, these emails rely primarily on narrative storytelling \cite{herley2012nigerian}. Including this dataset ensures the model develops long-context attention capabilities to detect semantic anomalies in emails that appear technically clean but remain contextually malicious.
 \end{itemize}
 
 While the raw data collection leveraged the MeAJOR framework, feature engineering (e.g., tokenization strategies, Head+Tail truncation) was independently developed to optimize performance for the proposed transformer architectures.
@@ -58,7 +58,7 @@ To construct a high-integrity clean corpus, the raw outputs from the generation 
 \end{enumerate}
 
 
-The complete OLTA-TR dataset comprises 18,305 high-fidelity Turkish samples (7,223 legitimate and 11,082 phishing). While this distribution does not reflect the sparse prevalence of phishing in real-world email traffic where benign messages constitute the vast majority, it prioritizes a dense representation of diverse threat vectors to train robust classifiers while preserving sufficient legitimate emails for contrastive analysis. The generation utilized a Cartesian enumeration of various parameters:
+The complete OLTA-TR dataset comprises 18,305 high-fidelity Turkish samples (7,223 legitimate and 11,082 phishing). While this distribution does not reflect the sparse prevalence of phishing in real-world email traffic where benign messages constitute the large majority, it prioritizes a dense representation of diverse threat vectors to train robust classifiers while preserving sufficient legitimate emails for contrastive analysis. The generation utilized a Cartesian enumeration of various parameters:
 
 \begin{itemize}
     \item \textbf{Sector and Subcategory:} Six targeted sectors (Defense, Education, Finance, Retail, Technology, Public Institutions) subdivided into coherent themes (e.g., tender announcements for Defense).
@@ -85,7 +85,7 @@ Raw email data is inherently unstructured. To optimize this data for Deep Learni
 
 Exploratory Data Analysis (EDA) on the consolidated dataset validates its structural consistency and suitability for training language models through three key dimensions:
 
-\textbf{Class Distribution and Balance:} As illustrated in Figure \ref{fig:dataset_dashboard}A, the dataset exhibits a near-perfect balance, containing 91,437 Phishing (52.7\%) and 81,957 Legitimate (47.3\%) emails. This balance is critical for preventing majority class bias, a common issue in cybersecurity datasets where benign traffic vastly outnumbers malicious traffic. This ensures that performance metrics, particularly F1-Score and Recall, reliably indicate true detection capability.
+\textbf{Class Distribution and Balance:} As illustrated in Figure \ref{fig:dataset_dashboard}A, the dataset exhibits a strong class balance, containing 91,437 Phishing (52.7\%) and 81,957 Legitimate (47.3\%) emails. This balance is critical for preventing majority class bias, a common issue in cybersecurity datasets where benign traffic significantly outnumbers malicious traffic. This ensures that performance metrics, particularly F1-Score and Recall, reliably indicate true detection capability.
 
 \textbf{Linguistic Diversity:} As shown in Figure \ref{fig:dataset_dashboard}B, approximately 16.5\% (28,743 samples) of the data consists of Turkish emails. In the context of global phishing datasets, where non-English representation is often negligible, this ratio represents a significant contribution, supporting the goal of creating a multilingual detection engine capable of processing Turkish morphology.
 
@@ -94,7 +94,7 @@ Exploratory Data Analysis (EDA) on the consolidated dataset validates its struct
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/dataset_dashboard.png}
-    \caption[Comprehensive Dataset Dashboard]{Comprehensive Dataset Dashboard: (A) Global class distribution demonstrating near-perfect target balance. (B) Top 5 languages, highlighting the substantial Turkish (TR) subset. (C) Distribution of synthetic phishing samples across Cialdini's principles of persuasion. (D) Distribution of synthetic legitimate samples across diverse corporate sectors.}
+    \caption[Comprehensive Dataset Dashboard]{Comprehensive Dataset Dashboard: (A) Global class distribution demonstrating target balance. (B) Top 5 languages, highlighting the substantial Turkish (TR) subset. (C) Distribution of synthetic phishing samples across Cialdini's principles of persuasion. (D) Distribution of synthetic legitimate samples across diverse corporate sectors.}
     \label{fig:dataset_dashboard}
 \end{figure}
 
@@ -127,7 +127,7 @@ A central objective of this research is measuring robustness within the low-reso
     \item \textbf{Turkish-Only Test Set (Robustness Benchmark):} Directly filtered from the General Test Set, this specialized subset contains precisely 2,869 samples exclusively in Turkish (1,565 Phishing / 1,304 Legitimate). This sub-evaluation measures the model's resistance to low-resource decay, the drop in performance often seen when transitioning from high-resource (English) to lower-resource contexts.
 \end{itemize}
 
-This multi-tiered stratification guarantees that foundational benchmarks reflect overall generalization capabilities while enabling a zero-leakage evaluation protocol localized entirely on the Turkish target domain.
+This multi-tiered stratification guarantees that foundational benchmarks reflect overall generalization capabilities while enabling a zero-leakage evaluation protocol focused specifically on the Turkish target domain.
 
 \section{Model Architectures and Selection Criteria}
 To evaluate the efficacy of Small Language Models ($\le$ 3B parameters) in resource-constrained environments, two distinct architectural paradigms were compared: the reasoning abilities of decoder-only/hybrid models versus the efficiency of encoder-only models. In total, 25 different models were benchmarked.
@@ -177,7 +177,7 @@ These measurements are critical for determining whether the theoretical accuracy
 To ensure strict reproducibility and isolate the architectural capabilities of the models from environmental variations, a standardized training framework was defined for both paradigms.
 
 \subsection{Hardware Constraints and Computational Environment}
-A core research question of this thesis is the feasibility of deploying advanced phishing detection models in consumer-grade, low-resource environments. Consequently, all experiments, fine-tuning, and inference operations were strictly restricted to a single NVIDIA RTX 4090 Mobile GPU (16GB VRAM). 
+A core research question of this thesis is the feasibility of deploying advanced phishing detection models in consumer-grade, low-resource environments. Consequently, all experiments, fine-tuning, and inference operations were limited to a single NVIDIA RTX 4090 Mobile GPU (16GB VRAM). 
 
 This specific hardware limitation fundamentally drove the experimental methodology:
 \begin{itemize}
