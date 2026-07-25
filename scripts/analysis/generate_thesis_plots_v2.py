@@ -1,4 +1,3 @@
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -15,21 +14,21 @@ OUTPUT_DIR = 'thesis_plots_v2'
 if not os.path.exists(OUTPUT_DIR):
     os.makedirs(OUTPUT_DIR)
 
-# Data - Hardcoded Vesta stats from analysis to ensure consistency with text
-VESTA_PHISHING = {
+# Data - Hardcoded OLTA-TR stats from analysis to ensure consistency with text
+OLTA_TR_PHISHING = {
     'Scarcity': 1593, 'Consistency': 1592, 'Reciprocity': 1590,
     'Liking': 1582, 'Social Proof': 1576, 'Authority': 1575, 'Unity': 1574
 }
-VESTA_LEGIT = {
-    'Defense': 4427, 'Education': 3568, 'Finance': 3317,
-    'Public Sector': 2655, 'Technology': 2646, 'Retail': 1692
+OLTA_TR_LEGIT = {
+    'Education': 1444, 'Defense': 1374, 'Finance': 1329,
+    'Public Sector': 1180, 'Technology': 1178, 'Retail': 718
 }
 
 def plot_vesta_breakdown():
     # 1. Phishing Principles (Horizontal Bar)
     plt.figure(figsize=(10, 6))
-    principles = list(VESTA_PHISHING.keys())
-    counts = list(VESTA_PHISHING.values())
+    principles = list(OLTA_TR_PHISHING.keys())
+    counts = list(OLTA_TR_PHISHING.values())
     
     # Sort
     sorted_idx = np.argsort(counts)
@@ -38,22 +37,29 @@ def plot_vesta_breakdown():
     
     bars = plt.barh(principles, counts, color=sns.color_palette("Reds_d", n_colors=len(counts)))
     plt.xlabel('Number of Samples')
-    plt.title('Vesta Phishing Dataset: Distribution of Cialdini Principles', weight='bold')
+    plt.title('OLTA-TR Phishing Dataset: Distribution of Cialdini Principles', weight='bold')
     plt.grid(axis='x', linestyle='--', alpha=0.7)
     
     # Add counts
     for bar in bars:
         width = bar.get_width()
-        plt.text(width + 50, bar.get_y() + bar.get_height()/2, f'{int(width)}', 
-                 va='center', fontweight='bold', fontsize=10)
+        plt.text(width - 120, bar.get_y() + bar.get_height()/2, f'{int(width)}', 
+                 va='center', color='white', fontweight='bold', fontsize=10)
                  
     plt.savefig(f"{OUTPUT_DIR}/vesta_phishing_principles.png")
+    if not os.path.exists("figures"):
+        os.makedirs("figures")
+    plt.savefig("figures/vesta_phishing_principles.png")
+    
+    # Also save with the new name
+    plt.savefig(f"{OUTPUT_DIR}/olta_tr_phishing_principles.png")
+    plt.savefig("figures/olta_tr_phishing_principles.png")
     plt.close()
 
     # 2. Legit Sectors (Horizontal Bar)
     plt.figure(figsize=(10, 6))
-    sectors = list(VESTA_LEGIT.keys())
-    counts = list(VESTA_LEGIT.values())
+    sectors = list(OLTA_TR_LEGIT.keys())
+    counts = list(OLTA_TR_LEGIT.values())
     
     sorted_idx = np.argsort(counts)
     sectors = [sectors[i] for i in sorted_idx]
@@ -61,21 +67,29 @@ def plot_vesta_breakdown():
 
     bars = plt.barh(sectors, counts, color=sns.color_palette("Greens_d", n_colors=len(counts)))
     plt.xlabel('Number of Samples')
-    plt.title('Vesta Legitimate Dataset: Sectoral Distribution', weight='bold')
+    plt.title('OLTA-TR Legitimate Dataset: Sectoral Distribution', weight='bold')
     plt.grid(axis='x', linestyle='--', alpha=0.7)
     
     for bar in bars:
         width = bar.get_width()
-        plt.text(width + 100, bar.get_y() + bar.get_height()/2, f'{int(width)}', 
+        plt.text(width + 10, bar.get_y() + bar.get_height()/2, f'{int(width)}', 
                  va='center', fontweight='bold', fontsize=10)
 
     plt.savefig(f"{OUTPUT_DIR}/vesta_legit_sectors.png")
+    plt.savefig("figures/vesta_legit_sectors.png")
+    
+    # Also save with the new name
+    plt.savefig(f"{OUTPUT_DIR}/olta_tr_legit_sectors.png")
+    plt.savefig("figures/olta_tr_legit_sectors.png")
     plt.close()
 
 def plot_global_stats():
     print("Loading meajor_clean.csv...")
     try:
-        df = pd.read_csv('meajor_clean.csv', usecols=['label', 'source', 'language', 'body'])
+        csv_path = 'meajor_clean.csv'
+        if not os.path.exists(csv_path):
+            csv_path = 'datasets/final/meajor_clean.csv'
+        df = pd.read_csv(csv_path, usecols=['label', 'source', 'language', 'body'])
     except Exception as e:
         print(f"Error loading main dataset: {e}")
         return
@@ -95,6 +109,7 @@ def plot_global_stats():
     plt.title('Global Class Balance', weight='bold')
     plt.tight_layout()
     plt.savefig(f"{OUTPUT_DIR}/global_class_balance.png")
+    plt.savefig("figures/global_class_balance.png")
     plt.close()
 
     # 4. Text Length Distribution (KDE Plot)
@@ -112,13 +127,14 @@ def plot_global_stats():
     plt.legend(title='Class', labels=['Phishing', 'Legitimate'])
     plt.grid(True, alpha=0.3)
     plt.savefig(f"{OUTPUT_DIR}/body_length_kde.png")
+    plt.savefig("figures/body_length_kde.png")
     plt.close()
 
     # 5. Source Contribution (High Level)
     # Group sources into categories for cleaner plot
     def simplify_source(s):
         s = str(s).lower()
-        if 'vesta' in s: return 'Vesta (Novel)'
+        if 'vesta' in s or 'olta' in s: return 'OLTA-TR (Novel)'
         if 'trec' in s: return 'TREC (Academic)'
         if 'nazario' in s: return 'Nazario (Phishing)'
         if 'nigerian' in s: return 'Nigerian Fraud'
@@ -133,9 +149,10 @@ def plot_global_stats():
     plt.xlabel('Number of Emails')
     plt.grid(axis='x', alpha=0.3)
     plt.savefig(f"{OUTPUT_DIR}/source_contribution.png")
+    plt.savefig("figures/source_contribution.png")
     plt.close()
 
 if __name__ == "__main__":
     plot_vesta_breakdown()
     plot_global_stats()
-    print(f"Plots saved to {OUTPUT_DIR}/")
+    print(f"Plots saved to {OUTPUT_DIR}/ and figures/")

@@ -1,4 +1,3 @@
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -15,20 +14,23 @@ OUTPUT_DIR = 'thesis_plots_v2'
 if not os.path.exists(OUTPUT_DIR):
     os.makedirs(OUTPUT_DIR)
 
-# Hardcoded Vesta stats
-VESTA_PHISHING = {
+# Hardcoded OLTA-TR stats
+OLTA_TR_PHISHING = {
     'Scarcity': 1593, 'Consistency': 1592, 'Reciprocity': 1590,
     'Liking': 1582, 'Social Proof': 1576, 'Authority': 1575, 'Unity': 1574
 }
-VESTA_LEGIT = {
-    'Defense': 4427, 'Education': 3568, 'Finance': 3317,
-    'Public Sector': 2655, 'Technology': 2646, 'Retail': 1692
+OLTA_TR_LEGIT = {
+    'Education': 1444, 'Defense': 1374, 'Finance': 1329,
+    'Public Sector': 1180, 'Technology': 1178, 'Retail': 718
 }
 
 def generate_dashboard():
     print("Loading meajor_clean.csv...")
     try:
-        df = pd.read_csv('meajor_clean.csv', usecols=['label', 'language'])
+        csv_path = 'meajor_clean.csv'
+        if not os.path.exists(csv_path):
+            csv_path = 'datasets/final/meajor_clean.csv'
+        df = pd.read_csv(csv_path, usecols=['label', 'language'])
     except Exception as e:
         print(f"Error loading main dataset: {e}")
         return
@@ -50,7 +52,8 @@ def generate_dashboard():
 
     # 2. Language Distribution (Top Right)
     ax2 = axes[0, 1]
-    # Simplify languages: EN, TR, Others
+    # Normalize language: merge 'en;en' into 'en'
+    df['language'] = df['language'].replace('en;en', 'en')
     lang_counts = df['language'].value_counts().head(5)
     # Highlight TR
     clrs = ['grey' if (x != 'tr') else 'red' for x in lang_counts.index]
@@ -64,16 +67,16 @@ def generate_dashboard():
     for i, v in enumerate(lang_counts.values):
          ax2.text(i, v + 500, f"{v:,}", ha='center', fontsize=9)
 
-    # 3. Vesta Phishing Principles (Bottom Left)
+    # 3. OLTA-TR Phishing Principles (Bottom Left)
     ax3 = axes[1, 0]
-    principles = list(VESTA_PHISHING.keys())
-    counts = list(VESTA_PHISHING.values())
+    principles = list(OLTA_TR_PHISHING.keys())
+    counts = list(OLTA_TR_PHISHING.values())
     sorted_idx = np.argsort(counts)
     principles = [principles[i] for i in sorted_idx]
     counts = [counts[i] for i in sorted_idx]
     
     bars = ax3.barh(principles, counts, color=sns.color_palette("Reds_d", n_colors=len(counts)))
-    ax3.set_title('(C) Vesta Synthetic Phishing Tactics (Cialdini)', fontweight='bold')
+    ax3.set_title('(C) OLTA-TR Synthetic Phishing Tactics (Cialdini)', fontweight='bold')
     ax3.set_xlabel('Count')
     ax3.grid(axis='x', linestyle='--', alpha=0.7)
     # Add labels
@@ -82,28 +85,36 @@ def generate_dashboard():
         ax3.text(width - 200, bar.get_y() + bar.get_height()/2, f'{int(width)}', 
                  va='center', color='white', fontweight='bold', fontsize=9)
 
-    # 4. Vesta Legit Sectors (Bottom Right)
+    # 4. OLTA-TR Legit Sectors (Bottom Right)
     ax4 = axes[1, 1]
-    sectors = list(VESTA_LEGIT.keys())
-    counts = list(VESTA_LEGIT.values())
+    sectors = list(OLTA_TR_LEGIT.keys())
+    counts = list(OLTA_TR_LEGIT.values())
     sorted_idx = np.argsort(counts)
     sectors = [sectors[i] for i in sorted_idx]
     counts = [counts[i] for i in sorted_idx]
 
     bars = ax4.barh(sectors, counts, color=sns.color_palette("Greens_d", n_colors=len(counts)))
-    ax4.set_title('(D) Vesta Legitimate Sectors', fontweight='bold')
+    ax4.set_title('(D) OLTA-TR Legitimate Sectors', fontweight='bold')
     ax4.set_xlabel('Count')
     ax4.grid(axis='x', linestyle='--', alpha=0.7)
     
     for bar in bars:
         width = bar.get_width()
-        ax4.text(width + 50, bar.get_y() + bar.get_height()/2, f'{int(width)}', 
+        ax4.text(width + 20, bar.get_y() + bar.get_height()/2, f'{int(width)}', 
                  va='center', fontweight='bold', fontsize=9)
 
     plt.tight_layout(rect=[0, 0.03, 1, 0.95]) # Adjust for suptitle
+    
     save_path = f"{OUTPUT_DIR}/dataset_dashboard.png"
     plt.savefig(save_path)
     print(f"Dashboard saved to {save_path}")
+    
+    # Also save directly to figures/dataset_dashboard.png for LaTeX reference
+    figures_save_path = "figures/dataset_dashboard.png"
+    if not os.path.exists("figures"):
+        os.makedirs("figures")
+    plt.savefig(figures_save_path)
+    print(f"Dashboard also saved to {figures_save_path}")
 
 if __name__ == "__main__":
     generate_dashboard()
