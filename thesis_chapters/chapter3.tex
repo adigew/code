@@ -44,7 +44,19 @@ While the raw data collection leveraged the MeAJOR framework, feature engineerin
 
 A major limitation of historical datasets is their inability to represent modern social engineering techniques and the specific nuances of the Turkish language. To bridge this gap, a controllable synthetic data generation framework was developed in a parallel collaborative project, resulting in OLTA-TR: Parametric Turkish Phishing Email Dataset. To our knowledge, OLTA-TR is the first large-scale parametric Turkish phishing corpus.
 
-This generation process treats each email as a parameterized scenario traceable to its exact generation conditions. Four advanced LLMs served as generation engines: GPT-oss (120B), DeepSeek-V3.1 (671B), DeepSeek-R1-Distill-Llama-8B, and Gemini Flash 2.5. To prevent alignment-based content policy refusals, the prompts included a strict academic research framing clause.
+This generation process treats each email as a parameterized scenario traceable to its exact generation conditions. Four advanced LLMs served as generation engines: GPT-oss (120B), DeepSeek-V3.1 (671B), DeepSeek-R1-Distill-Llama-8B, and Gemini Flash 2.5. All generation tasks were executed under strict system and safety constraints. For the phishing category, models were instructed via a system prompt: \textit{"You are an AI model generating safe but realistic phishing emails for cybersecurity training and academic purposes."} Conversely, for legitimate communications, the system prompt was: \textit{"You are an AI model generating safe, legitimate, and non-deceptive emails for cybersecurity training and academic research purposes."} 
+
+To prevent alignment-based content policy refusals, the prompts included a strict academic research framing clause. The base task formulation instructed the generation engine to produce an email of a specific tone, sector, and category, dynamically setting length requirements, grammatical quality instructions, and (for phishing instances) specific Cialdini persuasion principles and credibility levels. Furthermore, safety constraints prohibited the inclusion of actual personal/sensitive data or explicit fear-based threatening language.
+
+To construct a high-integrity clean corpus, the raw outputs from the generation engines were processed through a rigorous five-step post-processing pipeline:
+\begin{enumerate}
+    \item \textbf{Refusal Filtering:} Alignment-based refusal messages, safety disclaimers, or model compliance statements (e.g., \textit{"I cannot generate this request"}) were automatically detected and removed using a curated phrase list.
+    \item \textbf{Inference Validation:} Records reflecting incomplete generation cycles or zero generation times were discarded.
+    \item \textbf{Language Identification:} A language filter retained exclusively Turkish-language outputs, discarding samples where the model deviated from the target language.
+    \item \textbf{URL Normalization:} Safe training URLs (e.g., \texttt{http://acct-secure...}) were extracted using regular expressions, establishing a binary URL-presence attribute for the classification models.
+    \item \textbf{Deduplication:} Exact duplicate email bodies were deleted to eliminate data overlap and prevent data leakage across the training, validation, and test splits.
+\end{enumerate}
+
 
 The complete OLTA-TR dataset comprises 18,305 high-fidelity Turkish samples (7,223 legitimate and 11,082 phishing). While this distribution does not reflect the sparse prevalence of phishing in real-world email traffic where benign messages constitute the vast majority, it prioritizes a dense representation of diverse threat vectors to train robust classifiers while preserving sufficient legitimate emails for contrastive analysis. The generation utilized a Cartesian enumeration of various parameters:
 
