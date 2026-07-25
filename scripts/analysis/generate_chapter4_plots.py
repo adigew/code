@@ -43,7 +43,7 @@ if df.empty:
     exit()
 
 sns.set_theme(style="whitegrid")
-os.makedirs("../../thesis_assets/results", exist_ok=True)
+os.makedirs("../../figures", exist_ok=True)
 
 # 1. Latency vs F1-Score Scatter Plot
 plt.figure(figsize=(10,6))
@@ -53,7 +53,7 @@ plt.title("SOC Economics: Inference Latency vs F1-Score", fontsize=16, fontweigh
 plt.xlabel("Total Inference Time (Seconds)", fontsize=13)
 plt.ylabel("F1-Score", fontsize=13)
 plt.tight_layout()
-plt.savefig("../../thesis_assets/results/latency_vs_f1.png", dpi=300)
+plt.savefig("../../figures/latency_vs_f1.png", dpi=300)
 plt.close()
 
 # 2. Format Errors Chart
@@ -66,7 +66,7 @@ plt.title("API Integration Fragility: Format Error Persistence (Generative Model
 plt.xlabel("Total Formatting Errors (Out of 17,340 samples)", fontsize=13)
 plt.ylabel("Generative Architecture", fontsize=13)
 plt.tight_layout()
-plt.savefig("../../thesis_assets/results/format_errors.png", dpi=300)
+plt.savefig("../../figures/format_errors.png", dpi=300)
 plt.close()
 
 # 3. Model VRAM Requirements Bar Chart
@@ -78,7 +78,7 @@ plt.title("Hardware Economics: Peak VRAM Allocation (Top Models)", fontsize=16, 
 plt.xlabel("Max VRAM Allocated (GB)", fontsize=13)
 plt.ylabel("Architecture", fontsize=13)
 plt.tight_layout()
-plt.savefig("../../thesis_assets/results/vram_distribution.png", dpi=300)
+plt.savefig("../../figures/vram_distribution.png", dpi=300)
 plt.close()
 
-print("Plots successfully rendered into thesis_assets/results!")
+print("Plots successfully rendered into figures!")

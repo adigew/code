@@ -10,7 +10,7 @@ plt.rcParams['font.family'] = 'sans-serif' # Or 'serif' for LaTeX look
 plt.rcParams['figure.dpi'] = 300
 plt.rcParams['savefig.bbox'] = 'tight'
 
-OUTPUT_DIR = 'thesis_plots_v2'
+OUTPUT_DIR = 'figures'
 if not os.path.exists(OUTPUT_DIR):
     os.makedirs(OUTPUT_DIR)
 
@@ -47,13 +47,9 @@ def plot_vesta_breakdown():
                  va='center', color='white', fontweight='bold', fontsize=10)
                  
     plt.savefig(f"{OUTPUT_DIR}/vesta_phishing_principles.png")
-    if not os.path.exists("figures"):
-        os.makedirs("figures")
-    plt.savefig("figures/vesta_phishing_principles.png")
     
     # Also save with the new name
     plt.savefig(f"{OUTPUT_DIR}/olta_tr_phishing_principles.png")
-    plt.savefig("figures/olta_tr_phishing_principles.png")
     plt.close()
 
     # 2. Legit Sectors (Horizontal Bar)
@@ -76,11 +72,9 @@ def plot_vesta_breakdown():
                  va='center', fontweight='bold', fontsize=10)
 
     plt.savefig(f"{OUTPUT_DIR}/vesta_legit_sectors.png")
-    plt.savefig("figures/vesta_legit_sectors.png")
     
     # Also save with the new name
     plt.savefig(f"{OUTPUT_DIR}/olta_tr_legit_sectors.png")
-    plt.savefig("figures/olta_tr_legit_sectors.png")
     plt.close()
 
 def plot_global_stats():
@@ -109,7 +103,6 @@ def plot_global_stats():
     plt.title('Global Class Balance', weight='bold')
     plt.tight_layout()
     plt.savefig(f"{OUTPUT_DIR}/global_class_balance.png")
-    plt.savefig("figures/global_class_balance.png")
     plt.close()
 
     # 4. Text Length Distribution (KDE Plot)
@@ -127,7 +120,6 @@ def plot_global_stats():
     plt.legend(title='Class', labels=['Phishing', 'Legitimate'])
     plt.grid(True, alpha=0.3)
     plt.savefig(f"{OUTPUT_DIR}/body_length_kde.png")
-    plt.savefig("figures/body_length_kde.png")
     plt.close()
 
     # 5. Source Contribution (High Level)
@@ -149,10 +141,9 @@ def plot_global_stats():
     plt.xlabel('Number of Emails')
     plt.grid(axis='x', alpha=0.3)
     plt.savefig(f"{OUTPUT_DIR}/source_contribution.png")
-    plt.savefig("figures/source_contribution.png")
     plt.close()
 
 if __name__ == "__main__":
     plot_vesta_breakdown()
     plot_global_stats()
-    print(f"Plots saved to {OUTPUT_DIR}/ and figures/")
+    print(f"Plots saved to {OUTPUT_DIR}/")

@@ -10,7 +10,7 @@ plt.rcParams['font.family'] = 'sans-serif'
 plt.rcParams['figure.dpi'] = 300
 plt.rcParams['savefig.bbox'] = 'tight'
 
-OUTPUT_DIR = 'thesis_plots_v2'
+OUTPUT_DIR = 'figures'
 if not os.path.exists(OUTPUT_DIR):
     os.makedirs(OUTPUT_DIR)
 
@@ -108,13 +108,6 @@ def generate_dashboard():
     save_path = f"{OUTPUT_DIR}/dataset_dashboard.png"
     plt.savefig(save_path)
     print(f"Dashboard saved to {save_path}")
-    
-    # Also save directly to figures/dataset_dashboard.png for LaTeX reference
-    figures_save_path = "figures/dataset_dashboard.png"
-    if not os.path.exists("figures"):
-        os.makedirs("figures")
-    plt.savefig(figures_save_path)
-    print(f"Dashboard also saved to {figures_save_path}")
 
 if __name__ == "__main__":
     generate_dashboard()

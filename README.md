@@ -19,7 +19,7 @@ The project has been organized into a modular structure for clarity and reproduc
 │   └── inference/      # Prediction and web application logic
 │
 ├── reports/            # Training logs, evaluation metrics, and text reports
-├── thesis_assets/      # High-quality plots and images for the thesis document
+├── figures/            # High-quality plots and images for the thesis document
 └── models_v3/          # Saved model checkpoints (ignored by git)
 ```
 
@@ -82,7 +82,7 @@ To generate the thesis plots (Dashboard, KDE Analysis, etc.):
 python scripts/analysis/generate_thesis_dashboard.py
 ```
 
-The output images will be saved in `thesis_assets/` or `thesis_plots_v2/`.
+The output images will be saved in `figures/`.
 
 #### Interactive Web App
 To run the detection interface:
