@@ -43,16 +43,16 @@ Tables \ref{tab:decoder_base}, \ref{tab:decoder_ft}, and \ref{tab:encoder_all} s
 
 A key point from the speed metrics is the performance gap between generative decoder models and encoder-only classifiers (see Figure \ref{fig:latency_f1}). While decoder models took thousands of seconds to process the test sets, equivalent encoder models finished the same work in under three hundred seconds. This difference in speed, along with the encoders' lack of formatting errors, supports the finding that generative chat models are often not suitable for real-time offline security.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/latency_vs_f1.png}
+    \includegraphics[width=0.85\textwidth]{figures/latency_vs_f1.png}
     \caption[Inference Economics: Latency vs. F1-Score]{Inference Economics: Empirical visualization of Inference Latency against F1-Score on the Mixed Dataset. The severe clustering of encoder architectures in the high-accuracy/low-latency optimal zone highlights their native efficiency for real-time security compared to the temporal drag of autoregressive decoders.}
     \label{fig:latency_f1}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/vram_vs_latency_zone.png}
+    \includegraphics[width=0.85\textwidth]{figures/vram_vs_latency_zone.png}
     \caption[Hardware Efficiency: Deployment Threshold Zoning]{Hardware Efficiency: Deployment Threshold Zoning. This topological scatter plot highlights a boundary for real-time edge security. The shaded quadrant defines the operational limits for resource-constrained edge nodes (Sub-1.6GB VRAM, Sub-600s latency). Within this deployment zone, encoder architectures are natively bounded, whereas decoders demonstrate temporal drag across the inference scale.}
     \label{fig:vram_vs_latency}
 \end{figure}
@@ -393,9 +393,9 @@ A necessary methodological adjustment was engineered when extracting decoder-bas
 
 \subsection{mmBERT Visual Attention: The Intuition Layer}
 The encoder-only architectures (mmBERT) provide an intuition layer through bidirectional self-attention heatmaps. Figure \ref{fig:xai_academic} illustrates how the model processes a legitimate academic communication. 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_1.png}
+    \includegraphics[width=0.68\textwidth]{figures/phishing_interpretability_final_1.png}
     \caption[Dual-Layer Interpretability (Safe Case)]{Dual-Layer Interpretability (Safe Case): mmBERT exhibits high focus on academic salutations (Sayın Prof. Dr.) and the legitimate training subdomain, while the decoder rationale provides a logical grounding in Turkish, accompanied by an English structural translation.}
     \label{fig:xai_academic}
 \end{figure}
@@ -404,9 +404,9 @@ The heatmap reveals that the model successfully ignores generic filler words and
 
 \subsection{Llama-3.2 Causality Rationale: The Reasoning Layer}
 Unlike encoders, the decoder-only Llama-3.2-1B model offers a reasoning layer (Nedensellik). This causality rationale verbalizes the model's decision process. For detailed academic transparency, the natively generated Turkish rationales are structurally accompanied by English translations within the visual frames. Figure \ref{fig:xai_phish} demonstrates this on a high-urgency phishing sample.
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_3.png}
+    \includegraphics[width=0.68\textwidth]{figures/phishing_interpretability_final_3.png}
     \caption[Adversarial Analysis (Phishing): Rationale Verification]{Adversarial Analysis (Phishing): The model isolates the sahte aciliyet (fake urgency) and rastgele karakterli (random character) link as the primary risk factors in the bilingual rationale.}
     \label{fig:xai_phish}
 \end{figure}
@@ -415,9 +415,9 @@ The verbal rationale identifies the \textit{Sahte aciliyet} (fake urgency) and t
 
 \subsection{Self-Analytical Discovery: Contextual Sensitivity}
 A critical qualitative finding derived from this interpretability layer is the Link Sensitivity Bias. Despite achieving 100\% F1-Score on standard benchmarks, the LoRA-adapted models exhibit an adversarial vulnerability: they frequently misclassify legitimate messages as phishing if they contain structural links (False Positives).
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{figures/phishing_interpretability_final_5.png}
+    \includegraphics[width=0.68\textwidth]{figures/phishing_interpretability_final_5.png}
     \caption[Model Bias Analysis: Link Sensitivity Detection]{Model Bias Analysis: Evidence of link sensitivity bias. The model flags a transaction confirmation as phishing primarily due to the presence of an internal link, highlighting a priority for future work in context-aware link verification.}
     \label{fig:xai_bias}
 \end{figure}
