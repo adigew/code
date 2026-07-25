@@ -115,8 +115,8 @@ To ensure experimental reliability and prevent data leakage, the consolidated da
 The dataset was divided into three distinct sets using an 80-10-10 split ratio:
 \begin{itemize}
     \item \textbf{Training Set (80\%):} The primary corpus utilized for model fine-tuning and weight updating, comprising 138,715 samples (73,149 Phishing / 65,566 Legitimate). This set includes exactly 22,992 Turkish instances to embed multilingual characteristics during training.
-    \item \textbf{Validation Set (10\%):} A hold-out slice used for early stopping mechanisms, hyperparameter tuning, and monitoring generalization over epochs. It contains 17,339 samples, with 2,882 Turkish texts.
-    \item \textbf{General Test Set (Mixed - 10\%):} A rigorously isolated subset evaluated exclusively for final performance charting reported in Chapter 4. It comprises 17,340 samples, accounting for 2,869 Turkish inputs among the predominant English data.
+    \item \textbf{Validation Set (10\%):} A hold-out slice used for early stopping mechanisms, hyperparameter tuning, and monitoring generalization over epochs. It comprises 17,339 samples (9,144 Phishing / 8,195 Legitimate), which includes 2,882 Turkish texts.
+    \item \textbf{General Test Set (Mixed - 10\%):} A rigorously isolated subset evaluated exclusively for final performance charting reported in Chapter 4. It comprises 17,340 samples (9,144 Phishing / 8,196 Legitimate), accounting for 2,869 Turkish inputs among the predominant English data.
 \end{itemize}
 
 \subsection{Isolation of the Low-Resource Test Set}
@@ -124,7 +124,7 @@ A central objective of this research is measuring robustness within the low-reso
 
 \begin{itemize}
     \item \textbf{Mixed Test Set (General Benchmark):} Evaluates global performance across the entire 17,340 samples, representing a realistic, multilingual real-world traffic stream.
-    \item \textbf{Turkish-Only Test Set (Robustness Benchmark):} Directly filtered from the General Test Set, this specialized subset contains precisely 2,869 samples exclusively in Turkish. This sub-evaluation measures the model's resistance to low-resource decay, the drop in performance often seen when transitioning from high-resource (English) to lower-resource contexts.
+    \item \textbf{Turkish-Only Test Set (Robustness Benchmark):} Directly filtered from the General Test Set, this specialized subset contains precisely 2,869 samples exclusively in Turkish (1,565 Phishing / 1,304 Legitimate). This sub-evaluation measures the model's resistance to low-resource decay, the drop in performance often seen when transitioning from high-resource (English) to lower-resource contexts.
 \end{itemize}
 
 This multi-tiered stratification guarantees that foundational benchmarks reflect overall generalization capabilities while enabling a zero-leakage evaluation protocol localized entirely on the Turkish target domain.
