@@ -152,9 +152,9 @@ For this comparison, 11 high-efficiency encoder models (ranging from 68M to 400M
 Because these models maintain extremely small memory footprints compared to generative LLMs, computational compromises such as 4-bit quantization or LoRA were unnecessary. Instead, a full fine-tuning methodology utilizing a standard sequence classification head was applied, mapping email context directly into binary logit probabilities.
 
 \section{Evaluation Metrics and Software Specifications}
-The evaluation phase isolated performance across the Mixed Language and Turkish-Only test sets. Precision, Recall, and Accuracy scores were tracked; however, the primary measure of success in this research is the Macro F1-Score. This metric ensures equal prioritization of False Positives (incorrectly flagging safe emails) and False Negatives (missing malicious emails).
+The evaluation phase isolated performance across the Mixed Language and Turkish-Only test sets. While standard classification metrics (Accuracy, Precision, Recall, and F1-Score) were tracked, the primary classification performance metric used in this thesis is the Macro $F_1$-Score, as defined mathematically in Section \ref{subsec:eval_metrics}. 
 
-In line with the thesis objective of modeling low-resource environments, two primary system metrics were recorded:
+In addition to classification performance, and in line with the thesis objective of modeling local, resource-constrained environments, two primary system-level metrics were recorded:
 \begin{itemize}
     \item \textbf{Inference Speed (Seconds):} Total time required to process the test data.
     \item \textbf{Memory Utilization (GB):} The peak Virtual RAM (VRAM) allocated during testing.

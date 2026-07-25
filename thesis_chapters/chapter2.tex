@@ -65,21 +65,36 @@ In transformer architectures, self-attention serves as a primary mechanism for f
 These heatmaps act as a proxy for diagnosing social engineering; for instance, a model analyzing a phishing email may assign high attention scores to keywords indicating urgency (e.g., \textit{acil}) or authority (e.g., \textit{Yönetim Kurulu}). Identifying these clusters mimics a human expert's intuition, where specific linguistic cues immediately signal a threat. However, because heatmaps indicate \textit{where} a model looks but not \textit{why} it made a specific decision, they form only the first layer of a comprehensive interpretability framework.
 
 \subsection{Evaluation Metrics for Phishing Detection}
-To objectively evaluate the 25 language models in this research, we use standardized statistical performance metrics. In binary classification, where the target label is either Phishing ($Positive$) or Legitimate ($Negative$), these measures are derived from the confusion matrix components: True Positives (TP), True Negatives (TN), False Positives (FP), and False Negatives (FN).
+\label{subsec:eval_metrics}
+To objectively evaluate the 25 language models in this research, we use standardized performance metrics. In binary classification, where the target label is either Phishing (Positive, 1) or Legitimate (Negative, 0), these measures are derived from the confusion matrix components: True Positives ($\mathit{TP}$), True Negatives ($\mathit{TN}$), False Positives ($\mathit{FP}$), and False Negatives ($\mathit{FN}$). The fundamental metrics are defined as follows:
 
 \begin{itemize}
-    \item \textbf{Accuracy:} The overall ratio of correct predictions to total instances.
-    \[ Accuracy = \frac{TP + TN}{TP + TN + FP + FN} \]
+    \item \textbf{Accuracy:} The overall ratio of correct predictions to total instances:
+    \begin{equation}
+    \text{Accuracy} = \frac{\mathit{TP} + \mathit{TN}}{\mathit{TP} + \mathit{TN} + \mathit{FP} + \mathit{FN}}
+    \end{equation}
     
-    \item \textbf{Precision:} The proportion of correctly identified phishing emails among all emails classified as phishing. This metric is critical for minimizing false alarms that disrupt legitimate communication.
-    \[ Precision = \frac{TP}{TP + FP} \]
+    \item \textbf{Precision:} The proportion of correctly identified positive instances among all instances predicted as positive:
+    \begin{equation}
+    \text{Precision} = \frac{\mathit{TP}}{\mathit{TP} + \mathit{FP}}
+    \end{equation}
     
-    \item \textbf{Recall (Sensitivity):} The proportion of actual phishing emails correctly identified by the model. High recall is paramount for security as it ensures that fewer malicious payloads reach the user.
-    \[ Recall = \frac{TP}{TP + FN} \]
+    \item \textbf{Recall:} The proportion of actual positive instances correctly identified by the model:
+    \begin{equation}
+    \text{Recall} = \frac{\mathit{TP}}{\mathit{TP} + \mathit{FN}}
+    \end{equation}
     
-    \item \textbf{F1-Score:} The harmonic mean of precision and recall. This is the primary metric utilized in this thesis, providing a balanced assessment in environments where both false positives and false negatives carry significant operational costs.
-    \[ F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall} \]
+    \item \textbf{F1-Score:} The harmonic mean of precision and recall:
+    \begin{equation}
+    F_1 = 2 \times \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+    \end{equation}
 \end{itemize}
+
+While a standard binary $F_1$-score evaluates performance solely on the positive class (phishing), cybersecurity systems must perform reliably on both malicious and benign traffic. To prevent majority class bias and ensure equal prioritization of both classes, this thesis utilizes the Macro $F_1$-Score. The Macro $F_1$-Score computes the $F_1$-score for each class independently (by treating each class in turn as the positive class) and takes their unweighted arithmetic mean:
+\begin{equation}
+\text{Macro } F_1 = \frac{F_1^{\text{phishing}} + F_1^{\text{legitimate}}}{2}
+\end{equation}
+By computing the unweighted average, the Macro $F_1$-Score treats both classes as equally important, ensuring that false positives (legitimate emails flagged as phishing) and false negatives (phishing emails missed by the system) are penalized equally regardless of their relative frequency in the dataset.
 
 
 

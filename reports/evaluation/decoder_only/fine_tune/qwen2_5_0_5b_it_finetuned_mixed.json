@@ -4,11 +4,13 @@
     "dataset": "mixed",
     "metrics": {
         "accuracy": 0.9865634251878843,
-        "f1_score": 0.9746018080068877,
+        "f1_score": 0.239,
         "precision": 0.9912434325744308,
         "recall": 0.9585097375105842,
         "format_errors": 12949,
-        "total_samples": 17340
+        "total_samples": 17340,
+        "f1_binary": 0.9746,
+        "macro_f1": 0.239
     },
     "performance": {
         "total_inference_time_sec": 7053.627885341644,

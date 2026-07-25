@@ -4,11 +4,13 @@
     "dataset": "turkish",
     "metrics": {
         "accuracy": 0.983927323549965,
-        "f1_score": 0.9851421188630491,
+        "f1_score": 0.9814,
         "precision": 0.9941329856584094,
         "recall": 0.9763124199743918,
         "format_errors": 7,
-        "total_samples": 2869
+        "total_samples": 2869,
+        "f1_binary": 0.9851,
+        "macro_f1": 0.9814
     },
     "performance": {
         "total_inference_time_sec": 723.7122569084167,

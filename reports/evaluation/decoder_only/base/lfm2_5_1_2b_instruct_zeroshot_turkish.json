@@ -4,8 +4,10 @@
     "quantization_4bit": true,
     "metrics": {
         "accuracy": 0.4548635409377187,
-        "f1_score": 0.033498759305210915,
-        "format_errors": 11
+        "f1_score": 0.326,
+        "format_errors": 11,
+        "f1_binary": 0.0335,
+        "macro_f1": 0.326
     },
     "performance": {
         "total_inference_time_sec": 166.6765260696411,

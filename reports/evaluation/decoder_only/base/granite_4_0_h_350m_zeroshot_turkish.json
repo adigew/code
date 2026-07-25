@@ -6,9 +6,11 @@
         "accuracy": 0.45540398740818466,
         "precision": 1.0,
         "recall": 0.0025624599615631004,
-        "f1_score": 0.005111821086261981,
+        "f1_score": 0.3143,
         "format_errors": 10,
-        "total_samples": 2869
+        "total_samples": 2869,
+        "f1_binary": 0.0051,
+        "macro_f1": 0.3143
     },
     "performance": {
         "total_inference_time_sec": 1714.5946216583252,
