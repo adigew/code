@@ -1,0 +1,59 @@
+Slide 1: Title & Defense Details
+---------------------------------
+"Good morning, and thank you for joining my thesis defense today. I'm Nesil Bor. My thesis is titled 'Generative Language Models versus Encoder-Based Language Models for Multilingual Phishing Email Detection,' and I've been supervised by Assistant Professor Aybar Can Acar. In this work, we wanted to look at how different types of language models—both generative and encoder-based—compare when we try to deploy them locally for phishing detection."
+
+Slide 2: Problem Statement & Motivation
+---------------------------------------
+"To start, let's look at why this matters. First, almost all current phishing detection datasets are in English. This leaves other languages, like Turkish, highly vulnerable to targeted attacks. Second, if you're running email security for an organization, you can't just send all private emails to an external cloud API. You need to run these models locally, on your own hardware, which means we have strict VRAM limits. Finally, attackers have moved past simple bad links; they now write highly persuasive emails. So, we need models that can actually read the email body and understand the intent. That's why we are comparing small generative models with lightweight encoder classifiers to see which one works best in practice."
+
+Slide 3: Research Questions & Objectives
+-----------------------------------------
+"Based on these problems, we set out to answer four main questions. First, can we run these models on normal, consumer-grade hardware under 16 gigabytes of VRAM? Second, how does the conversational training of generative models affect their reliability in automated gateways? Third, does it make more sense to train a model just on Turkish, or do multilingual models generalize better? And fourth, how can we make these deep learning models less of a black box so security analysts can actually trust their decisions?"
+
+Slide 4: Dataset Design: Benchmarks & OLTA-TR
+---------------------------------------------
+"To answer these questions, we built our dataset on two main sources. First, we put together a large benchmark dataset called MeAJOR, combining clean emails and classic phishing datasets. We deliberately excluded old corporate datasets like Enron to keep it modern and unbiased, giving us around 173,000 samples. Second, to solve the lack of Turkish phishing data, we created the OLTA-TR dataset. We generated over 18,000 Turkish emails using models like DeepSeek and Gemini, structuring them around Cialdini's principles of persuasion—like urgency and authority. We then ran a strict cleanup pipeline to filter out bad formatting and duplicates."
+
+Slide 5: Preprocessing & Truncation Strategy
+---------------------------------------------
+"Before training, we did some key preprocessing. We stripped out easily spoofed technical headers, forcing the models to look only at the text. If an email had no subject, we replaced it with a special placeholder. Crucially, because some emails were huge—up to 1.6 million characters—and would crash the GPU, we developed the Head-and-Tail truncation method. We keep the first 15,000 and the last 15,000 characters and cut the middle. This keeps the prompt under 30,000 characters, which easily fits in VRAM, while keeping the introduction and the sign-off where attackers usually put their pitch."
+
+Slide 6: Methodology: Model Selection (25 Models)
+--------------------------------------------------
+"We tested a total of 25 different models to get a complete picture. On the generative side, we selected 14 models, ranging from Qwen and Gemma to Llama and Phi. We also included newer State Space Models like Falcon-H1 and Liquid Models to see if their linear complexity helps, alongside Kumru, which is a Turkish-specific model. On the encoder side, we picked 11 models. This includes monolingual Turkish models like BERTurk and SindBERT, as well as multilingual models like XLM-RoBERTa and the next-generation ModernBERT and mmBERT."
+
+Slide 7: Methodology: Hyperparameters & Training
+-------------------------------------------------
+"To make sure our test was fair, everything was run on a single RTX 4090 with 16 gigabytes of VRAM. For the generative models, since they are larger, we used QLoRA fine-tuning with 4-bit quantization for anything over 1.5 billion parameters. We targeted all linear layers and trained them for one epoch. For the encoders, since they are much smaller, we didn't need any quantization or LoRA. We simply did a full fine-tuning of all weights for one epoch with a standard classification head."
+
+Slide 8: Results: Zero-Shot & Aligned Bias
+-------------------------------------------
+"Our first major finding was in the zero-shot tests. Aligned generative models have a strong 'helpfulness bias'—they want to explain their answers instead of just outputting a single 0 or 1 as requested. For example, Qwen3 was highly accurate when it followed the format, but it failed the format constraint 74% of the time, which would break an automated system. We also noticed language drift, where models asked to reply in Turkish would reply in English. Kumru, the Turkish model, worked great on Turkish but struggled on English-dominant datasets."
+
+Slide 9: Results: LoRA Capacity & SSM Failures
+-----------------------------------------------
+"When we fine-tuned the generative models, we saw clear limits. SmolLM-135M showed that edge deployment is totally possible, getting a 96.5% F1-score on a tiny VRAM footprint of just 0.24 gigabytes. TinyLlama hit the performance ceiling at 98.9% F1-score. Scaling to larger models didn't give us much better results but cost a lot more VRAM. Also, we had a major failure with State Space Models like Mamba and Liquid Models. Standard LoRA, which is made for Transformers, disrupted their internal memory states, causing their formatting errors to jump significantly after training."
+
+Slide 10: Results: Encoder-Only Paradigm Superiority
+-----------------------------------------------------
+"In contrast, the encoder-only models were far superior. First, they had exactly zero formatting errors because they use a classification head. Our top performer was mmBERT-base, which achieved the highest F1-score in the entire study at 99.49%, using only 1.17 gigabytes of VRAM. For edge deployment, DistilBERT-Turkish was incredibly fast, processing the entire Turkish test set in just 9 seconds—that's over 120 times faster than the generative models. Finally, we saw that scaling up monolingual models like SindBERT-Large actually hurt performance due to overfitting on specific Turkish words, whereas multilingual pretraining in mmBERT was much more stable."
+
+Slide 11: Quantitative Comparison of Best Models
+-------------------------------------------------
+"This table gives a clear side-by-side comparison of the best models. You can see that the encoders, highlighted in grey, dominate the performance metrics. They have the highest F1-scores, use very little VRAM, and have zero formatting errors. On the other hand, the generative decoders are much larger, use more VRAM, and struggle with formatting—for example, TinyLlama and Kumru had over 4,000 formatting errors on the Mixed dataset. This table makes it very clear why encoders are the better choice for local security gateways."
+
+Slide 12: Qualitative Error Analysis: Social Engineering
+---------------------------------------------------------
+"We also wanted to see how the models perform against psychological tricks. We noticed that small generative models fall into what we call the 'Urgency Trap'—they can't tell a real IT security alert apart from a fake one if the grammar is perfect. They also showed an 'Authority Paradox' where they believed authoritative greetings, like 'Urgent request from the CEO,' and ignored the malicious bank link at the end. The encoder models, thanks to their bidirectional attention, were much more resilient because they analyze the entire email context at once, linking the authoritative tone to the transaction request."
+
+Slide 13: Explainability: Dual-Layer XAI (DLIF)
+-----------------------------------------------
+"To make these models trustable, we built the Dual-Layer Interpretability Framework. We combine the visual attention of mmBERT as an 'Intuition Layer' with the text explanations of Llama-3.2 as a 'Reasoning Layer.' On the top right, you can see a safe email where mmBERT highlights standard greetings and Llama explains it is a normal meeting invite. On the bottom right, in a phishing case, mmBERT flags words like 'dondurulacaktır' and the external link, while Llama points out the credential theft attempt. We also fixed a tokenizer issue that was splitting Turkish characters, so the heatmaps now render perfectly."
+
+Slide 14: Conclusions, Limitations & Future Work
+-------------------------------------------------
+"To wrap up, our main conclusion is that fine-tuned encoders under 500 million parameters are the best choice for edge security. We've contributed a new Turkish dataset, OLTA-TR, and our dual-layer explanation tool. Our main limitations were training on Windows, which prevented us from using speed-up libraries like Unsloth, and having a single 16 gigabyte GPU. In the future, we want to look at multimodal phishing—like QR code scans—using lightweight vision models, test 1-bit models on dedicated NPUs, and measure the physical power usage of these models for green computing."
+
+Slide 15: Thank You & Q&A
+--------------------------
+"Thank you very much for your time and for listening to my presentation today. I want to thank my advisor, Dr. Aybar Can Acar, and the jury members for their guidance. I'm now open to any questions or comments you might have."
