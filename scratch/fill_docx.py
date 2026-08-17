@@ -127,15 +127,15 @@ def fill_document():
     p18 = doc.paragraphs[18]
     p18.text = ""
     r18 = p18.add_run()
-    # Adding picture to the run (Width = 4.5 Inches to fit the document margins nicely and keep details clear)
-    r18.add_picture("figures/overall_drawio_4_3.png", width=Inches(4.5))
+    # Adding picture to the run (Width = 4.5 Inches for 1:1 keeps it centered and readable)
+    r18.add_picture("figures/overall_drawio_1_1.png", width=Inches(4.5))
     
     # Set paragraph alignment to center for the image paragraph
     p18.alignment = docx.enum.text.WD_ALIGN_PARAGRAPH.CENTER
     
     # Save the document
-    doc.save("Tez Tanıtım Dökümanı_final.docx")
-    print("Document successfully filled and saved to Tez Tanıtım Dökümanı_final.docx!")
+    doc.save("Tez Tanıtım Dökümanı.docx")
+    print("Document successfully filled and saved to Tez Tanıtım Dökümanı.docx!")
 
 if __name__ == "__main__":
     fill_document()
