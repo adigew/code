@@ -90,6 +90,17 @@ def replace_placeholder_with_image(slide, placeholder_idx, image_path):
     slide.shapes.add_picture(image_path, left, top + Inches(0.2), width=width)
     return True
 
+def adjust_layout_coords(slide, left_coords, right_coords, title_coords=None):
+    for ph in slide.placeholders:
+        idx = ph.placeholder_format.idx
+        if idx == 1:
+            ph.left, ph.top, ph.width, ph.height = left_coords
+        elif idx == 2:
+            ph.left, ph.top, ph.width, ph.height = right_coords
+            
+    if title_coords and slide.shapes.title:
+        slide.shapes.title.left, slide.shapes.title.top, slide.shapes.title.width, slide.shapes.title.height = title_coords
+
 def set_slide_notes(slide, notes_text):
     try:
         notes_slide = slide.notes_slide
@@ -97,6 +108,75 @@ def set_slide_notes(slide, notes_text):
         tf.text = notes_text
     except Exception as e:
         print(f"Error setting notes: {e}")
+
+def add_top_columns_and_bottom_image_slide(prs, title_text, left_items, right_items, image_path,
+                                           left_box_coords, right_box_coords, image_coords):
+    # Use Layout 1 (Title and Content)
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    set_slide_title(slide, title_text)
+    
+    # Remove default body placeholder
+    for ph in list(slide.placeholders):
+        if ph.placeholder_format.idx != 0:
+            sp = ph.element
+            sp.getparent().remove(sp)
+            
+    # Column 1
+    col1_box = slide.shapes.add_textbox(*left_box_coords)
+    tf1 = col1_box.text_frame
+    tf1.word_wrap = True
+    tf1.margin_top = tf1.margin_bottom = tf1.margin_left = tf1.margin_right = Inches(0.02)
+    first = True
+    for text, level, bold in left_items:
+        if first:
+            p = tf1.paragraphs[0]
+            first = False
+        else:
+            p = tf1.add_paragraph()
+        p.text = text
+        p.level = level
+        p.font.name = 'Segoe UI'
+        p.font.bold = bold
+        if level == 0:
+            p.font.size = Pt(11.5)
+            p.space_before = Pt(2)
+            p.space_after = Pt(1)
+        else:
+            p.font.size = Pt(9.5)
+            p.space_after = Pt(1)
+            
+    # Column 2
+    col2_box = slide.shapes.add_textbox(*right_box_coords)
+    tf2 = col2_box.text_frame
+    tf2.word_wrap = True
+    tf2.margin_top = tf2.margin_bottom = tf2.margin_left = tf2.margin_right = Inches(0.02)
+    first = True
+    for text, level, bold in right_items:
+        if first:
+            p = tf2.paragraphs[0]
+            first = False
+        else:
+            p = tf2.add_paragraph()
+        p.text = text
+        p.level = level
+        p.font.name = 'Segoe UI'
+        p.font.bold = bold
+        if level == 0:
+            p.font.size = Pt(11.5)
+            p.space_before = Pt(2)
+            p.space_after = Pt(1)
+        else:
+            p.font.size = Pt(9.5)
+            p.space_after = Pt(1)
+            
+    # Add large centered image at the bottom
+    if os.path.exists(image_path):
+        left_img, top_img, width_img, height_img = image_coords
+        slide.shapes.add_picture(image_path, left_img, top_img, width=width_img, height=height_img)
+    else:
+        print(f"Warning: Image not found at {image_path}")
+        
+    return slide
 
 def main():
     prs = Presentation("thesis_presentation.pptx")
@@ -188,6 +268,12 @@ def main():
     # ----------------------------------------------------
     slide2 = prs.slides.add_slide(prs.slide_layouts[3])
     set_slide_title(slide2, "Problem Statement & Motivation")
+    adjust_layout_coords(
+        slide2, 
+        (Inches(0.20), Inches(1.56), Inches(4.41), Inches(5.39)),
+        (Inches(4.69), Inches(1.56), Inches(4.81), Inches(5.39)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.60))
+    )
     left_items = [
         ("Linguistic Representation Gap", 0, True),
         ("Threat intelligence heavily focuses on English datasets.", 1, False),
@@ -225,6 +311,12 @@ def main():
     # ----------------------------------------------------
     slide3 = prs.slides.add_slide(prs.slide_layouts[3])
     set_slide_title(slide3, "Literature Review & Research Gaps")
+    adjust_layout_coords(
+        slide3,
+        (Inches(0.20), Inches(1.56), Inches(4.41), Inches(5.39)),
+        (Inches(4.69), Inches(1.56), Inches(4.88), Inches(5.39)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
+    )
     left_items3 = [
         ("Traditional Phishing Detection", 0, True),
         ("High-Resource Focus", 1, True),
@@ -263,6 +355,12 @@ def main():
     # ----------------------------------------------------
     slide4 = prs.slides.add_slide(prs.slide_layouts[3])
     set_slide_title(slide4, "Thesis Scope & Research Contributions")
+    adjust_layout_coords(
+        slide4,
+        (Inches(0.28), Inches(1.56), Inches(4.33), Inches(5.39)),
+        (Inches(4.69), Inches(1.56), Inches(4.41), Inches(5.39)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
+    )
     left_items4 = [
         ("Scope of the Thesis", 0, True),
         ("Edge-Hardware Baseline", 1, True),
@@ -301,6 +399,12 @@ def main():
     # ----------------------------------------------------
     slide5 = prs.slides.add_slide(prs.slide_layouts[3])
     set_slide_title(slide5, "Research Questions & Objectives")
+    adjust_layout_coords(
+        slide5,
+        (Inches(0.20), Inches(1.56), Inches(4.41), Inches(5.39)),
+        (Inches(4.69), Inches(1.56), Inches(4.81), Inches(5.39)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
+    )
     left_items = [
         ("RQ1: Edge Hardware Viability", 0, True),
         ("Can small, local language models (<= 3B parameters) reliably perform binary classification on consumer-grade hardware under a 16GB VRAM limit?", 1, False),
@@ -330,21 +434,29 @@ def main():
     # ----------------------------------------------------
     # Slide 6: Dataset Design - Academic & OLTA-TR (Merged Slide 4)
     # ----------------------------------------------------
-    slide6 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide6, "Dataset Design: Benchmarks & OLTA-TR")
-    left_items = [
+    left_items6 = [
         ("MeAJOR Academic Benchmarks", 0, True),
         ("Extracted assets from Joint Open-source Repositories.", 1, False),
         ("173,394 balanced emails (52.7% Phishing / 47.3% Clean).", 1, False),
-        ("Subsets: TREC Spam Track, Nazario, Nigerian Fraud.", 1, False),
+        ("Subsets: TREC Spam Track, Nazario, Nigerian Fraud.", 1, False)
+    ]
+    right_items6 = [
         ("OLTA-TR Turkish Dataset", 0, True),
         ("First parametric, Turkish phishing corpus (18,305 samples).", 1, False),
         ("Generated using DeepSeek-V3.1, DeepSeek-R1, GPT-oss, Gemini Flash.", 1, False),
         ("Persuasion: Mapped to Cialdini's 7 Principles.", 1, False),
         ("Openly published on Zenodo (DOI: 10.5281/zenodo.19472163).", 1, False)
     ]
-    populate_placeholder(slide6.placeholders[1], left_items)
-    replace_placeholder_with_image(slide6, 2, os.path.join(fig_dir, "dataset_dashboard.png"))
+    slide6 = add_top_columns_and_bottom_image_slide(
+        prs, 
+        "Dataset Design: Benchmarks & OLTA-TR", 
+        left_items6, 
+        right_items6, 
+        os.path.join(fig_dir, "dataset_dashboard.png"),
+        (Inches(0.23), Inches(0.83), Inches(6.00), Inches(0.76)),
+        (Inches(5.16), Inches(0.78), Inches(6.00), Inches(1.80)),
+        (Inches(1.30), Inches(1.86), Inches(6.97), Inches(4.80))
+    )
     
     set_slide_notes(slide6,
         "Now, let's look at our datasets. We used two main sources. "
@@ -360,20 +472,28 @@ def main():
     # ----------------------------------------------------
     # Slide 7: Preprocessing & Truncation (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide7 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide7, "Preprocessing & Truncation Strategy")
-    left_items = [
+    left_items7 = [
         ("Noise Reduction & Cleaning", 0, True),
         ("Removed headers (SPF, DKIM, Received-SPF) to force semantic modeling.", 1, False),
         ("Normalized links to generic URL placeholders.", 1, False),
         ("Subject Line Imputation", 0, True),
-        ("22,554 empty subjects filled with a special '[NO SUBJECT]' token.", 1, False),
+        ("22,554 empty subjects filled with a special '[NO SUBJECT]' token.", 1, False)
+    ]
+    right_items7 = [
         ("The 'Head+Tail' Truncation Method", 0, True),
         ("Keep first 15,000 and last 15,000 characters, merging them while discarding the middle body.", 1, False),
         ("Result: Preserves critical social engineering cues while preventing VRAM overflow.", 1, False)
     ]
-    populate_placeholder(slide7.placeholders[1], left_items)
-    replace_placeholder_with_image(slide7, 2, os.path.join(fig_dir, "body_length_kde.png"))
+    slide7 = add_top_columns_and_bottom_image_slide(
+        prs, 
+        "Preprocessing & Truncation Strategy", 
+        left_items7, 
+        right_items7, 
+        os.path.join(fig_dir, "body_length_kde.png"),
+        (Inches(0.20), Inches(0.98), Inches(5.44), Inches(1.24)),
+        (Inches(5.39), Inches(0.98), Inches(4.17), Inches(0.99)),
+        (Inches(2.09), Inches(2.65), Inches(6.17), Inches(3.87))
+    )
     
     set_slide_notes(slide7,
         "Before training, we cleaned the emails. We removed technical headers like SPF and DKIM, "
@@ -391,6 +511,12 @@ def main():
     # ----------------------------------------------------
     slide8 = prs.slides.add_slide(prs.slide_layouts[3])
     set_slide_title(slide8, "Methodology: Model Selection (25 Models)")
+    adjust_layout_coords(
+        slide8,
+        (Inches(0.44), Inches(1.47), Inches(4.11), Inches(5.39)),
+        (Inches(4.77), Inches(1.47), Inches(3.83), Inches(5.39)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.60))
+    )
     left_items = [
         ("Generative Paradigm (14 Models)", 0, True),
         ("Multilingual Reasoners", 1, True),
@@ -423,21 +549,29 @@ def main():
     # ----------------------------------------------------
     # Slide 9: Methodology - Hyperparameters (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide9 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide9, "Methodology: Hyperparameters & Training")
-    left_items = [
+    left_items9 = [
         ("Generative QLoRA Settings", 0, True),
         ("Quantization: NF4 (4-bit) for models > 1.5B parameters.", 1, False),
         ("LoRA parameters: Rank (r)=16, Alpha (a)=16, Dropout=0.", 1, False),
         ("Target modules: All linear projections.", 1, False),
-        ("Optimizer: 8-bit AdamW, learning rate 2e-4, 1 epoch via SFTTrainer.", 1, False),
+        ("Optimizer: 8-bit AdamW, learning rate 2e-4, 1 epoch via SFTTrainer.", 1, False)
+    ]
+    right_items9 = [
         ("Encoder Full Fine-Tuning", 0, True),
         ("Full Weight Update of all layers (no quantization/adapters).", 1, False),
         ("Optimizer: standard AdamW, learning rate 2e-5.", 1, False),
         ("Weight decay: 0.01 to prevent overfitting.", 1, False)
     ]
-    populate_placeholder(slide9.placeholders[1], left_items)
-    replace_placeholder_with_image(slide9, 2, os.path.join(fig_dir, "qlora_pipeline_last.png"))
+    slide9 = add_top_columns_and_bottom_image_slide(
+        prs, 
+        "Methodology: Hyperparameters & Training", 
+        left_items9, 
+        right_items9, 
+        os.path.join(fig_dir, "qlora_pipeline_last.png"),
+        (Inches(0.24), Inches(1.19), Inches(4.89), Inches(0.93)),
+        (Inches(5.31), Inches(1.22), Inches(6.00), Inches(0.76)),
+        (Inches(1.54), Inches(2.45), Inches(7.20), Inches(4.12))
+    )
     
     set_slide_notes(slide9,
         "To be fair, we trained all models on one graphics card. Generative models are big, so we could not train "
@@ -452,19 +586,27 @@ def main():
     # ----------------------------------------------------
     # Slide 10: Results - Zero-Shot & Aligned Bias (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide10 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide10, "Results: Zero-Shot & Aligned Bias")
-    left_items = [
+    left_items10 = [
         ("Helpfulness Alignment Bias", 0, True),
         ("Aligned LLMs prioritize conversational responses over format constraints.", 1, False),
-        ("Qwen3-0.6B had 98.5% accuracy on correctly formatted outputs but failed constraints 74.1% of the time.", 1, False),
+        ("Qwen3-0.6B had 98.5% accuracy on correctly formatted outputs but failed constraints 74.1% of the time.", 1, False)
+    ]
+    right_items10 = [
         ("Linguistic Explanation Bias", 0, True),
         ("Global models (Llama, Qwen) often responded in English when prompted in Turkish.", 1, False),
-        ("Kumru-2B was stable in its native Turkish domain (almost 0 errors) but rose to 30% formatting errors on the Mixed set.", 1, False),
+        ("Kumru-2B was stable in its native Turkish domain but rose to 30% formatting errors on the Mixed set.", 1, False),
         ("Operational Risk: Verbose answers crash automated gateway parsers.", 1, False)
     ]
-    populate_placeholder(slide10.placeholders[1], left_items)
-    replace_placeholder_with_image(slide10, 2, os.path.join(fig_dir, "format_errors.png"))
+    slide10 = add_top_columns_and_bottom_image_slide(
+        prs, 
+        "Results: Zero-Shot & Aligned Bias", 
+        left_items10, 
+        right_items10, 
+        os.path.join(fig_dir, "format_errors.png"),
+        (Inches(0.50), Inches(1.20), Inches(4.19), Inches(0.90)),
+        (Inches(4.76), Inches(1.20), Inches(4.74), Inches(1.24)),
+        (Inches(1.30), Inches(2.73), Inches(7.20), Inches(3.93))
+    )
     
     set_slide_notes(slide10,
         "Our first big finding was in the zero-shot tests—which means testing the models directly without any training. "
@@ -479,19 +621,27 @@ def main():
     # ----------------------------------------------------
     # Slide 11: Results - LoRA Fine-Tuning (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide11 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide11, "Results: LoRA Capacity & SSM Failures")
-    left_items = [
+    left_items11 = [
         ("Floor & Ceiling of Capacity", 0, True),
         ("SmolLM-135M reached a 96.5% F1-score using only 0.24 GB VRAM post-training, proving feasibility for edge filters.", 1, False),
         ("TinyLlama-1.1B reached the performance ceiling at 98.9% F1 (2.00 GB VRAM).", 1, False),
-        ("Larger models (>1.5B) yielded minimal F1 improvements.", 1, False),
+        ("Larger models (>1.5B) yielded minimal F1 improvements.", 1, False)
+    ]
+    right_items11 = [
         ("The SSM/Hybrid Adaptability Failure", 0, True),
         ("Standard LoRA disrupted recurrent memory states of Mamba and Liquid architectures.", 1, False),
         ("Falcon-H1-Tiny-90M formatting errors rose from 32% to 75% post-training.", 1, False)
     ]
-    populate_placeholder(slide11.placeholders[1], left_items)
-    replace_placeholder_with_image(slide11, 2, os.path.join(fig_dir, "vram_distribution.png"))
+    slide11 = add_top_columns_and_bottom_image_slide(
+        prs, 
+        "Results: LoRA Capacity & SSM Failures", 
+        left_items11, 
+        right_items11, 
+        os.path.join(fig_dir, "vram_distribution.png"),
+        (Inches(0.50), Inches(1.20), Inches(4.74), Inches(1.08)),
+        (Inches(5.31), Inches(1.20), Inches(3.87), Inches(0.90)),
+        (Inches(1.23), Inches(2.57), Inches(7.54), Inches(4.11))
+    )
     
     set_slide_notes(slide11,
         "When we trained the generative models, we saw clear limits. SmolLM-135M showed that local use is possible. "
@@ -507,19 +657,28 @@ def main():
     # ----------------------------------------------------
     # Slide 12: Results - Encoder-Only Paradigm (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide12 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide12, "Results: Encoder-Only Superiority")
-    left_items = [
+    left_items12 = [
         ("Zero Formatting Errors", 0, True),
         ("All 11 encoders achieved exactly 0 formatting errors by design.", 1, False),
         ("Top Performer: mmBERT-base (307M)", 0, True),
-        ("Reached study-wide peak F1-score of 99.49% on the Mixed set and 99.33% on the Turkish set, using only 1.17 GB VRAM.", 1, False),
-        ("Edge Performance: DistilBERT-Turkish (68M)", 0, True),
-        ("Processed Turkish set in 9.1 seconds (3.17 ms per email)—120x faster than equivalent decoders.", 1, False),
-        ("Overfitting Paradox: Scaling monolingual Turkish models (SindBERT-Large) caused a performance drop due to lexical memorization.", 1, False)
+        ("Reached study-wide peak F1-score of 99.49% on the Mixed set and 99.33% on the Turkish set, using only 1.17 GB VRAM.", 1, False)
     ]
-    populate_placeholder(slide12.placeholders[1], left_items)
-    replace_placeholder_with_image(slide12, 2, os.path.join(fig_dir, "latency_vs_f1.png"))
+    right_items12 = [
+        ("Edge Performance: DistilBERT-Turkish", 0, True),
+        ("Processed Turkish set in 9.1 seconds—120x faster than equivalent decoders.", 1, False),
+        ("Overfitting Paradox", 0, True),
+        ("Scaling monolingual Turkish models (SindBERT-Large) caused a performance drop due to lexical memorization.", 1, False)
+    ]
+    slide12 = add_top_columns_and_bottom_image_slide(
+        prs, 
+        "Results: Encoder-Only Superiority", 
+        left_items12, 
+        right_items12, 
+        os.path.join(fig_dir, "latency_vs_f1.png"),
+        (Inches(0.20), Inches(1.23), Inches(4.42), Inches(0.98)),
+        (Inches(4.76), Inches(1.23), Inches(4.80), Inches(1.14)),
+        (Inches(1.39), Inches(2.57), Inches(7.20), Inches(4.32))
+    )
     
     set_slide_notes(slide12,
         "In contrast, encoder models were much better. First, they had zero formatting errors because they use "
@@ -540,20 +699,20 @@ def main():
     
     left_t = Inches(0.5)
     top_t = Inches(1.6)
-    width_t = Inches(12.33)
-    height_t = Inches(4.5)
+    width_t = Inches(8.67)
+    height_t = Inches(4.83)
     
     table_shape = slide13.shapes.add_table(7, 7, left_t, top_t, width_t, height_t)
     table = table_shape.table
     
-    # Set custom column widths
-    table.columns[0].width = Inches(2.2) # Model
-    table.columns[1].width = Inches(1.8) # Paradigm
-    table.columns[2].width = Inches(1.2) # Params
-    table.columns[3].width = Inches(1.5) # F1 (Turkish)
-    table.columns[4].width = Inches(1.5) # F1 (Mixed)
-    table.columns[5].width = Inches(1.5) # VRAM (GB)
-    table.columns[6].width = Inches(2.6) # Format Errors (TR / Mix)
+    # Set custom column widths scaled to 8.67 inches total width
+    table.columns[0].width = Inches(1.55) # Model
+    table.columns[1].width = Inches(1.27) # Paradigm
+    table.columns[2].width = Inches(0.85) # Params
+    table.columns[3].width = Inches(1.06) # F1 (Turkish)
+    table.columns[4].width = Inches(1.06) # F1 (Mixed)
+    table.columns[5].width = Inches(1.06) # VRAM (GB)
+    table.columns[6].width = Inches(1.83) # Format Errors (TR / Mix)
     
     # Header styling
     headers = ["Model", "Paradigm", "Params", "F1 (Turkish)", "F1 (Mixed)", "VRAM (GB)", "Format Errors (TR/Mix)"]
@@ -618,6 +777,12 @@ def main():
     # ----------------------------------------------------
     slide14 = prs.slides.add_slide(prs.slide_layouts[3])
     set_slide_title(slide14, "Qualitative Error Analysis: Social Engineering")
+    adjust_layout_coords(
+        slide14,
+        (Inches(0.50), Inches(1.56), Inches(4.11), Inches(5.39)),
+        (Inches(4.69), Inches(1.56), Inches(3.83), Inches(5.39)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
+    )
     left_items = [
         ("The Urgency Trap", 0, True),
         ("Sub-billion causal models failed to distinguish legitimate IT alerts from urgent phishing warnings.", 1, False),
@@ -649,6 +814,12 @@ def main():
     # ----------------------------------------------------
     slide15 = prs.slides.add_slide(prs.slide_layouts[3])
     set_slide_title(slide15, "Explainability: Dual-Layer XAI (DLIF)")
+    adjust_layout_coords(
+        slide15,
+        (Inches(0.50), Inches(1.56), Inches(4.11), Inches(5.39)),
+        (Inches(4.69), Inches(1.56), Inches(3.83), Inches(5.39)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
+    )
     left_items15 = [
         ("Dual-Layer Interpretability Framework", 0, True),
         ("Combines mmBERT attention weights (Intuition Layer) and Llama-3.2 chain-of-thought (Reasoning Layer).", 1, False),
@@ -693,10 +864,11 @@ def main():
     img1_path = os.path.join(fig_dir, "phishing_interpretability_final_1.png")
     
     if os.path.exists(img1_path):
-        left_img = Inches(3.4)
-        top_img = Inches(1.5)
-        width_img = Inches(6.5)
-        slide16.shapes.add_picture(img1_path, left_img, top_img, width=width_img)
+        left_img = Inches(2.43)
+        top_img = Inches(0.65)
+        width_img = Inches(5.14)
+        height_img = Inches(6.41)
+        slide16.shapes.add_picture(img1_path, left_img, top_img, width=width_img, height=height_img)
     else:
         print("Warning: Safe email interpretability image was missing.")
         
@@ -725,10 +897,11 @@ def main():
     img2_path = os.path.join(fig_dir, "phishing_interpretability_final_3.png")
     
     if os.path.exists(img2_path):
-        left_img = Inches(3.4)
-        top_img = Inches(1.5)
-        width_img = Inches(6.5)
-        slide16b.shapes.add_picture(img2_path, left_img, top_img, width=width_img)
+        left_img = Inches(2.40)
+        top_img = Inches(0.68)
+        width_img = Inches(4.96)
+        height_img = Inches(6.37)
+        slide16b.shapes.add_picture(img2_path, left_img, top_img, width=width_img, height=height_img)
     else:
         print("Warning: Phishing email interpretability image was missing.")
         
@@ -745,6 +918,12 @@ def main():
     # ----------------------------------------------------
     slide17 = prs.slides.add_slide(prs.slide_layouts[3])
     set_slide_title(slide17, "Conclusions, Limitations & Future Work")
+    adjust_layout_coords(
+        slide17,
+        (Inches(0.48), Inches(1.23), Inches(4.11), Inches(5.39)),
+        (Inches(4.99), Inches(1.23), Inches(3.83), Inches(5.39)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
+    )
     left_items = [
         ("Conclusions & Contributions", 0, True),
         ("Encoders (<500M) represent the optimal edge choice, beating decoders in accuracy, speed, and format safety.", 1, False),

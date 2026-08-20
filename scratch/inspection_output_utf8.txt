@@ -1,0 +1,551 @@
+﻿Inspecting: thesis_presentation.pptx
+Total Slides: 19
+--------------------------------------------------
+
+[Slide 1] Title: No Title
+Layout: Title Slide (Index: 0)
+  Notes (first 100 chars): Good morning, and thank you for coming to my thesis defense. My name is Nesil Bor. My thesis topic i...
+  Shape: TextBox 1 | Type: TEXT_BOX (17)
+    Position: Left=0.75", Top=1.50", Width=11.83", Height=2.20"
+      Text: "Generative Language Models versus..."
+      Font: Segoe UI | Size: 28.0 | Bold: True
+      Text: "Encoder-Based Language Models for..."
+      Font: Segoe UI | Size: 28.0 | Bold: True
+      Text: "Multilingual Phishing Email Detection..."
+      Font: Segoe UI | Size: 28.0 | Bold: True
+  Shape: TextBox 2 | Type: TEXT_BOX (17)
+    Position: Left=0.75", Top=4.00", Width=11.83", Height=2.50"
+      Text: "Candidate: Nesil Bor..."
+      Font: Segoe UI | Size: 15.0 | Bold: True
+      Text: "Supervisor: Assist. Prof. Dr. Aybar Can Acar (METU)..."
+      Font: Segoe UI | Size: 13.0 | Bold: False
+      Text: "Jury: Assoc. Prof. Dr. Cihangir Tezcan (METU), Assoc. Prof. ..."
+      Font: Segoe UI | Size: 12.0 | Bold: False
+      Text: "September 2026 | METU Cyber Security..."
+      Font: Segoe UI | Size: 12.0 | Bold: False
+
+[Slide 2] Title: Problem Statement & Motivation
+Layout: Two Content (Index: 3)
+  Notes (first 100 chars): First, why did we do this study? Phishing is a big problem. But most email security data is in Engli...
+  Shape: Content Placeholder 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.20", Top=1.56", Width=4.41", Height=5.39"
+      Text: "Linguistic Representation Gap..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Threat intelligence heavily focuses on English datasets...."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Turkish and low-resource languages are underrepresented, mak..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Resource-Constrained Edge Deployment..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Endpoint/gateway security requires local model execution to ..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Must run on consumer-grade hardware without data leakage...."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14)
+    Position: Left=4.69", Top=1.56", Width=4.81", Height=5.39"
+      Text: "Semantic Shift in Threats..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Modern spear-phishing bypasses traditional metadata filters ..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Analyzing the semantic intent of the email body is necessary..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Decoder-only SLMs vs. Encoder Classifiers..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Small Language Models (SLMs) offer reasoning capacity but in..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Lightweight bidirectional encoder classifiers represent a fa..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Title 3 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.60"
+      Text: "Problem Statement & Motivation..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+
+[Slide 3] Title: Literature Review & Research Gaps
+Layout: Two Content (Index: 3)
+  Notes (first 100 chars): We looked at past work and found a few big gaps. First, almost all papers use English datasets. Ther...
+  Shape: Content Placeholder 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.20", Top=1.56", Width=4.41", Height=5.39"
+      Text: "Traditional Phishing Detection..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "High-Resource Focus..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Most past studies evaluate models only on English datasets l..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Cloud-Based Evaluation..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Prior works evaluate large models (e.g. GPT-4) via APIs, ign..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Metadata Over-reliance..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Traditional systems rely heavily on sender reputation and UR..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14)
+    Position: Left=4.69", Top=1.56", Width=4.88", Height=5.39"
+      Text: "Critical Gaps Addressed in This Thesis..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Linguistic Gap..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "A complete lack of high-quality Turkish phishing data contai..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Operational Gap..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Past research ignores VRAM memory bounds and inference speed..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Black-Box Output Gap..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Standard security models output a binary decision with no ex..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+  Shape: Title 3 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Literature Review & Research Gaps..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+
+[Slide 4] Title: Thesis Scope & Research Contributions
+Layout: Two Content (Index: 3)
+  Notes (first 100 chars): Let's talk about the scope and contributions of my thesis. For our setup, we used a single graphics ...
+  Shape: Content Placeholder 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.28", Top=1.56", Width=4.33", Height=5.39"
+      Text: "Scope of the Thesis..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Edge-Hardware Baseline..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "All models evaluated on a single, local 16GB VRAM GPU to sim..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Focus on Social Engineering..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Detecting manipulative intent and persuasion principles rath..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Architectural Comparison..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Comparing 14 generative models (Decoders) and 11 classificat..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14)
+    Position: Left=4.69", Top=1.56", Width=4.41", Height=5.39"
+      Text: "Core Contributions..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "1. OLTA-TR Dataset..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "We built the first structured Turkish phishing corpus based ..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "2. Empirical Benchmark..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "A systematic audit of 25 models, measuring accuracy, F1, spe..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "3. Dual-Layer XAI (DLIF)..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "A visual and textual interpretability tool that explains mod..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+  Shape: Title 3 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Thesis Scope & Research Contributions..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+
+[Slide 5] Title: Research Questions & Objectives
+Layout: Two Content (Index: 3)
+  Notes (first 100 chars): We have four main research questions. First, can we run these models on normal, local computers with...
+  Shape: Content Placeholder 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.20", Top=1.56", Width=4.41", Height=5.39"
+      Text: "RQ1: Edge Hardware Viability..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Can small, local language models (<= 3B parameters) reliably..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "RQ2: Integration Reliability & Aligned Bias..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "How does the conversational 'helpfulness bias' of generative..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14)
+    Position: Left=4.69", Top=1.56", Width=4.81", Height=5.39"
+      Text: "RQ3: Monolingual Scaling vs. Multilingual Generalization..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Does scaling up parameters on a single local language (Turki..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "RQ4: Decision Explainability..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Can we bridge the 'black-box' gap in security models by comb..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Title 3 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Research Questions & Objectives..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+
+[Slide 6] Title: Dataset Design: Benchmarks & OLTA-TR
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): Now, let's look at our datasets. We used two main sources. First, we made the MeAJOR dataset. This i...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.44"
+      Text: "Dataset Design: Benchmarks & OLTA-TR..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: TextBox 2 | Type: TEXT_BOX (17)
+    Position: Left=0.23", Top=0.83", Width=6.00", Height=0.76"
+      Text: "MeAJOR Academic Benchmarks..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Extracted assets from Joint Open-source Repositories...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "173,394 balanced emails (52.7% Phishing / 47.3% Clean)...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Subsets: TREC Spam Track, Nazario, Nigerian Fraud...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: TextBox 3 | Type: TEXT_BOX (17)
+    Position: Left=5.16", Top=0.78", Width=6.00", Height=1.80"
+      Text: "OLTA-TR Turkish Dataset..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "First parametric, Turkish phishing corpus (18,305 samples)...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Generated using DeepSeek-V3.1, DeepSeek-R1, GPT-oss, Gemini ..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Persuasion: Mapped to Cialdini's 7 Principles...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Openly published on Zenodo (DOI: 10.5281/zenodo.19472163)...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: Picture 4 | Type: PICTURE (13)
+    Position: Left=1.30", Top=1.86", Width=6.97", Height=4.80"
+    Picture: dimensions 6.97x4.80
+
+[Slide 7] Title: Preprocessing & Truncation Strategy
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): Before training, we cleaned the emails. We removed technical headers like SPF and DKIM, which are se...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.05", Width=8.09", Height=0.55"
+      Text: "Preprocessing & Truncation Strategy..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: TextBox 2 | Type: TEXT_BOX (17)
+    Position: Left=0.20", Top=0.98", Width=5.44", Height=1.24"
+      Text: "Noise Reduction & Cleaning..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Removed headers (SPF, DKIM, Received-SPF) to force semantic ..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Normalized links to generic URL placeholders...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Subject Line Imputation..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "22,554 empty subjects filled with a special '[NO SUBJECT]' t..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: TextBox 3 | Type: TEXT_BOX (17)
+    Position: Left=5.39", Top=0.98", Width=4.17", Height=0.99"
+      Text: "The 'Head+Tail' Truncation Method..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Keep first 15,000 and last 15,000 characters, merging them w..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Result: Preserves critical social engineering cues while pre..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: Picture 4 | Type: PICTURE (13)
+    Position: Left=2.09", Top=2.65", Width=6.17", Height=3.87"
+    Picture: dimensions 6.17x3.87
+
+[Slide 8] Title: Methodology: Model Selection (25 Models)
+Layout: Two Content (Index: 3)
+  Notes (first 100 chars): We tested 25 different models to get a clear comparison. On the generative side, we chose 14 models....
+  Shape: Content Placeholder 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.44", Top=1.47", Width=4.11", Height=5.39"
+      Text: "Generative Paradigm (14 Models)..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Multilingual Reasoners..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Qwen2.5 (0.5B to 2B), Qwen3-0.6B, Gemma-3 (270M to 1B)...."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "On-Device Specialists..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "SmolLM-135M, Granite-4.0-350m, Llama-3.2-1B-Instruct, Phi-3-..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "SSM / Hybrids & Local..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Falcon-H1-Tiny-90M, Granite-H-350M, LFM2.5-1.2B, Kumru-2B...."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14)
+    Position: Left=4.77", Top=1.47", Width=3.83", Height=5.39"
+      Text: "Classification Paradigm (11 Models)..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Monolingual Turkish Baselines..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "BERTurk (110M), DistilBERT-Turkish (68M), SindBERT-Base (126..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Classical Multilingual..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "XLM-RoBERTa-Base (278M), mDeBERTa-v3-base (278M)...."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Next-Generation Encoders..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "ModernBERT-Base (149M), ModernBERT-Large (395M), mmBERT-Smal..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+  Shape: Title 3 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.60"
+      Text: "Methodology: Model Selection (25 Models)..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+
+[Slide 9] Title: Methodology: Hyperparameters & Training
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): To be fair, we trained all models on one graphics card. Generative models are big, so we could not t...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Methodology: Hyperparameters & Training..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: TextBox 2 | Type: TEXT_BOX (17)
+    Position: Left=0.24", Top=1.19", Width=4.89", Height=0.93"
+      Text: "Generative QLoRA Settings..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Quantization: NF4 (4-bit) for models > 1.5B parameters...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "LoRA parameters: Rank (r)=16, Alpha (a)=16, Dropout=0...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Target modules: All linear projections...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Optimizer: 8-bit AdamW, learning rate 2e-4, 1 epoch via SFTT..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: TextBox 3 | Type: TEXT_BOX (17)
+    Position: Left=5.31", Top=1.22", Width=6.00", Height=0.76"
+      Text: "Encoder Full Fine-Tuning..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Full Weight Update of all layers (no quantization/adapters)...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Optimizer: standard AdamW, learning rate 2e-5...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Weight decay: 0.01 to prevent overfitting...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: Picture 4 | Type: PICTURE (13)
+    Position: Left=1.54", Top=2.45", Width=7.20", Height=4.12"
+    Picture: dimensions 7.20x4.12
+
+[Slide 10] Title: Results: Zero-Shot & Aligned Bias
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): Our first big finding was in the zero-shot testsùwhich means testing the models directly without any...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Results: Zero-Shot & Aligned Bias..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: TextBox 2 | Type: TEXT_BOX (17)
+    Position: Left=0.50", Top=1.20", Width=4.19", Height=0.90"
+      Text: "Helpfulness Alignment Bias..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Aligned LLMs prioritize conversational responses over format..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Qwen3-0.6B had 98.5% accuracy on correctly formatted outputs..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: TextBox 3 | Type: TEXT_BOX (17)
+    Position: Left=4.76", Top=1.20", Width=4.74", Height=1.24"
+      Text: "Linguistic Explanation Bias..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Global models (Llama, Qwen) often responded in English when ..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Kumru-2B was stable in its native Turkish domain but rose to..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Operational Risk: Verbose answers crash automated gateway pa..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: Picture 4 | Type: PICTURE (13)
+    Position: Left=1.30", Top=2.73", Width=7.20", Height=3.93"
+    Picture: dimensions 7.20x3.93
+
+[Slide 11] Title: Results: LoRA Capacity & SSM Failures
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): When we trained the generative models, we saw clear limits. SmolLM-135M showed that local use is pos...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Results: LoRA Capacity & SSM Failures..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: TextBox 2 | Type: TEXT_BOX (17)
+    Position: Left=0.50", Top=1.20", Width=4.74", Height=1.08"
+      Text: "Floor & Ceiling of Capacity..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "SmolLM-135M reached a 96.5% F1-score using only 0.24 GB VRAM..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "TinyLlama-1.1B reached the performance ceiling at 98.9% F1 (..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Larger models (>1.5B) yielded minimal F1 improvements...."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: TextBox 3 | Type: TEXT_BOX (17)
+    Position: Left=5.31", Top=1.20", Width=3.87", Height=0.90"
+      Text: "The SSM/Hybrid Adaptability Failure..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Standard LoRA disrupted recurrent memory states of Mamba and..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Falcon-H1-Tiny-90M formatting errors rose from 32% to 75% po..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: Picture 4 | Type: PICTURE (13)
+    Position: Left=1.23", Top=2.57", Width=7.54", Height=4.11"
+    Picture: dimensions 7.54x4.11
+
+[Slide 12] Title: Results: Encoder-Only Superiority
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): In contrast, encoder models were much better. First, they had zero formatting errors because they us...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Results: Encoder-Only Superiority..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: TextBox 2 | Type: TEXT_BOX (17)
+    Position: Left=0.20", Top=1.23", Width=4.42", Height=0.98"
+      Text: "Zero Formatting Errors..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "All 11 encoders achieved exactly 0 formatting errors by desi..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Top Performer: mmBERT-base (307M)..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Reached study-wide peak F1-score of 99.49% on the Mixed set ..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: TextBox 3 | Type: TEXT_BOX (17)
+    Position: Left=4.76", Top=1.23", Width=4.80", Height=1.14"
+      Text: "Edge Performance: DistilBERT-Turkish..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Processed Turkish set in 9.1 secondsù120x faster than equiva..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+      Text: "Overfitting Paradox..."
+      Font: Segoe UI | Size: 11.5 | Bold: True
+      Text: "Scaling monolingual Turkish models (SindBERT-Large) caused a..."
+      Font: Segoe UI | Size: 9.5 | Bold: False
+  Shape: Picture 4 | Type: PICTURE (13)
+    Position: Left=1.39", Top=2.57", Width=7.20", Height=4.32"
+    Picture: dimensions 7.20x4.32
+
+[Slide 13] Title: Quantitative Comparison of Best Models
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): This table shows the comparison of the best models. The top three rows are encoder models, and the b...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=1.25"
+      Text: "Quantitative Comparison of Best Models..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: Table 3 | Type: TABLE (19)
+    Position: Left=0.50", Top=1.60", Width=8.67", Height=4.83"
+
+[Slide 14] Title: Qualitative Error Analysis: Social Engineering
+Layout: Two Content (Index: 3)
+  Notes (first 100 chars): We also looked at how models handle tricks like social engineering. We found two main errors in gene...
+  Shape: Content Placeholder 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=1.56", Width=4.11", Height=5.39"
+      Text: "The Urgency Trap..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Sub-billion causal models failed to distinguish legitimate I..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Formal tone and grammatically perfect text in IT warnings by..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "The Authority Paradox..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Gemma and Phi showed inherent 'obedient bias'...."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Authoritative greetings ('Board of Directors urgent request'..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14)
+    Position: Left=4.69", Top=1.56", Width=3.83", Height=5.39"
+      Text: "Bidirectional Attention Resilience..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Masked encoder models (SindBERT, ModernBERT) were highly res..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Bidirectional self-attention layers simultaneously correlate..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Prevents local context manipulation that deceives left-to-ri..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Title 3 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Qualitative Error Analysis: Social Engineering..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+
+[Slide 15] Title: Explainability: Dual-Layer XAI (DLIF)
+Layout: Two Content (Index: 3)
+  Notes (first 100 chars): To help security teams trust these models, we built a tool called DLIF. It combines visual maps and ...
+  Shape: Content Placeholder 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=1.56", Width=4.11", Height=5.39"
+      Text: "Dual-Layer Interpretability Framework..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Combines mmBERT attention weights (Intuition Layer) and Llam..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Aims to prevent 'right for the wrong reason' errors in autom..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Turkish Character Reconstruction..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Fragment-merging pipeline prevents character split bugs (², ..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Maps raw sub-byte tokens back to clean human-readable words...."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14)
+    Position: Left=4.69", Top=1.56", Width=3.83", Height=5.39"
+      Text: "Visual Intuition vs. Causal Reasoning..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Intuition: Attention maps highlight semantic anchors (e.g. u..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Reasoning: Causal decoders verbalize the step-by-step logic ..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Diagnosing Shortcut Biases..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "The text explanations generated by Llama-3.2 allowed us to i..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Mitigates black-box risks, making decisions auditable for se..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Title 3 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Explainability: Dual-Layer XAI (DLIF)..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+
+[Slide 16] Title: DLIF Qualitative Example: Safe Email
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): Here is the first example from our DLIF tool, showing a safe email. On the left column of the image,...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.49"
+      Text: "DLIF Qualitative Example: Safe Email..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: Picture 2 | Type: PICTURE (13)
+    Position: Left=2.43", Top=0.65", Width=5.14", Height=6.41"
+    Picture: dimensions 5.14x6.41
+
+[Slide 17] Title: DLIF Qualitative Example: Phishing Email
+Layout: Title and Content (Index: 1)
+  Notes (first 100 chars): Here is the second example, showing a phishing email. Again, we have mmBERT on the left, Llama on th...
+  Shape: Title 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.44"
+      Text: "DLIF Qualitative Example: Phishing Email..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+  Shape: Picture 2 | Type: PICTURE (13)
+    Position: Left=2.40", Top=0.68", Width=4.96", Height=6.37"
+    Picture: dimensions 4.96x6.37
+
+[Slide 18] Title: Conclusions, Limitations & Future Work
+Layout: Two Content (Index: 3)
+  Notes (first 100 chars): To summarize, small encoder models are the best choice for local email security. Our work contribute...
+  Shape: Content Placeholder 1 | Type: PLACEHOLDER (14)
+    Position: Left=0.48", Top=1.23", Width=4.11", Height=5.39"
+      Text: "Conclusions & Contributions..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Encoders (<500M) represent the optimal edge choice, beating ..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Phishing is an intent task; multilingual training (mmBERT) p..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Key Contributions: 25-model benchmark, OLTA-TR persuasion co..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "Evaluation Limitations..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Windows restricted training to standard SFTTrainer, lacking ..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+      Text: "GPU constrained to single 16GB VRAM, limiting models to <= 4..."
+      Font: Segoe UI | Size: 10.5 | Bold: False
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14)
+    Position: Left=4.99", Top=1.23", Width=3.83", Height=5.39"
+      Text: "Future Research Directions..."
+      Font: Segoe UI | Size: 13.0 | Bold: True
+      Text: "Multimodal Phishing Detection..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Integrate lightweight vision-language models to detect visua..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Ultra-Quantized Architectures..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Evaluate ternary and 1-bit models (BitNet b1.58, Bonsai 8B) ..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+      Text: "Green AI Metrics..."
+      Font: Segoe UI | Size: 10.5 | Bold: True
+      Text: "Measure physical power consumption (Watts) for edge deployme..."
+      Font: Segoe UI | Size: 9.0 | Bold: False
+  Shape: Title 3 | Type: PLACEHOLDER (14)
+    Position: Left=0.50", Top=0.16", Width=8.09", Height=0.52"
+      Text: "Conclusions, Limitations & Future Work..."
+      Font: Segoe UI | Size: 26.0 | Bold: True
+
+[Slide 19] Title: No Title
+Layout: Title Slide (Index: 0)
+  Notes (first 100 chars): Thank you very much for your time and for listening to my presentation. I want to thank my advisor, ...
+  Shape: TextBox 1 | Type: TEXT_BOX (17)
+    Position: Left=0.75", Top=1.50", Width=11.83", Height=1.50"
+      Text: "Thank You for Your Time!..."
+      Font: Segoe UI | Size: 36.0 | Bold: True
+  Shape: TextBox 2 | Type: TEXT_BOX (17)
+    Position: Left=0.75", Top=3.20", Width=11.83", Height=2.50"
+      Text: "Questions & Comments?..."
+      Font: Segoe UI | Size: 20.0 | Bold: True
+      Text: "Candidate: Nesil Bor | nesil.bor@metu.edu.tr..."
+      Font: Segoe UI | Size: 13.0 | Bold: False
+      Text: "Cyber Security Program | METU..."
+      Font: Segoe UI | Size: 13.0 | Bold: False
