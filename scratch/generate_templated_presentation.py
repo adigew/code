@@ -99,7 +99,7 @@ def set_slide_notes(slide, notes_text):
         print(f"Error setting notes: {e}")
 
 def main():
-    prs = Presentation("tez_sunum.pptx")
+    prs = Presentation("thesis_presentation.pptx")
     delete_all_slides(prs)
     
     # Base figures path
@@ -175,11 +175,12 @@ def main():
         p.space_after = space
         
     set_slide_notes(slide1, 
-        "Good morning, and thank you for joining my thesis defense today. I'm Nesil Bor. "
-        "My thesis is titled 'Generative Language Models versus Encoder-Based Language Models for "
-        "Multilingual Phishing Email Detection,' and I've been supervised by Assistant Professor Aybar Can Acar. "
-        "In this work, we wanted to look at how different types of language models—both generative and encoder-based—compare "
-        "when we try to deploy them locally for phishing detection."
+        "Good morning, and thank you for coming to my thesis defense. My name is Nesil Bor. "
+        "My thesis topic is comparing generative language models and encoder language models for "
+        "finding phishing emails in different languages. My advisor is Assistant Professor Aybar Can Acar. "
+        "Today, I will show you my comparison. We wanted to see how small AI models work on local computers "
+        "for email security. I want to thank my jury members, Dr. Cihangir Tezcan and Dr. Murat Aydos, "
+        "for their time and help. Let's start with the problem that started this work."
     )
     
     # ----------------------------------------------------
@@ -208,27 +209,105 @@ def main():
     populate_placeholder(slide2.placeholders[2], right_items)
     
     set_slide_notes(slide2,
-        "To start, let's look at why this matters. First, almost all current phishing detection datasets are in English. "
-        "This leaves other languages, like Turkish, highly vulnerable to targeted attacks. Second, if you're running "
-        "email security for an organization, you can't just send all private emails to an external cloud API. "
-        "You need to run these models locally, on your own hardware, which means we have strict VRAM limits. "
-        "Finally, attackers have moved past simple bad links; they now write highly persuasive emails. "
-        "So, we need models that can actually read the email body and understand the intent. That's why we are "
-        "comparing small generative models with lightweight encoder classifiers to see which one works best in practice."
+        "First, why did we do this study? Phishing is a big problem. But most email security data is in English. "
+        "This means languages like Turkish do not have enough protection. "
+        "Second, privacy is very important. Big companies and government offices cannot send their private emails "
+        "to cloud services like OpenAI. They need to run the AI on their own local computers. "
+        "This means we have a strict limit on memory. "
+        "Also, attackers now write very smart emails to trick people. Simple filters cannot stop them, "
+        "so we need models that can understand the meaning of the text. "
+        "So, we wanted to compare small generative models with encoder classification models to see which "
+        "one is better for local systems."
     )
 
     # ----------------------------------------------------
-    # Slide 3: Research Questions (Layout 3 - Two Content)
+    # Slide 3: NEW! Literature Review & Gaps (Layout 3 - Two Content)
     # ----------------------------------------------------
     slide3 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide3, "Research Questions & Objectives")
+    set_slide_title(slide3, "Literature Review & Research Gaps")
+    left_items3 = [
+        ("Traditional Phishing Detection", 0, True),
+        ("High-Resource Focus", 1, True),
+        ("Most past studies evaluate models only on English datasets like Enron or SpamAssassin.", 2, False),
+        ("Cloud-Based Evaluation", 1, True),
+        ("Prior works evaluate large models (e.g. GPT-4) via APIs, ignoring local deployment limits.", 2, False),
+        ("Metadata Over-reliance", 1, True),
+        ("Traditional systems rely heavily on sender reputation and URL blacklists.", 2, False)
+    ]
+    populate_placeholder(slide3.placeholders[1], left_items3)
+    
+    right_items3 = [
+        ("Critical Gaps Addressed in This Thesis", 0, True),
+        ("Linguistic Gap", 1, True),
+        ("A complete lack of high-quality Turkish phishing data containing persuasion cues.", 2, False),
+        ("Operational Gap", 1, True),
+        ("Past research ignores VRAM memory bounds and inference speed, which are vital for real-time edge security.", 2, False),
+        ("Black-Box Output Gap", 1, True),
+        ("Standard security models output a binary decision with no explanation. Analysts cannot audit the decision.", 2, False)
+    ]
+    populate_placeholder(slide3.placeholders[2], right_items3)
+    
+    set_slide_notes(slide3,
+        "We looked at past work and found a few big gaps. First, almost all papers use English datasets. "
+        "There is almost no research on Turkish phishing. "
+        "Second, most papers test very large models using the internet and APIs. They ignore the limits of local hardware. "
+        "In a real company, you need to run things on your own local server. We need to know how models run on a single graphics card. "
+        "Third, past papers did not measure memory usage or speed. But speed and memory are very important when you check "
+        "thousands of emails. "
+        "Finally, older models are like a black box. They do not explain why they flag an email. "
+        "Our study solves these problems by testing local models, creating a Turkish dataset, and making an explanation tool."
+    )
+
+    # ----------------------------------------------------
+    # Slide 4: NEW! Scope & Core Contributions (Layout 3 - Two Content)
+    # ----------------------------------------------------
+    slide4 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide4, "Thesis Scope & Research Contributions")
+    left_items4 = [
+        ("Scope of the Thesis", 0, True),
+        ("Edge-Hardware Baseline", 1, True),
+        ("All models evaluated on a single, local 16GB VRAM GPU to simulate real-world endpoint security.", 2, False),
+        ("Focus on Social Engineering", 1, True),
+        ("Detecting manipulative intent and persuasion principles rather than just keywords.", 2, False),
+        ("Architectural Comparison", 1, True),
+        ("Comparing 14 generative models (Decoders) and 11 classification models (Encoders).", 2, False)
+    ]
+    populate_placeholder(slide4.placeholders[1], left_items4)
+    
+    right_items4 = [
+        ("Core Contributions", 0, True),
+        ("1. OLTA-TR Dataset", 1, True),
+        ("We built the first structured Turkish phishing corpus based on Cialdini's persuasion psychology.", 2, False),
+        ("2. Empirical Benchmark", 1, True),
+        ("A systematic audit of 25 models, measuring accuracy, F1, speed, VRAM, and output format stability.", 2, False),
+        ("3. Dual-Layer XAI (DLIF)", 1, True),
+        ("A visual and textual interpretability tool that explains model decisions for security teams.", 2, False)
+    ]
+    populate_placeholder(slide4.placeholders[2], right_items4)
+    
+    set_slide_notes(slide4,
+        "Let's talk about the scope and contributions of my thesis. For our setup, we used a single graphics card "
+        "with 16 gigabytes of memory. This is a realistic setup for a normal company. "
+        "We do not look for simple spam words. We look for smart tricks that try to fool people. "
+        "We compared 14 generative models and 11 encoder models. "
+        "We have three main contributions. First, we created the OLTA-TR dataset. This is the first Turkish phishing "
+        "dataset designed around persuasion principles. Second, we tested 25 different models. "
+        "We measured their accuracy, speed, memory, and formatting errors. Third, we built an explainability tool "
+        "called DLIF. This tool helps security teams understand and trust the AI's decisions."
+    )
+
+    # ----------------------------------------------------
+    # Slide 5: Research Questions (Layout 3 - Two Content)
+    # ----------------------------------------------------
+    slide5 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide5, "Research Questions & Objectives")
     left_items = [
         ("RQ1: Edge Hardware Viability", 0, True),
         ("Can small, local language models (<= 3B parameters) reliably perform binary classification on consumer-grade hardware under a 16GB VRAM limit?", 1, False),
         ("RQ2: Integration Reliability & Aligned Bias", 0, True),
         ("How does the conversational 'helpfulness bias' of generative models affect their integration into automated defense pipelines?", 1, False)
     ]
-    populate_placeholder(slide3.placeholders[1], left_items)
+    populate_placeholder(slide5.placeholders[1], left_items)
     
     right_items = [
         ("RQ3: Monolingual Scaling vs. Multilingual Generalization", 0, True),
@@ -236,21 +315,23 @@ def main():
         ("RQ4: Decision Explainability", 0, True),
         ("Can we bridge the 'black-box' gap in security models by combining visual attention maps (intuition) and causal text rationales (reasoning)?", 1, False)
     ]
-    populate_placeholder(slide3.placeholders[2], right_items)
+    populate_placeholder(slide5.placeholders[2], right_items)
     
-    set_slide_notes(slide3,
-        "Based on these problems, we set out to answer four main questions. First, can we run these models on normal, "
-        "consumer-grade hardware under 16 gigabytes of VRAM? Second, how does the conversational training of generative "
-        "models affect their reliability in automated gateways? Third, does it make more sense to train a model just on "
-        "Turkish, or do multilingual models generalize better? And fourth, how can we make these deep learning models "
-        "less of a black box so security analysts can actually trust their decisions?"
+    set_slide_notes(slide5,
+        "We have four main research questions. First, can we run these models on normal, local computers with "
+        "less than 16 gigabytes of memory? "
+        "Second, does conversational training hurt generative models? If a model is trained to be a polite assistant, "
+        "does it struggle to give a simple 'yes' or 'no' answer in an automatic system? "
+        "Third, is it better to use a model trained only on Turkish, or do models that know many languages work better? "
+        "And fourth, can we make these models transparent so security teams can check their work? "
+        "We will answer these questions with our results."
     )
 
     # ----------------------------------------------------
-    # Slide 4: Dataset Design - Academic & OLTA-TR (Merged Slide 4)
+    # Slide 6: Dataset Design - Academic & OLTA-TR (Merged Slide 4)
     # ----------------------------------------------------
-    slide4 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide4, "Dataset Design: Benchmarks & OLTA-TR")
+    slide6 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide6, "Dataset Design: Benchmarks & OLTA-TR")
     left_items = [
         ("MeAJOR Academic Benchmarks", 0, True),
         ("Extracted assets from Joint Open-source Repositories.", 1, False),
@@ -261,23 +342,24 @@ def main():
         ("Generated using DeepSeek-V3.1, DeepSeek-R1, GPT-oss, Gemini Flash.", 1, False),
         ("Persuasion: Mapped to Cialdini's 7 Principles.", 1, False)
     ]
-    populate_placeholder(slide4.placeholders[1], left_items)
-    replace_placeholder_with_image(slide4, 2, os.path.join(fig_dir, "dataset_dashboard.png"))
+    populate_placeholder(slide6.placeholders[1], left_items)
+    replace_placeholder_with_image(slide6, 2, os.path.join(fig_dir, "dataset_dashboard.png"))
     
-    set_slide_notes(slide4,
-        "To answer these questions, we built our dataset on two main sources. First, we put together a large "
-        "benchmark dataset called MeAJOR, combining clean emails and classic phishing datasets. We deliberately "
-        "excluded old corporate datasets like Enron to keep it modern and unbiased, giving us around 173,000 samples. "
-        "Second, to solve the lack of Turkish phishing data, we created the OLTA-TR dataset. We generated over 18,000 "
-        "Turkish emails using models like DeepSeek and Gemini, structuring them around Cialdini's principles of "
-        "persuasion—like urgency and authority. We then ran a strict cleanup pipeline to filter out bad formatting and duplicates."
+    set_slide_notes(slide6,
+        "Now, let's look at our datasets. We used two main sources. "
+        "First, we made the MeAJOR dataset. This is a collection of over 173,000 English emails. "
+        "We removed old emails like the Enron dataset to make sure the data is modern. "
+        "Second, to fix the Turkish data gap, we created the OLTA-TR dataset. It is hard to find real phishing emails "
+        "due to privacy, so we generated over 18,000 high-quality Turkish emails using Gemini and DeepSeek. "
+        "We used Cialdini's seven principles of persuasion to guide this. This means the emails contain realistic tricks "
+        "like fake urgency or fake authority across six different business areas."
     )
 
     # ----------------------------------------------------
-    # Slide 5: Preprocessing & Truncation (Layout 3 + Visual)
+    # Slide 7: Preprocessing & Truncation (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide5 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide5, "Preprocessing & Truncation Strategy")
+    slide7 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide7, "Preprocessing & Truncation Strategy")
     left_items = [
         ("Noise Reduction & Cleaning", 0, True),
         ("Removed headers (SPF, DKIM, Received-SPF) to force semantic modeling.", 1, False),
@@ -288,23 +370,24 @@ def main():
         ("Keep first 15,000 and last 15,000 characters, merging them while discarding the middle body.", 1, False),
         ("Result: Preserves critical social engineering cues while preventing VRAM overflow.", 1, False)
     ]
-    populate_placeholder(slide5.placeholders[1], left_items)
-    replace_placeholder_with_image(slide5, 2, os.path.join(fig_dir, "body_length_kde.png"))
+    populate_placeholder(slide7.placeholders[1], left_items)
+    replace_placeholder_with_image(slide7, 2, os.path.join(fig_dir, "body_length_kde.png"))
     
-    set_slide_notes(slide5,
-        "Before training, we did some key preprocessing. We stripped out easily spoofed technical headers, forcing "
-        "the models to look only at the text. If an email had no subject, we replaced it with a special placeholder. "
-        "Crucially, because some emails were huge—up to 1.6 million characters—and would crash the GPU, we developed "
-        "the Head-and-Tail truncation method. We keep the first 15,000 and the last 15,000 characters and cut the middle. "
-        "This keeps the prompt under 30,000 characters, which easily fits in VRAM, while keeping the introduction and "
-        "the sign-off where attackers usually put their pitch."
+    set_slide_notes(slide7,
+        "Before training, we cleaned the emails. We removed technical headers like SPF and DKIM. "
+        "This forces the models to focus on the email text, not on metadata that can be easily faked. "
+        "We also changed all links to a simple placeholder. "
+        "A big challenge was email length. Some emails were huge—up to 1.6 million characters. If we load them directly, "
+        "they crash the graphics card. To fix this, we created the 'Head-and-Tail' method. "
+        "We keep the first 15,000 characters and the last 15,000 characters, and cut out the middle. "
+        "This keeps the text small enough for memory, but keeps the start and the end where attackers put their tricks and links."
     )
 
     # ----------------------------------------------------
-    # Slide 6: Methodology - Model Selection (Layout 3 - Two Content)
+    # Slide 8: Methodology - Model Selection (Layout 3 - Two Content)
     # ----------------------------------------------------
-    slide6 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide6, "Methodology: Model Selection (25 Models)")
+    slide8 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide8, "Methodology: Model Selection (25 Models)")
     left_items = [
         ("Generative Paradigm (14 Models)", 0, True),
         ("Multilingual Reasoners", 1, True),
@@ -314,7 +397,7 @@ def main():
         ("SSM / Hybrids & Local", 1, True),
         ("Falcon-H1-Tiny-90M, Granite-H-350M, LFM2.5-1.2B, Kumru-2B.", 2, False)
     ]
-    populate_placeholder(slide6.placeholders[1], left_items)
+    populate_placeholder(slide8.placeholders[1], left_items)
     right_items = [
         ("Classification Paradigm (11 Models)", 0, True),
         ("Monolingual Turkish Baselines", 1, True),
@@ -324,21 +407,21 @@ def main():
         ("Next-Generation Encoders", 1, True),
         ("ModernBERT-Base (149M), ModernBERT-Large (395M), mmBERT-Small (140M), mmBERT-Base (307M), TabiBERT (400M).", 2, False)
     ]
-    populate_placeholder(slide6.placeholders[2], right_items)
+    populate_placeholder(slide8.placeholders[2], right_items)
     
-    set_slide_notes(slide6,
-        "We tested a total of 25 different models to get a complete picture. On the generative side, we selected 14 models, "
-        "ranging from Qwen and Gemma to Llama and Phi. We also included newer State Space Models like Falcon-H1 and Liquid "
-        "Models to see if their linear complexity helps, alongside Kumru, which is a Turkish-specific model. On the encoder side, "
-        "we picked 11 models. This includes monolingual Turkish models like BERTurk and SindBERT, as well as multilingual models "
-        "like XLM-RoBERTa and the next-generation ModernBERT and mmBERT."
+    set_slide_notes(slide8,
+        "We tested 25 different models to get a clear comparison. On the generative side, we chose 14 models. "
+        "These include models like Qwen, Gemma, Llama, and Phi. We also tested newer architectures like Falcon-H1, "
+        "which is a State Space Model, and Kumru, which is a Turkish generative model. "
+        "On the encoder side, we chose 11 models. This includes Turkish models like BERTurk and SindBERT, "
+        "and multilingual models like XLM-RoBERTa, ModernBERT, and mmBERT."
     )
 
     # ----------------------------------------------------
-    # Slide 7: Methodology - Hyperparameters (Layout 3 + Visual)
+    # Slide 9: Methodology - Hyperparameters (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide7 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide7, "Methodology: Hyperparameters & Training")
+    slide9 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide9, "Methodology: Hyperparameters & Training")
     left_items = [
         ("Generative QLoRA Settings", 0, True),
         ("Quantization: NF4 (4-bit) for models > 1.5B parameters.", 1, False),
@@ -350,22 +433,23 @@ def main():
         ("Optimizer: standard AdamW, learning rate 2e-5.", 1, False),
         ("Weight decay: 0.01 to prevent overfitting.", 1, False)
     ]
-    populate_placeholder(slide7.placeholders[1], left_items)
-    replace_placeholder_with_image(slide7, 2, os.path.join(fig_dir, "qlora_pipeline_last.png"))
+    populate_placeholder(slide9.placeholders[1], left_items)
+    replace_placeholder_with_image(slide9, 2, os.path.join(fig_dir, "qlora_pipeline_last.png"))
     
-    set_slide_notes(slide7,
-        "To make sure our test was fair, everything was run on a single RTX 4090 with 16 gigabytes of VRAM. "
-        "For the generative models, since they are larger, we used QLoRA fine-tuning with 4-bit quantization for "
-        "anything over 1.5 billion parameters. We targeted all linear layers and trained them for one epoch. "
-        "For the encoders, since they are much smaller, we didn't need any quantization or LoRA. We simply did a "
-        "full fine-tuning of all weights for one epoch with a standard classification head."
+    set_slide_notes(slide9,
+        "To be fair, we trained all models on one graphics card. Generative models are big, so we could not train "
+        "all their weights on our 16 gigabyte memory limit. Instead, we used QLoRA training with 4-bit quantization. "
+        "We targeted all linear layers and trained them for one epoch. "
+        "For the encoder models, since they are much smaller, we did not need quantization or LoRA. "
+        "We simply trained all their weights for one epoch. This is a big difference: encoders allow full training "
+        "on normal hardware, but generative models need shortcuts like QLoRA."
     )
 
     # ----------------------------------------------------
-    # Slide 8: Results - Zero-Shot & Aligned Bias (Layout 3 + Visual)
+    # Slide 10: Results - Zero-Shot & Aligned Bias (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide8 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide8, "Results: Zero-Shot & Aligned Bias")
+    slide10 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide10, "Results: Zero-Shot & Aligned Bias")
     left_items = [
         ("Helpfulness Alignment Bias", 0, True),
         ("Aligned LLMs prioritize conversational responses over format constraints.", 1, False),
@@ -375,22 +459,23 @@ def main():
         ("Kumru-2B was stable in its native Turkish domain (almost 0 errors) but rose to 30% formatting errors on the Mixed set.", 1, False),
         ("Operational Risk: Verbose answers crash automated gateway parsers.", 1, False)
     ]
-    populate_placeholder(slide8.placeholders[1], left_items)
-    replace_placeholder_with_image(slide8, 2, os.path.join(fig_dir, "format_errors.png"))
+    populate_placeholder(slide10.placeholders[1], left_items)
+    replace_placeholder_with_image(slide10, 2, os.path.join(fig_dir, "format_errors.png"))
     
-    set_slide_notes(slide8,
-        "Our first major finding was in the zero-shot tests. Aligned generative models have a strong 'helpfulness bias'—they "
-        "want to explain their answers instead of just outputting a single 0 or 1 as requested. For example, Qwen3 was highly "
-        "accurate when it followed the format, but it failed the format constraint 74% of the time, which would break an "
-        "automated system. We also noticed language drift, where models asked to reply in Turkish would reply in English. "
-        "Kumru, the Turkish model, worked great on Turkish but struggled on English-dominant datasets."
+    set_slide_notes(slide10,
+        "Our first big finding was in the zero-shot tests. Generative models are trained to be helpful assistants. "
+        "Because of this, they struggle to output just a single number like 0 or 1. Instead, they write long answers "
+        "like 'This email is phishing because...'. In an automatic gateway, these long answers break the system. "
+        "For example, Qwen3 was very accurate when it followed instructions, but it failed the format rule 74% of the time. "
+        "We also saw models switch languages, replying in English to Turkish emails. Kumru, the Turkish model, "
+        "worked well on Turkish but made 30% formatting errors on English text."
     )
 
     # ----------------------------------------------------
-    # Slide 9: Results - LoRA Fine-Tuning (Layout 3 + Visual)
+    # Slide 11: Results - LoRA Fine-Tuning (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide9 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide9, "Results: LoRA Capacity & SSM Failures")
+    slide11 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide11, "Results: LoRA Capacity & SSM Failures")
     left_items = [
         ("Floor & Ceiling of Capacity", 0, True),
         ("SmolLM-135M reached a 96.5% F1-score using only 0.24 GB VRAM post-training, proving feasibility for edge filters.", 1, False),
@@ -400,23 +485,23 @@ def main():
         ("Standard LoRA disrupted recurrent memory states of Mamba and Liquid architectures.", 1, False),
         ("Falcon-H1-Tiny-90M formatting errors rose from 32% to 75% post-training.", 1, False)
     ]
-    populate_placeholder(slide9.placeholders[1], left_items)
-    replace_placeholder_with_image(slide9, 2, os.path.join(fig_dir, "vram_distribution.png"))
+    populate_placeholder(slide11.placeholders[1], left_items)
+    replace_placeholder_with_image(slide11, 2, os.path.join(fig_dir, "vram_distribution.png"))
     
-    set_slide_notes(slide9,
-        "When we fine-tuned the generative models, we saw clear limits. SmolLM-135M showed that edge deployment is "
-        "totally possible, getting a 96.5% F1-score on a tiny VRAM footprint of just 0.24 gigabytes. TinyLlama hit the "
-        "performance ceiling at 98.9% F1-score. Scaling to larger models didn't give us much better results but cost "
-        "a lot more VRAM. Also, we had a major failure with State Space Models like Mamba and Liquid Models. Standard LoRA, "
-        "which is made for Transformers, disrupted their internal memory states, causing their formatting errors to jump "
-        "significantly after training."
+    set_slide_notes(slide11,
+        "When we trained the generative models, we saw clear limits. SmolLM-135M showed that local use is possible. "
+        "It got a 96.5% F1-score using only 0.24 gigabytes of memory. TinyLlama hit the limit at a 98.9% F1-score. "
+        "Making the models bigger did not give better results, but used more memory and time. "
+        "Also, we had a major failure with State Space Models like Falcon-H1. Standard LoRA broke their running memory. "
+        "Because of this, Falcon-H1's formatting errors rose from 32% to 75% after training. "
+        "This shows that these new models need special adapters."
     )
 
     # ----------------------------------------------------
-    # Slide 10: Results - Encoder-Only Paradigm (Layout 3 + Visual)
+    # Slide 12: Results - Encoder-Only Paradigm (Layout 3 + Visual)
     # ----------------------------------------------------
-    slide10 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide10, "Results: Encoder-Only Superiority")
+    slide12 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide12, "Results: Encoder-Only Superiority")
     left_items = [
         ("Zero Formatting Errors", 0, True),
         ("All 11 encoders achieved exactly 0 formatting errors by design.", 1, False),
@@ -426,30 +511,31 @@ def main():
         ("Processed Turkish set in 9.1 seconds (3.17 ms per email)—120x faster than equivalent decoders.", 1, False),
         ("Overfitting Paradox: Scaling monolingual Turkish models (SindBERT-Large) caused a performance drop due to lexical memorization.", 1, False)
     ]
-    populate_placeholder(slide10.placeholders[1], left_items)
-    replace_placeholder_with_image(slide10, 2, os.path.join(fig_dir, "latency_vs_f1.png"))
+    populate_placeholder(slide12.placeholders[1], left_items)
+    replace_placeholder_with_image(slide12, 2, os.path.join(fig_dir, "latency_vs_f1.png"))
     
-    set_slide_notes(slide10,
-        "In contrast, the encoder-only models were far superior. First, they had exactly zero formatting errors because "
-        "they use a classification head. Our top performer was mmBERT-base, which achieved the highest F1-score in the entire "
-        "study at 99.49%, using only 1.17 gigabytes of VRAM. For edge deployment, DistilBERT-Turkish was incredibly fast, "
-        "processing the entire Turkish test set in just 9 seconds—that's over 120 times faster than the generative models. "
-        "Finally, we saw that scaling up monolingual models like SindBERT-Large actually hurt performance due to overfitting "
-        "on specific Turkish words, whereas multilingual pretraining in mmBERT was much more stable."
+    set_slide_notes(slide12,
+        "In contrast, encoder models were much better. First, they had zero formatting errors because they use "
+        "a classification head. Our best model was mmBERT-base. It got a 99.49% F1-score using only 1.17 gigabytes of memory. "
+        "For fast filtering, DistilBERT-Turkish was extremely fast. It checked the Turkish data in just 9 seconds. "
+        "This is 120 times faster than generative models. "
+        "We also saw that bigger Turkish-only models like SindBERT-Large got worse results. They overfit by memorizing "
+        "specific Turkish words. Multilingual models like mmBERT were much more stable because phishing detection is about "
+        "finding the attacker's intent, not checking spelling."
     )
 
     # ----------------------------------------------------
-    # Slide 11: Quantitative Comparison Table (Layout 1)
+    # Slide 13: Quantitative Comparison Table (Layout 1)
     # ----------------------------------------------------
-    slide11 = prs.slides.add_slide(prs.slide_layouts[1])
-    set_slide_title(slide11, "Quantitative Comparison of Best Models")
+    slide13 = prs.slides.add_slide(prs.slide_layouts[1])
+    set_slide_title(slide13, "Quantitative Comparison of Best Models")
     
     left_t = Inches(0.5)
     top_t = Inches(1.6)
     width_t = Inches(12.33)
     height_t = Inches(4.5)
     
-    table_shape = slide11.shapes.add_table(7, 7, left_t, top_t, width_t, height_t)
+    table_shape = slide13.shapes.add_table(7, 7, left_t, top_t, width_t, height_t)
     table = table_shape.table
     
     # Set custom column widths
@@ -509,19 +595,20 @@ def main():
                 cell.fill.fore_color.rgb = RGBColor(255, 255, 255)
                 p.font.color.rgb = RGBColor(71, 85, 105)
                 
-    set_slide_notes(slide11,
-        "This table gives a clear side-by-side comparison of the best models. You can see that the encoders, "
-        "highlighted in grey, dominate the performance metrics. They have the highest F1-scores, use very little VRAM, "
-        "and have zero formatting errors. On the other hand, the generative decoders are much larger, use more VRAM, "
-        "and struggle with formatting—for example, TinyLlama and Kumru had over 4,000 formatting errors on the Mixed dataset. "
-        "This table makes it very clear why encoders are the better choice for local security gateways."
+    set_slide_notes(slide13,
+        "This table shows the comparison of the best models. The top three rows are encoder models, and the bottom "
+        "three are generative models. You can see a huge difference in formatting errors. The generative models "
+        "made thousands of errors. For example, Kumru-2B had over 5,300 errors on the Mixed dataset. "
+        "Encoders had zero formatting errors. Also, encoders got higher F1-scores while using much less memory. "
+        "mmBERT-base used only 1.17 gigabytes of memory, while Kumru used 4.37. "
+        "This table shows why encoders are the best choice for local gateways."
     )
-
+ 
     # ----------------------------------------------------
-    # Slide 12: Qualitative Analysis & Persuasion (Layout 3 - Two Content)
+    # Slide 14: Qualitative Analysis & Persuasion (Layout 3 - Two Content)
     # ----------------------------------------------------
-    slide12 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide12, "Qualitative Error Analysis: Social Engineering")
+    slide14 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide14, "Qualitative Error Analysis: Social Engineering")
     left_items = [
         ("The Urgency Trap", 0, True),
         ("Sub-billion causal models failed to distinguish legitimate IT alerts from urgent phishing warnings.", 1, False),
@@ -530,30 +617,30 @@ def main():
         ("Gemma and Phi showed inherent 'obedient bias'.", 1, False),
         ("Authoritative greetings ('Board of Directors urgent request') caused models to classify emails as safe (Class 0), ignoring subsequent threats.", 1, False)
     ]
-    populate_placeholder(slide12.placeholders[1], left_items)
+    populate_placeholder(slide14.placeholders[1], left_items)
     right_items = [
         ("Bidirectional Attention Resilience", 0, True),
         ("Masked encoder models (SindBERT, ModernBERT) were highly resistant to these social engineering tricks.", 1, False),
         ("Bidirectional self-attention layers simultaneously correlate the authoritative tone with the subsequent financial transaction anomaly.", 1, False),
         ("Prevents local context manipulation that deceives left-to-right causal decoders.", 1, False)
     ]
-    populate_placeholder(slide12.placeholders[2], right_items)
+    populate_placeholder(slide14.placeholders[2], right_items)
     
-    set_slide_notes(slide12,
-        "We also wanted to see how the models perform against psychological tricks. We noticed that small generative models "
-        "fall into what we call the 'Urgency Trap'—they can't tell a real IT security alert apart from a fake one if the "
-        "grammar is perfect. They also showed an 'Authority Paradox' where they believed authoritative greetings, like "
-        "'Urgent request from the CEO,' and ignored the malicious bank link at the end. The encoder models, thanks to "
-        "their bidirectional attention, were much more resilient because they analyze the entire email context at once, "
-        "linking the authoritative tone to the transaction request."
+    set_slide_notes(slide14,
+        "We also looked at how models handle tricks like social engineering. We found two main errors in generative models. "
+        "First, the 'Urgency Trap'. Small models flag safe IT emails as phishing if they use urgent words like 'immediately'. "
+        "Second, the 'Authority Paradox'. Since they are trained to obey, if a phishing email starts with 'This is an urgent "
+        "request from the Board of Directors', the model believes it and says the email is safe, ignoring the bad link. "
+        "Encoders do not make this mistake. They look at the whole text at once. They connect the authoritative tone with the "
+        "bad link and catch the threat."
     )
 
     # ----------------------------------------------------
-    # Slide 13: Explainability - Dual-Layer XAI (DLIF) Methodology
+    # Slide 15: Explainability - Dual-Layer XAI (DLIF) Methodology
     # ----------------------------------------------------
-    slide13 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide13, "Explainability: Dual-Layer XAI (DLIF)")
-    left_items13 = [
+    slide15 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide15, "Explainability: Dual-Layer XAI (DLIF)")
+    left_items15 = [
         ("Dual-Layer Interpretability Framework", 0, True),
         ("Combines mmBERT attention weights (Intuition Layer) and Llama-3.2 chain-of-thought (Reasoning Layer).", 1, False),
         ("Aims to prevent 'right for the wrong reason' errors in automated email classification.", 1, False),
@@ -561,9 +648,9 @@ def main():
         ("Fragment-merging pipeline prevents character split bugs (ı, ş, ğ) on visual heatmaps.", 1, False),
         ("Maps raw sub-byte tokens back to clean human-readable words.", 1, False)
     ]
-    populate_placeholder(slide13.placeholders[1], left_items13)
+    populate_placeholder(slide15.placeholders[1], left_items15)
     
-    right_items13 = [
+    right_items15 = [
         ("Visual Intuition vs. Causal Reasoning", 0, True),
         ("Intuition: Attention maps highlight semantic anchors (e.g. urgency words).", 1, False),
         ("Reasoning: Causal decoders verbalize the step-by-step logic behind the threat decision.", 1, False),
@@ -571,23 +658,25 @@ def main():
         ("The text explanations generated by Llama-3.2 allowed us to identify the 'Link Sensitivity' shortcut bias.", 1, False),
         ("Mitigates black-box risks, making decisions auditable for security analysts.", 1, False)
     ]
-    populate_placeholder(slide13.placeholders[2], right_items13)
+    populate_placeholder(slide15.placeholders[2], right_items15)
     
-    set_slide_notes(slide13,
-        "To address the 'black-box' nature of deep learning, we built the Dual-Layer Interpretability Framework. "
-        "We combine the visual attention of mmBERT as an 'Intuition Layer' with the text explanations of Llama-3.2 as a 'Reasoning Layer'. "
-        "This prevents 'right for the wrong reason' errors. We also fixed a tokenizer issue that was splitting Turkish characters, "
-        "ensuring clean visualizations. Next, we will look at how this works in practice with two concrete examples."
+    set_slide_notes(slide15,
+        "To help security teams trust these models, we built a tool called DLIF. It combines visual maps and text "
+        "explanations. The first part is the 'Intuition Layer'. We extract attention weights from mmBERT to show which words "
+        "the model focused on. The second part is the 'Reasoning Layer'. We pass the email to Llama-3.2, and it writes a simple "
+        "explanation of why the email is bad. We also fixed a Turkish language issue. The tokenizer broke Turkish letters "
+        "like 'ı' and 'ş', making visual maps look broken. We wrote a script to merge these letters back into clean "
+        "Turkish words. Let's see how this looks."
     )
 
     # ----------------------------------------------------
-    # Slide 14: DLIF Qualitative Examples (Safe vs. Phishing) - Full Width
+    # Slide 16: DLIF Qualitative Examples (Safe vs. Phishing) - Full Width
     # ----------------------------------------------------
-    slide14 = prs.slides.add_slide(prs.slide_layouts[1])
-    set_slide_title(slide14, "DLIF Qualitative Examples: Safe vs. Phishing")
+    slide16 = prs.slides.add_slide(prs.slide_layouts[1])
+    set_slide_title(slide16, "DLIF Qualitative Examples: Safe vs. Phishing")
     
     # Remove default body placeholders in Layout 1
-    for ph in list(slide14.placeholders):
+    for ph in list(slide16.placeholders):
         if ph.placeholder_format.idx != 0:
             sp = ph.element
             sp.getparent().remove(sp)
@@ -602,24 +691,25 @@ def main():
         top_img = Inches(1.6)
         width_img = Inches(5.9)
         
-        slide14.shapes.add_picture(img1_path, left1, top_img, width=width_img)
-        slide14.shapes.add_picture(img2_path, left2, top_img, width=width_img)
+        slide16.shapes.add_picture(img1_path, left1, top_img, width=width_img)
+        slide16.shapes.add_picture(img2_path, left2, top_img, width=width_img)
     else:
         print("Warning: One of the interpretability images was missing.")
         
-    set_slide_notes(slide14,
-        "On this slide, you can see two real-world examples from our framework. On the left is a safe email, where mmBERT "
-        "highlights standard academic greetings and the METU domain, while Llama explains in Turkish that it is a safe event invite. "
-        "On the right is a phishing email. Here, mmBERT flags urgency triggers like 'dondurulacaktır' and the external link, "
-        "while Llama points out the credential theft attempt. Placing these side-by-side clearly demonstrates how the model "
-        "distinguishes intent."
+    set_slide_notes(slide16,
+        "Here are two examples from our tool. These show the visual attention of mmBERT. Darker cells mean the model focused "
+        "more on those words. On the left is a safe email. The model focuses on normal words like 'Sayın Prof. Dr.'. "
+        "Llama reads this and explains that it is a normal meeting invite. On the right is a phishing email. The visual map "
+        "changes. The dark spots are on words like 'dondurulacaktır' (which means 'will be frozen') and 'ivedilikle' "
+        "(which means 'urgently'), and on the link. This shows the model is focusing on the threat. Llama explains that "
+        "the combination of urgency and a link is a phishing attempt. This helps analysts check and trust the model immediately."
     )
 
     # ----------------------------------------------------
-    # Slide 15: Conclusions, Limitations & Future Work (Merged Slide 15 - Layout 3)
+    # Slide 17: Conclusions, Limitations & Future Work (Merged Slide 15 - Layout 3)
     # ----------------------------------------------------
-    slide15 = prs.slides.add_slide(prs.slide_layouts[3])
-    set_slide_title(slide15, "Conclusions, Limitations & Future Work")
+    slide17 = prs.slides.add_slide(prs.slide_layouts[3])
+    set_slide_title(slide17, "Conclusions, Limitations & Future Work")
     left_items = [
         ("Conclusions & Contributions", 0, True),
         ("Encoders (<500M) represent the optimal edge choice, beating decoders in accuracy, speed, and format safety.", 1, False),
@@ -629,7 +719,7 @@ def main():
         ("Windows restricted training to standard SFTTrainer, lacking Linux-exclusive Unsloth optimizations.", 1, False),
         ("GPU constrained to single 16GB VRAM, limiting models to <= 4B parameters.", 1, False)
     ]
-    populate_placeholder(slide15.placeholders[1], left_items)
+    populate_placeholder(slide17.placeholders[1], left_items)
     
     right_items = [
         ("Future Research Directions", 0, True),
@@ -640,51 +730,52 @@ def main():
         ("Green AI Metrics", 1, True),
         ("Measure physical power consumption (Watts) for edge deployments to evaluate hardware sustainability.", 2, False)
     ]
-    populate_placeholder(slide15.placeholders[2], right_items)
+    populate_placeholder(slide17.placeholders[2], right_items)
     
-    set_slide_notes(slide15,
-        "To wrap up, our main conclusion is that fine-tuned encoders under 500 million parameters are the best choice for "
-        "edge security. We've contributed a new Turkish dataset, OLTA-TR, and our dual-layer explanation tool. Our main "
-        "limitations were training on Windows, which prevented us from using speed-up libraries like Unsloth, and having "
-        "a single 16 gigabyte GPU. In the future, we want to look at multimodal phishing—like QR code scans—using lightweight "
-        "vision models, test 1-bit models on dedicated NPUs, and measure the physical power usage of these models for green computing."
+    set_slide_notes(slide17,
+        "To summarize, small encoder models are the best choice for local email security. Our work contributes "
+        "the OLTA-TR Turkish dataset, a test of 25 models, and the DLIF explanation tool. We had two limits. "
+        "First, using Windows prevented us from using speed-up tools like Unsloth. Second, our graphics card memory limited "
+        "us to generative models under 4 billion parameters. In the future, we want to test three things. First, phishing with "
+        "QR codes and PDFs. Second, testing very small 1-bit models on special hardware to make generative models faster. "
+        "Third, measuring real electricity use in watts to see the environmental cost of these systems."
     )
 
     # ----------------------------------------------------
-    # Slide 16: Thank You & Q&A (Layout 0) - Manually Styled
+    # Slide 18: Thank You & Q&A (Layout 0) - Manually Styled
     # ----------------------------------------------------
-    slide16 = prs.slides.add_slide(prs.slide_layouts[0])
+    slide18 = prs.slides.add_slide(prs.slide_layouts[0])
     
     # Delete default placeholders
-    for ph in list(slide16.placeholders):
+    for ph in list(slide18.placeholders):
         sp = ph.element
         sp.getparent().remove(sp)
         
     # Custom Title box
-    t_box = slide16.shapes.add_textbox(Inches(0.75), Inches(1.5), Inches(11.83), Inches(1.5))
-    tf_t16 = t_box.text_frame
-    tf_t16.word_wrap = True
-    tf_t16.margin_top = Inches(0)
-    tf_t16.margin_bottom = Inches(0)
-    tf_t16.margin_left = Inches(0)
-    tf_t16.margin_right = Inches(0)
+    t_box = slide18.shapes.add_textbox(Inches(0.75), Inches(1.5), Inches(11.83), Inches(1.5))
+    tf_t18 = t_box.text_frame
+    tf_t18.word_wrap = True
+    tf_t18.margin_top = Inches(0)
+    tf_t18.margin_bottom = Inches(0)
+    tf_t18.margin_left = Inches(0)
+    tf_t18.margin_right = Inches(0)
     
-    p_t16 = tf_t16.paragraphs[0]
-    p_t16.text = "Thank You for Your Time!"
-    p_t16.font.name = 'Segoe UI'
-    p_t16.font.size = Pt(36)
-    p_t16.font.bold = True
-    p_t16.font.color.rgb = dark_title_color
-    p_t16.alignment = PP_ALIGN.LEFT
+    p_t18 = tf_t18.paragraphs[0]
+    p_t18.text = "Thank You for Your Time!"
+    p_t18.font.name = 'Segoe UI'
+    p_t18.font.size = Pt(36)
+    p_t18.font.bold = True
+    p_t18.font.color.rgb = dark_title_color
+    p_t18.alignment = PP_ALIGN.LEFT
     
     # Custom Subtitle box
-    s_box = slide16.shapes.add_textbox(Inches(0.75), Inches(3.2), Inches(11.83), Inches(2.5))
-    tf_s16 = s_box.text_frame
-    tf_s16.word_wrap = True
-    tf_s16.margin_top = Inches(0)
-    tf_s16.margin_bottom = Inches(0)
-    tf_s16.margin_left = Inches(0)
-    tf_s16.margin_right = Inches(0)
+    s_box = slide18.shapes.add_textbox(Inches(0.75), Inches(3.2), Inches(11.83), Inches(2.5))
+    tf_s18 = s_box.text_frame
+    tf_s18.word_wrap = True
+    tf_s18.margin_top = Inches(0)
+    tf_s18.margin_bottom = Inches(0)
+    tf_s18.margin_left = Inches(0)
+    tf_s18.margin_right = Inches(0)
     
     qa_lines = [
         ("Questions & Comments?", True, 20, Pt(12)),
@@ -693,9 +784,9 @@ def main():
     ]
     for i, (text, bold, size, space) in enumerate(qa_lines):
         if i == 0:
-            p = tf_s16.paragraphs[0]
+            p = tf_s18.paragraphs[0]
         else:
-            p = tf_s16.add_paragraph()
+            p = tf_s18.add_paragraph()
         p.text = text
         p.font.name = 'Segoe UI'
         p.font.size = Pt(size)
@@ -704,9 +795,10 @@ def main():
         p.alignment = PP_ALIGN.LEFT
         p.space_after = space
         
-    set_slide_notes(slide16,
-        "Thank you very much for your time and for listening to my presentation today. I want to thank my advisor, "
-        "Dr. Aybar Can Acar, and the jury members for their guidance. I'm now open to any questions or comments you might have."
+    set_slide_notes(slide18,
+        "Thank you very much for your time and for listening to my presentation. "
+        "I want to thank my advisor, Dr. Aybar Can Acar, and the jury members for their help. "
+        "I am now ready for your questions and comments."
     )
 
     # Save presentation
