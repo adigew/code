@@ -54,4 +54,4 @@ def inspect_pptx(file_path):
                 print(f"    Picture: dimensions {width:.2f}x{height:.2f}")
 
 if __name__ == "__main__":
-    inspect_pptx("thesis_presentation.pptx")
+    inspect_pptx("thesis_presentation - Copy.pptx")

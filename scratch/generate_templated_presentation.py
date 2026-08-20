@@ -6,13 +6,33 @@ from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
+from pptx.oxml.xmlchemy import OxmlElement
+
 def delete_all_slides(prs):
     for i in range(len(prs.slides)-1, -1, -1):
         slide_id = prs.slides._sldIdLst[i].id
         prs.part.drop_rel(prs.slides._sldIdLst[i].rId)
         del prs.slides._sldIdLst[i]
 
-def set_slide_title(slide, text):
+def make_bullet_paragraph(p, level, bullet_char="•"):
+    p.level = level
+    pPr = p._p.get_or_add_pPr()
+    if level == 1:
+        pPr.set('marL', '628650')
+        pPr.set('indent', '-171450')
+    elif level == 2:
+        pPr.set('marL', '914400')
+        pPr.set('indent', '-171450')
+        
+    buFont = OxmlElement('a:buFont')
+    buFont.set('typeface', 'Arial')
+    pPr.append(buFont)
+    
+    buChar = OxmlElement('a:buChar')
+    buChar.set('char', bullet_char)
+    pPr.append(buChar)
+
+def set_slide_title(slide, text, title_coords=None):
     if slide.shapes.title:
         title_shape = slide.shapes.title
         title_shape.text = text
@@ -26,6 +46,9 @@ def set_slide_title(slide, text):
         p.font.name = 'Segoe UI'
         p.font.size = Pt(26) # Compact title
         p.font.bold = True
+        
+        if title_coords:
+            title_shape.left, title_shape.top, title_shape.width, title_shape.height = title_coords
 
 def populate_placeholder(placeholder, items, is_title_slide=False, font_color=None):
     tf = placeholder.text_frame
@@ -110,10 +133,10 @@ def set_slide_notes(slide, notes_text):
         print(f"Error setting notes: {e}")
 
 def add_top_columns_and_bottom_image_slide(prs, title_text, left_items, right_items, image_path,
-                                           left_box_coords, right_box_coords, image_coords):
+                                           left_box_coords, right_box_coords, image_coords, title_coords=None):
     # Use Layout 1 (Title and Content)
     slide = prs.slides.add_slide(prs.slide_layouts[1])
-    set_slide_title(slide, title_text)
+    set_slide_title(slide, title_text, title_coords)
     
     # Remove default body placeholder
     for ph in list(slide.placeholders):
@@ -144,6 +167,7 @@ def add_top_columns_and_bottom_image_slide(prs, title_text, left_items, right_it
         else:
             p.font.size = Pt(9.5)
             p.space_after = Pt(1)
+            make_bullet_paragraph(p, level)
             
     # Column 2
     col2_box = slide.shapes.add_textbox(*right_box_coords)
@@ -168,6 +192,7 @@ def add_top_columns_and_bottom_image_slide(prs, title_text, left_items, right_it
         else:
             p.font.size = Pt(9.5)
             p.space_after = Pt(1)
+            make_bullet_paragraph(p, level)
             
     # Add large centered image at the bottom
     if os.path.exists(image_path):
@@ -445,6 +470,7 @@ def main():
         ("First parametric, Turkish phishing corpus (18,305 samples).", 1, False),
         ("Generated using DeepSeek-V3.1, DeepSeek-R1, GPT-oss, Gemini Flash.", 1, False),
         ("Persuasion: Mapped to Cialdini's 7 Principles.", 1, False),
+        ("Triggers: Authority (executives/IT), Urgency (immediate action), Reciprocity (vouchers).", 2, False),
         ("Openly published on Zenodo (DOI: 10.5281/zenodo.19472163).", 1, False)
     ]
     slide6 = add_top_columns_and_bottom_image_slide(
@@ -455,7 +481,8 @@ def main():
         os.path.join(fig_dir, "dataset_dashboard.png"),
         (Inches(0.23), Inches(0.83), Inches(6.00), Inches(0.76)),
         (Inches(5.16), Inches(0.78), Inches(6.00), Inches(1.80)),
-        (Inches(1.30), Inches(1.86), Inches(6.97), Inches(4.80))
+        (Inches(1.30), Inches(1.86), Inches(6.97), Inches(4.80)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.44))
     )
     
     set_slide_notes(slide6,
@@ -464,9 +491,14 @@ def main():
         "We removed old emails like the Enron dataset to make sure the data is modern. "
         "Second, to fix the Turkish data gap, we created the OLTA-TR dataset. It is hard to find real phishing emails "
         "due to privacy, so we generated over 18,000 high-quality Turkish emails using Gemini and DeepSeek. "
-        "We used Cialdini's seven principles of persuasion to guide this. This means the emails contain realistic tricks "
-        "like fake urgency or fake authority across six different business areas. We also published this dataset openly "
-        "on Zenodo to support future research in the cybersecurity community."
+        "We used Cialdini's seven principles of persuasion to guide this generation process. These principles are psychological "
+        "triggers used in social engineering to manipulate victims: "
+        "1) Authority, where emails impersonate management or IT departments; "
+        "2) Urgency and Scarcity, which push the victim to act quickly, for example, warning of immediate account suspension; "
+        "3) Reciprocity, which offers a fake benefit like a reward voucher to trigger compliance; "
+        "and 4) Social Proof, which exploits colleague compliance. "
+        "By mapping these persuasion categories across six business domains, we created a highly realistic attack corpus. "
+        "Finally, we published this dataset openly on Zenodo to support future research in the cybersecurity community."
     )
 
     # ----------------------------------------------------
@@ -492,7 +524,8 @@ def main():
         os.path.join(fig_dir, "body_length_kde.png"),
         (Inches(0.20), Inches(0.98), Inches(5.44), Inches(1.24)),
         (Inches(5.39), Inches(0.98), Inches(4.17), Inches(0.99)),
-        (Inches(2.09), Inches(2.65), Inches(6.17), Inches(3.87))
+        (Inches(2.09), Inches(2.65), Inches(6.17), Inches(3.87)),
+        (Inches(0.50), Inches(0.05), Inches(8.09), Inches(0.55))
     )
     
     set_slide_notes(slide7,
@@ -570,7 +603,8 @@ def main():
         os.path.join(fig_dir, "qlora_pipeline_last.png"),
         (Inches(0.24), Inches(1.19), Inches(4.89), Inches(0.93)),
         (Inches(5.31), Inches(1.22), Inches(6.00), Inches(0.76)),
-        (Inches(1.54), Inches(2.45), Inches(7.20), Inches(4.12))
+        (Inches(1.54), Inches(2.45), Inches(7.20), Inches(4.12)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
     )
     
     set_slide_notes(slide9,
@@ -605,7 +639,8 @@ def main():
         os.path.join(fig_dir, "format_errors.png"),
         (Inches(0.50), Inches(1.20), Inches(4.19), Inches(0.90)),
         (Inches(4.76), Inches(1.20), Inches(4.74), Inches(1.24)),
-        (Inches(1.30), Inches(2.73), Inches(7.20), Inches(3.93))
+        (Inches(1.30), Inches(2.73), Inches(7.20), Inches(3.93)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
     )
     
     set_slide_notes(slide10,
@@ -640,7 +675,8 @@ def main():
         os.path.join(fig_dir, "vram_distribution.png"),
         (Inches(0.50), Inches(1.20), Inches(4.74), Inches(1.08)),
         (Inches(5.31), Inches(1.20), Inches(3.87), Inches(0.90)),
-        (Inches(1.23), Inches(2.57), Inches(7.54), Inches(4.11))
+        (Inches(1.23), Inches(2.57), Inches(7.54), Inches(4.11)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
     )
     
     set_slide_notes(slide11,
@@ -677,7 +713,8 @@ def main():
         os.path.join(fig_dir, "latency_vs_f1.png"),
         (Inches(0.20), Inches(1.23), Inches(4.42), Inches(0.98)),
         (Inches(4.76), Inches(1.23), Inches(4.80), Inches(1.14)),
-        (Inches(1.39), Inches(2.57), Inches(7.20), Inches(4.32))
+        (Inches(1.39), Inches(2.57), Inches(7.20), Inches(4.32)),
+        (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.52))
     )
     
     set_slide_notes(slide12,
@@ -691,11 +728,14 @@ def main():
         "finding the attacker's intent, not checking spelling."
     )
 
-    # ----------------------------------------------------
-    # Slide 13: Quantitative Comparison Table (Layout 1)
-    # ----------------------------------------------------
     slide13 = prs.slides.add_slide(prs.slide_layouts[1])
     set_slide_title(slide13, "Quantitative Comparison of Best Models")
+    
+    # Remove default body placeholders in Layout 1
+    for ph in list(slide13.placeholders):
+        if ph.placeholder_format.idx != 0:
+            sp = ph.element
+            sp.getparent().remove(sp)
     
     left_t = Inches(0.5)
     top_t = Inches(1.6)
@@ -853,7 +893,7 @@ def main():
     # Slide 16: DLIF Qualitative Example: Safe Email - Full Width Centered
     # ----------------------------------------------------
     slide16 = prs.slides.add_slide(prs.slide_layouts[1])
-    set_slide_title(slide16, "DLIF Qualitative Example: Safe Email")
+    set_slide_title(slide16, "DLIF Qualitative Example: Safe Email", (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.49)))
     
     # Remove default body placeholders in Layout 1
     for ph in list(slide16.placeholders):
@@ -886,7 +926,7 @@ def main():
     # Slide 16b: DLIF Qualitative Example: Phishing Email - Full Width Centered
     # ----------------------------------------------------
     slide16b = prs.slides.add_slide(prs.slide_layouts[1])
-    set_slide_title(slide16b, "DLIF Qualitative Example: Phishing Email")
+    set_slide_title(slide16b, "DLIF Qualitative Example: Phishing Email", (Inches(0.50), Inches(0.16), Inches(8.09), Inches(0.44)))
     
     # Remove default body placeholders in Layout 1
     for ph in list(slide16b.placeholders):
