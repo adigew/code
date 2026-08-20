@@ -340,7 +340,8 @@ def main():
         ("OLTA-TR Turkish Dataset", 0, True),
         ("First parametric, Turkish phishing corpus (18,305 samples).", 1, False),
         ("Generated using DeepSeek-V3.1, DeepSeek-R1, GPT-oss, Gemini Flash.", 1, False),
-        ("Persuasion: Mapped to Cialdini's 7 Principles.", 1, False)
+        ("Persuasion: Mapped to Cialdini's 7 Principles.", 1, False),
+        ("Openly published on Zenodo (DOI: 10.5281/zenodo.19472163).", 1, False)
     ]
     populate_placeholder(slide6.placeholders[1], left_items)
     replace_placeholder_with_image(slide6, 2, os.path.join(fig_dir, "dataset_dashboard.png"))
@@ -352,7 +353,8 @@ def main():
         "Second, to fix the Turkish data gap, we created the OLTA-TR dataset. It is hard to find real phishing emails "
         "due to privacy, so we generated over 18,000 high-quality Turkish emails using Gemini and DeepSeek. "
         "We used Cialdini's seven principles of persuasion to guide this. This means the emails contain realistic tricks "
-        "like fake urgency or fake authority across six different business areas."
+        "like fake urgency or fake authority across six different business areas. We also published this dataset openly "
+        "on Zenodo to support future research in the cybersecurity community."
     )
 
     # ----------------------------------------------------
@@ -374,8 +376,9 @@ def main():
     replace_placeholder_with_image(slide7, 2, os.path.join(fig_dir, "body_length_kde.png"))
     
     set_slide_notes(slide7,
-        "Before training, we cleaned the emails. We removed technical headers like SPF and DKIM. "
-        "This forces the models to focus on the email text, not on metadata that can be easily faked. "
+        "Before training, we cleaned the emails. We removed technical headers like SPF and DKIM, "
+        "which are security systems that verify the sender's identity. We remove them because attackers "
+        "can fake these headers, and we want the models to focus on the actual email text, not on metadata. "
         "We also changed all links to a simple placeholder. "
         "A big challenge was email length. Some emails were huge—up to 1.6 million characters. If we load them directly, "
         "they crash the graphics card. To fix this, we created the 'Head-and-Tail' method. "
@@ -438,8 +441,9 @@ def main():
     
     set_slide_notes(slide9,
         "To be fair, we trained all models on one graphics card. Generative models are big, so we could not train "
-        "all their weights on our 16 gigabyte memory limit. Instead, we used QLoRA training with 4-bit quantization. "
-        "We targeted all linear layers and trained them for one epoch. "
+        "all their weights on our 16 gigabyte memory limit. Instead, we used QLoRA training with 4-bit quantization, "
+        "which is a shortcut method that only updates a small part of the model to save memory. "
+        "We targeted all linear layers and trained them for one epoch, which means one full cycle of the training data. "
         "For the encoder models, since they are much smaller, we did not need quantization or LoRA. "
         "We simply trained all their weights for one epoch. This is a big difference: encoders allow full training "
         "on normal hardware, but generative models need shortcuts like QLoRA."
@@ -463,7 +467,8 @@ def main():
     replace_placeholder_with_image(slide10, 2, os.path.join(fig_dir, "format_errors.png"))
     
     set_slide_notes(slide10,
-        "Our first big finding was in the zero-shot tests. Generative models are trained to be helpful assistants. "
+        "Our first big finding was in the zero-shot tests—which means testing the models directly without any training. "
+        "Generative models are trained to be helpful assistants. "
         "Because of this, they struggle to output just a single number like 0 or 1. Instead, they write long answers "
         "like 'This email is phishing because...'. In an automatic gateway, these long answers break the system. "
         "For example, Qwen3 was very accurate when it followed instructions, but it failed the format rule 74% of the time. "
@@ -490,9 +495,11 @@ def main():
     
     set_slide_notes(slide11,
         "When we trained the generative models, we saw clear limits. SmolLM-135M showed that local use is possible. "
-        "It got a 96.5% F1-score using only 0.24 gigabytes of memory. TinyLlama hit the limit at a 98.9% F1-score. "
+        "It got a 96.5% F1-score—which is our main metric for accuracy—using only 0.24 gigabytes of memory. "
+        "TinyLlama hit the limit at a 98.9% F1-score. "
         "Making the models bigger did not give better results, but used more memory and time. "
-        "Also, we had a major failure with State Space Models like Falcon-H1. Standard LoRA broke their running memory. "
+        "Also, we had a major failure with State Space Models like Falcon-H1. Standard LoRA broke their running memory, "
+        "which is the continuous state that tracks sequence context. "
         "Because of this, Falcon-H1's formatting errors rose from 32% to 75% after training. "
         "This shows that these new models need special adapters."
     )
@@ -516,7 +523,8 @@ def main():
     
     set_slide_notes(slide12,
         "In contrast, encoder models were much better. First, they had zero formatting errors because they use "
-        "a classification head. Our best model was mmBERT-base. It got a 99.49% F1-score using only 1.17 gigabytes of memory. "
+        "a classification head, which is a direct decision-making layer at the end of the model. "
+        "Our best model was mmBERT-base. It got a 99.49% F1-score using only 1.17 gigabytes of memory. "
         "For fast filtering, DistilBERT-Turkish was extremely fast. It checked the Turkish data in just 9 seconds. "
         "This is 120 times faster than generative models. "
         "We also saw that bigger Turkish-only models like SindBERT-Large got worse results. They overfit by memorizing "
@@ -598,7 +606,8 @@ def main():
     set_slide_notes(slide13,
         "This table shows the comparison of the best models. The top three rows are encoder models, and the bottom "
         "three are generative models. You can see a huge difference in formatting errors. The generative models "
-        "made thousands of errors. For example, Kumru-2B had over 5,300 errors on the Mixed dataset. "
+        "made thousands of errors. For example, Kumru-2B had over 5,300 errors on the Mixed dataset, "
+        "which contains both English and Turkish emails. "
         "Encoders had zero formatting errors. Also, encoders got higher F1-scores while using much less memory. "
         "mmBERT-base used only 1.17 gigabytes of memory, while Kumru used 4.37. "
         "This table shows why encoders are the best choice for local gateways."
@@ -664,16 +673,16 @@ def main():
         "To help security teams trust these models, we built a tool called DLIF. It combines visual maps and text "
         "explanations. The first part is the 'Intuition Layer'. We extract attention weights from mmBERT to show which words "
         "the model focused on. The second part is the 'Reasoning Layer'. We pass the email to Llama-3.2, and it writes a simple "
-        "explanation of why the email is bad. We also fixed a Turkish language issue. The tokenizer broke Turkish letters "
-        "like 'ı' and 'ş', making visual maps look broken. We wrote a script to merge these letters back into clean "
-        "Turkish words. Let's see how this looks."
+        "explanation of why the email is bad. We also fixed a Turkish language issue. The tokenizer, which is the system that "
+        "breaks text into smaller pieces for the AI, broke Turkish letters like 'ı' and 'ş', making visual maps look broken. "
+        "We wrote a script to merge these letters back into clean Turkish words. Let's see how this looks."
     )
 
     # ----------------------------------------------------
-    # Slide 16: DLIF Qualitative Examples (Safe vs. Phishing) - Full Width
+    # Slide 16: DLIF Qualitative Example: Safe Email - Full Width Centered
     # ----------------------------------------------------
     slide16 = prs.slides.add_slide(prs.slide_layouts[1])
-    set_slide_title(slide16, "DLIF Qualitative Examples: Safe vs. Phishing")
+    set_slide_title(slide16, "DLIF Qualitative Example: Safe Email")
     
     # Remove default body placeholders in Layout 1
     for ph in list(slide16.placeholders):
@@ -681,28 +690,54 @@ def main():
             sp = ph.element
             sp.getparent().remove(sp)
             
-    # Add the two images side-by-side at a large scale
     img1_path = os.path.join(fig_dir, "phishing_interpretability_final_1.png")
-    img2_path = os.path.join(fig_dir, "phishing_interpretability_final_2.png")
     
-    if os.path.exists(img1_path) and os.path.exists(img2_path):
-        left1 = Inches(0.5)
-        left2 = Inches(6.9)
-        top_img = Inches(1.6)
-        width_img = Inches(5.9)
-        
-        slide16.shapes.add_picture(img1_path, left1, top_img, width=width_img)
-        slide16.shapes.add_picture(img2_path, left2, top_img, width=width_img)
+    if os.path.exists(img1_path):
+        left_img = Inches(3.4)
+        top_img = Inches(1.5)
+        width_img = Inches(6.5)
+        slide16.shapes.add_picture(img1_path, left_img, top_img, width=width_img)
     else:
-        print("Warning: One of the interpretability images was missing.")
+        print("Warning: Safe email interpretability image was missing.")
         
     set_slide_notes(slide16,
-        "Here are two examples from our tool. These show the visual attention of mmBERT. Darker cells mean the model focused "
-        "more on those words. On the left is a safe email. The model focuses on normal words like 'Sayın Prof. Dr.'. "
-        "Llama reads this and explains that it is a normal meeting invite. On the right is a phishing email. The visual map "
-        "changes. The dark spots are on words like 'dondurulacaktır' (which means 'will be frozen') and 'ivedilikle' "
-        "(which means 'urgently'), and on the link. This shows the model is focusing on the threat. Llama explains that "
-        "the combination of urgency and a link is a phishing attempt. This helps analysts check and trust the model immediately."
+        "Here is the first example from our DLIF tool, showing a safe email. On the left column of the image, we see "
+        "mmBERT's visual attention, and on the right, Llama's visual attention. At the bottom is Llama's text explanation. "
+        "For this safe email, mmBERT correctly predicts it is legitimate, focusing on normal words like 'Sayın Prof. Dr.'. "
+        "However, Llama-3.2 incorrectly predicts phishing. The visual heatmap on the right shows exactly why: Llama's attention "
+        "is focused heavily on the link placeholder at the bottom. This visually proves the 'Link Sensitivity Bias', "
+        "where generative models overreact simply to the presence of a link. Llama's text explanation at the bottom also "
+        "shows it flagged the email because of the link, despite noting it looks like a normal meeting invite."
+    )
+
+    # ----------------------------------------------------
+    # Slide 16b: DLIF Qualitative Example: Phishing Email - Full Width Centered
+    # ----------------------------------------------------
+    slide16b = prs.slides.add_slide(prs.slide_layouts[1])
+    set_slide_title(slide16b, "DLIF Qualitative Example: Phishing Email")
+    
+    # Remove default body placeholders in Layout 1
+    for ph in list(slide16b.placeholders):
+        if ph.placeholder_format.idx != 0:
+            sp = ph.element
+            sp.getparent().remove(sp)
+            
+    img2_path = os.path.join(fig_dir, "phishing_interpretability_final_3.png")
+    
+    if os.path.exists(img2_path):
+        left_img = Inches(3.4)
+        top_img = Inches(1.5)
+        width_img = Inches(6.5)
+        slide16b.shapes.add_picture(img2_path, left_img, top_img, width=width_img)
+    else:
+        print("Warning: Phishing email interpretability image was missing.")
+        
+    set_slide_notes(slide16b,
+        "Here is the second example, showing a phishing email. Again, we have mmBERT on the left, Llama on the right, "
+        "and the generated text explanation at the bottom. In this case, both mmBERT and Llama-3.2 correctly predict "
+        "phishing. They both focus on threat-related words like 'güvenlik problemi' (meaning 'security problem') and "
+        "'hemen' (meaning 'immediately'), as well as the link itself. Llama's text explanation at the bottom explains "
+        "that the email attempts to access user data by creating a fake security alert and a false sense of urgency."
     )
 
     # ----------------------------------------------------
@@ -737,8 +772,8 @@ def main():
         "the OLTA-TR Turkish dataset, a test of 25 models, and the DLIF explanation tool. We had two limits. "
         "First, using Windows prevented us from using speed-up tools like Unsloth. Second, our graphics card memory limited "
         "us to generative models under 4 billion parameters. In the future, we want to test three things. First, phishing with "
-        "QR codes and PDFs. Second, testing very small 1-bit models on special hardware to make generative models faster. "
-        "Third, measuring real electricity use in watts to see the environmental cost of these systems."
+        "QR codes and PDFs. Second, testing very small 1-bit models on special AI chips, called NPUs, which are built specifically "
+        "to run AI faster. Third, measuring real electricity use in watts to see the environmental cost of these systems."
     )
 
     # ----------------------------------------------------
