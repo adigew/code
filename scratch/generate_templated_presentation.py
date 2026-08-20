@@ -320,15 +320,15 @@ def main():
     populate_placeholder(slide2.placeholders[2], right_items)
     
     set_slide_notes(slide2,
-        "First, why did we do this study? Phishing is a big problem. But most email security data is in English. "
-        "This means languages like Turkish do not have enough protection. "
-        "Second, privacy is very important. Big companies and government offices cannot send their private emails "
-        "to cloud services like OpenAI. They need to run the AI on their own local computers. "
-        "This means we have a strict limit on memory. "
-        "Also, attackers now write very smart emails to trick people. Simple filters cannot stop them, "
-        "so we need models that can understand the meaning of the text. "
-        "So, we wanted to compare small generative models with encoder classification models to see which "
-        "one is better for local systems."
+        "First, why did we do this study? Phishing remains a major security threat. However, with the rapid rise "
+        "and popularity of Generative AI in the industry, there is a strong push to use these generative models "
+        "for automated tasks. We wanted to answer a critical industry question: 'Can these rapidly developing "
+        "generative models reliably replace classic, lightweight encoder classifiers in email security pipelines?' "
+        "This is especially important for local, on-premise deployments. Privacy is critical—companies and government "
+        "offices cannot send private emails to cloud APIs like OpenAI. They must run models locally under strict VRAM limits. "
+        "Furthermore, modern phishing attacks bypass classic filters using sophisticated persuasion tactics. "
+        "Therefore, our study systematically benchmarks generative models against encoder models under a single hardware boundary, "
+        "evaluating their advantages, disadvantages, speed, and format reliability."
     )
 
     # ----------------------------------------------------
@@ -987,12 +987,14 @@ def main():
     populate_placeholder(slide17.placeholders[2], right_items)
     
     set_slide_notes(slide17,
-        "To summarize, small encoder models are the best choice for local email security. Our work contributes "
-        "the OLTA-TR Turkish dataset, a test of 25 models, and the DLIF explanation tool. We had two limits. "
-        "First, using Windows prevented us from using speed-up tools like Unsloth. Second, our graphics card memory limited "
-        "us to generative models under 4 billion parameters. In the future, we want to test three things. First, phishing with "
-        "QR codes and PDFs. Second, testing very small 1-bit models on special AI chips, called NPUs, which are built specifically "
-        "to run AI faster. Third, measuring real electricity use in watts to see the environmental cost of these systems."
+        "To summarize, our systematic benchmark directly answers this industry question: despite the hype around Generative AI, "
+        "small encoder-only models under 500 million parameters remain the optimal choice for local edge email gateways. "
+        "They offer zero formatting errors, much faster speed, and a significantly lower VRAM footprint. While generative models "
+        "are highly capable of providing detailed reasoning and explanations—which we utilized in our DLIF explanation tool—they "
+        "are too slow and format-unstable to act as direct, first-line security filters. Thus, a hybrid setup where encoders "
+        "do the initial filtering and generative models explain flagged items represents the future of local security pipelines. "
+        "Lastly, our future work aims to evaluate ultra-quantized generative models on dedicated NPUs, explore multimodal "
+        "threats like QR codes, and measure physical power consumption in Watts to promote Green AI."
     )
 
     # ----------------------------------------------------
