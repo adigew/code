@@ -4,7 +4,7 @@ Slide 1: Title & Defense Details
 
 Slide 2: Problem Statement & Motivation
 ---------------------------------------
-"Phishing remains a major security threat. Attackers are now actively using Generative AI tools to write flawless, highly persuasive, and personal phishing emails at scale. Traditional metadata and keyword-based filters are insufficient against these AI-driven threats. To defend against AI-generated attacks, we need equally advanced, semantic AI models on the defense side.
+"Phishing is still a major security threat. Attackers are now actively using Generative AI tools to write flawless, highly persuasive, and personal phishing emails at scale. Traditional metadata and keyword-based filters are insufficient against these AI-driven threats. To defend against AI-generated attacks, we need equally advanced, semantic AI models on the defense side.
 Second, privacy is very important. Big companies and government offices prefer not to send their private emails to cloud services like OpenAI. They need to run the AI on their own local computers. This means we have a strict limit on memory (under 16 gigabytes of VRAM).
 Furthermore, because modern phishing attacks bypass classic filters using sophisticated persuasion tactics, we must focus on the semantic meaning of the text. With the rapid rise and popularity of Generative AI in the industry, there is a strong push to use these generative models for automated tasks. Therefore, our study systematically benchmarks these generative models against classic encoder models under a single local hardware boundary, evaluating their advantages, disadvantages, speed, and format reliability."
 
