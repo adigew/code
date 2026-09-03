@@ -8,7 +8,7 @@ The growth of Large Language Models (LLMs) has changed cybersecurity. These mode
 \section{Background}
 \label{Section2.1}
 
-This section explains the main theories and technical terms used in this study. It sets the baseline for our detection framework by explaining social engineering, text processing, and modern language model structures.
+This section explains the main theories and technical terms used in this study. It sets the baseline for the proposed detection framework by explaining social engineering, text processing, and modern language model structures.
 
 \subsection{The Intersection of Phishing and Natural Language Processing}
 Phishing targets human psychology instead of software bugs. Using social engineering, attackers exploit triggers like urgency, fear, authority, or curiosity to trick victims into sharing private data. Modern attackers often use legitimate platforms, which helps them bypass simple email filters. Therefore, catching these attacks requires analyzing the meaning (semantic intent) of the message. To do this, threat detection systems use Natural Language Processing (NLP). NLP tools convert unstructured text into numbers using steps like tokenization and word embeddings. These embeddings represent word meanings in context, allowing algorithms to analyze the email's psychological intent.
@@ -23,19 +23,19 @@ The transformer model changed how computers process language. Older systems read
     \label{fig:transformers_foundation}
 \end{figure}
 
-Figure \ref{fig:transformers_foundation} shows the two parts of the transformer: the encoder on the left and the decoder on the right. The encoder reads input sequences bidirectionally to create deep context profiles. Models like mmBERT and ModernBERT use this approach. In contrast, the decoder generates text autoregressively using causal masking, which powers generative models like Llama-3.2 and Qwen. We investigate how these two paradigms differ in catching phishing intent and explaining their predictions.
+Figure \ref{fig:transformers_foundation} shows the two parts of the transformer: the encoder on the left and the decoder on the right. The encoder reads input sequences bidirectionally to create deep context profiles. Models like mmBERT and ModernBERT use this approach. In contrast, the decoder generates text autoregressively using causal masking, which powers generative models like Llama-3.2 and Qwen. This research investigates how these two paradigms differ in catching phishing intent and explaining their predictions.
 
 \subsection{Edge AI and Lightweight Language Models (SLMs)}
 Running large language models usually requires centralized cloud systems because these models need massive amounts of memory and computing power. However, sending sensitive emails to the cloud creates security risks, including data privacy leaks and network delays. Edge AI solves these issues by running models directly on local devices.
 
-Local deployment requires lightweight software. Thus, researchers have developed small language models (SLMs) using pruning and knowledge distillation to reduce memory usage. Wang et al. \cite{wang2025comprehensive} note that we should judge SLMs by their target task performance instead of parameter counts. They show that small models avoid the latency and privacy issues of cloud platforms. This makes them ideal for secure, local threat scanning \cite{wang2025comprehensive}.
+Local deployment requires lightweight software. Thus, researchers have developed small language models (SLMs) using pruning and knowledge distillation to reduce memory usage. Wang et al. \cite{wang2025comprehensive} note that SLMs should be evaluated by their target task performance instead of parameter counts. They show that small models avoid the latency and privacy issues of cloud platforms. This makes them ideal for secure, local threat scanning \cite{wang2025comprehensive}.
 
 \subsection{Model Optimization: PEFT, Quantization, and QLoRA}
 Adapting language models to specific tasks, like spotting smart social engineering tricks, usually requires full fine-tuning. However, updating all model parameters uses too much GPU memory (VRAM), which makes it impossible to do on local edge devices. Parameter-Efficient Fine-Tuning (PEFT) solves this by updating only a small fraction of the model's parameters during training.
 
 Low-Rank Adaptation (LoRA) is the most common PEFT method. Instead of changing the large, original weight matrices, LoRA freezes them and adds small, trainable layers (rank-decomposition matrices) to the transformer. This mathematical method matches the performance of full fine-tuning while training far fewer parameters.
 
-We use quantization to compress large models so they fit on consumer GPUs. This process maps high-precision weights to lower-bit formats. We select the 4-bit NormalFloat (NF4) data type from the QLoRA framework \cite{dettmers2023qlora}. NF4 is designed specifically for the normal distribution of model weights, making it better than standard integer quantization. Using NF4 preserves the reasoning skills of Llama-3.2-1B and Qwen3.5-2B, but cuts VRAM needs by four times to stay under our 16 GB hardware limit.
+Quantization is used to compress large models so they fit on consumer GPUs. This process maps high-precision weights to lower-bit formats. The 4-bit NormalFloat (NF4) data type from the QLoRA framework \cite{dettmers2023qlora} is selected for this task. NF4 is designed specifically for the normal distribution of model weights, making it better than standard integer quantization. Using NF4 preserves the reasoning skills of Llama-3.2-1B and Qwen3.5-2B, but cuts VRAM requirements by four times to remain within the 16 GB hardware limit.
 
 \begin{table}[H]
     \centering
@@ -60,13 +60,13 @@ We use quantization to compress large models so they fit on consumer GPUs. This 
 A language's word structure heavily affects model performance. Turkish is an agglutinative language. It builds complex meanings by adding suffixes to a root word. This creates a very large vocabulary and flexible word order. Because of this, models trained mostly on English struggle to understand Turkish grammar and meaning. Catching local phishing attacks requires models that can understand these structural details rather than relying on word-by-word translation.
 
 \subsection{Attention Mechanisms as Interpretability Proxies}
-In transformers, self-attention shows which words the model values most. The model assigns a weight to every word relative to other words in the text. By extracting these weights from the final layer, we can create heatmaps to show where the model focuses its attention.
+In transformers, self-attention shows which words the model values most. The model assigns a weight to every word relative to other words in the text. By extracting these weights from the final layer, heatmaps can be generated to show where the model focuses its attention.
 
 These heatmaps help explain how models spot social engineering. For example, when reading a phishing email, a model might focus heavily on words showing urgency (like \textit{acil}) or authority (like \textit{Yönetim Kurulu}). Finding these focus points is similar to a human expert recognizing red flags. However, heatmaps only show where a model looks, not why it made a choice. Therefore, they are just the first step in explaining model decisions.
 
 \subsection{Evaluation Metrics for Phishing Detection}
 \label{subsec:eval_metrics}
-We use standard performance metrics to evaluate the 25 language models. In binary classification, we classify emails as either Phishing (Positive, 1) or Legitimate (Negative, 0). These metrics come from the confusion matrix: True Positives ($\mathit{TP}$), True Negatives ($\mathit{TN}$), False Positives ($\mathit{FP}$), and False Negatives ($\mathit{FN}$). We define the primary metrics below:
+Standard performance metrics are used to evaluate the 25 language models. In binary classification, emails are categorized as either Phishing (Positive, 1) or Legitimate (Negative, 0). These metrics derive from the confusion matrix: True Positives ($\mathit{TP}$), True Negatives ($\mathit{TN}$), False Positives ($\mathit{FP}$), and False Negatives ($\mathit{FN}$). The primary metrics are defined below:
 
 \begin{itemize}
     \item \textbf{Accuracy:} The percentage of correct predictions out of all cases:
@@ -115,7 +115,7 @@ AI-generated text easily defeats current defenses. Afane et al. \cite{afane2024n
 
 LLMs also allow attackers to scale up highly targeted campaigns. Bethany et al. \cite{bethany2025lateral} studied lateral phishing inside large companies. They showed how attackers use hacked accounts to write relevant internal emails that abuse employee trust. Similarly, Karanjai \cite{karanjai2022targeted} showed how large language models scale up targeted attacks. He warned that generating unique, natural text lets attackers bypass filters that rely on signature matching.
 
-Attackers also use adversarial tricks to bypass machine learning. Hotoglu et al. \cite{hotouglu2025comprehensive} showed that small text changes, like swapping characters or adding invisible text, can break deep learning models. Labonne and Moran \cite{labonne2023spam} tested Spam-T5. They found that even strong models are vulnerable to jailbreak prompts that bypass safety settings. This shows why we need defense models that are accurate, explainable, and focused on psychology, which is what we study in this thesis.
+Attackers also use adversarial tricks to bypass machine learning. Hotoglu et al. \cite{hotouglu2025comprehensive} showed that small text changes, like swapping characters or adding invisible text, can break deep learning models. Labonne and Moran \cite{labonne2023spam} tested Spam-T5. They found that even strong models are vulnerable to jailbreak prompts that bypass safety settings. This underscores the necessity for defense models that are accurate, explainable, and focused on psychological manipulation, as investigated in this thesis.
 
 \subsection{Large Language Models as Generative Defense}
 \label{Section2.2.2}
@@ -154,7 +154,7 @@ Bucher et al. \cite{bucher2024fine} showed that fine-tuned small models consiste
 
 Edwards et al. \cite{edwards2024language} tested whether in-context learning (ICL) suffices for stable text classification. They found that while ICL serves as a solid baseline, it struggles to map the subtle boundaries needed for hard classifications. Fine-tuning small models overcomes these gaps, ensuring predictable behavior and fast runtimes.
 
-Evaluating industrial email classification, Li et al. \cite{li2025small} identified a serious bottleneck. Big, generative decoders cause high latency and require expensive hardware because they generate text token by token. They concluded that supervised fine-tuning of small language models is the best choice for industrial-scale classification. This finding supports our thesis setup, proving that locally fine-tuned small models are highly practical.
+Evaluating industrial email classification, Li et al. \cite{li2025small} identified a serious bottleneck. Big, generative decoders cause high latency and require expensive hardware because they generate text token by token. They concluded that supervised fine-tuning of small language models is the best choice for industrial-scale classification. This finding supports the setup of this thesis, demonstrating that locally fine-tuned small models are highly practical.
 
 \subsection*{Multimodal and Vector-Based Approaches}
 Apart from pure text models, researchers have tested multimodal and vector search methods. Li et al. \cite{li2024knowphish} introduced KnowPhish, a multimodal approach that analyzes brand logos, layouts, and text together. While effective for websites, visual models demand too much computing power for edge-based email filters. Alternatively, Patra et al. \cite{patra2025phishing} used Vector Similarity Search to match transformer embeddings against a database of known phishing samples. While this is fast, it fails against zero-day attacks that lack semantic similarity to older threats.
@@ -164,7 +164,7 @@ Apart from pure text models, researchers have tested multimodal and vector searc
 
 A major gap in current research is its focus on English. Phishing attacks written in regional languages, like Turkish, often slip past global security filters because these tools are not optimized for local language structures.
 
-Gülserliler et al. \cite{gulserliler2025turkish} addressed this by building a detector specifically for Turkish. They noted that global security systems often fail to catch Turkish phishing. By fine-tuning a model on a Turkish dataset, they achieved high accuracy that English-focused models could not match. This shows why we need native language processing for regional security.
+Gülserliler et al. \cite{gulserliler2025turkish} addressed this by building a detector specifically for Turkish. They noted that global security systems often fail to catch Turkish phishing. By fine-tuning a model on a Turkish dataset, they achieved high accuracy that English-focused models could not match. This highlights the necessity of native language processing for regional security.
 
 Focusing on local running, Körpe et al. \cite{korpe2025lightweight} proposed a lightweight method for Turkish phishing. They fine-tuned the ELECTRA-Small-Turkish model using LoRA. Their study showed that a small model can reach 97\% accuracy in a low-resource language, making local running practical. This fits with the findings of Wang et al. \cite{wang2025comprehensive}, who highlighted that PEFT methods like LoRA are crucial to adapt small models efficiently.
 
@@ -192,7 +192,7 @@ Pecher et al. \cite{pecher2025comparing} analyzed dataset size requirements. The
 
 As AI systems take over cybersecurity, Explainable AI (XAI) has become essential for building operational trust. Deep learning models are accurate, but their black-box nature hinders real-world deployment. Security analysts and users need transparency before they can trust automated decisions.
 
-Adding XAI to phishing detection provides evidence for why an email is flagged. In this work, we propose a dual approach to interpretability: visual intuition and causal reasoning. By highlighting specific words, these models help analysts verify security alerts in real time.
+Adding XAI to phishing detection provides evidence for why an email is flagged. In this work, a dual approach to interpretability is proposed: visual intuition and causal reasoning. By highlighting specific words, these models help analysts verify security alerts in real time.
 
 Uddin and Sarker \cite{uddin2024explainable} addressed model opacity by applying LIME and Transformer Interpret to a DistilBERT classifier. They proved that showing which words triggered the classification makes the model highly explainable. This visualization helps security teams analyze false alarms quickly.
 
@@ -204,7 +204,7 @@ To provide local explainability, Bispo et al. \cite{bispo2025philder} introduced
 
 Al-Subaiey et al. \cite{al2024novel} showed that explainability is a psychological need. Users follow warnings much better when they understand the underlying logic. Furthermore, Lin et al. \cite{lin2025improving} found that forcing models to generate explanations improves classification accuracy, proving that reasoning helper tasks boost detection.
 
-Despite this progress, researchers treat encoder-based visual attention and decoder-based written rationales as separate tools. No unified framework merges these two layers of transparency, particularly for Turkish's complex word structure. This thesis bridges the gap. We propose a dual-layer interpretability framework that combines bidirectional feature maps with generative chain-of-thought logic.
+Despite this progress, researchers treat encoder-based visual attention and decoder-based written rationales as separate tools. No unified framework merges these two layers of transparency, particularly for Turkish's complex word structure. This thesis bridges the gap by proposing a dual-layer interpretability framework that combines bidirectional feature maps with generative chain-of-thought logic.
 
 \section{Summary and Research Gaps}
 \label{Section2.3}
@@ -223,4 +223,4 @@ Phishing detection research has clearly shifted from static rule filtering to dy
     \item \textbf{Explainability Gap:} Despite better detection rates, black-box deep learning models limit user trust. Very few systems combine threat detection with clear, user-centric explanations (XAI) to educate users \cite{uddin2024explainable}.
 \end{enumerate}
 
-To solve these problems, this thesis proposes an end-to-end phishing detector designed for Turkish. We build a dataset based on psychology, use a private hybrid model that runs locally, and add an explainable AI (XAI) module. Our goal is to provide a reliable and trustworthy security tool that protects privacy and blocks advanced, AI-written attacks.
+To solve these problems, this thesis proposes an end-to-end phishing detector designed for Turkish. A dataset based on psychological principles is constructed, a private hybrid model running locally is deployed, and an explainable AI (XAI) module is integrated. The primary goal is to provide a reliable and trustworthy security framework that protects privacy while blocking advanced, AI-written attacks.

@@ -1,0 +1,466 @@
+[
+  {
+    "key": "heiding2024devising",
+    "type": "article",
+    "title": "Devising and detecting phishing emails using large language models",
+    "author": "Heiding, Fredrik and Schneier, Bruce and Vishwanath, Arun and Bernstein, Jeremy and Park, Peter S",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "bethany2025lateral",
+    "type": "article",
+    "title": "Lateral phishing with large language models: A large organization comparative study",
+    "author": "Bethany, Mazal and Galiopoulos, Athanasios and Bethany, Emet and Karkevandi, Mohammad Bahrami and Beebe, Nicole and Vishwamitra, Nishant and Najafirad, Peyman",
+    "year": "2025",
+    "is_arxiv": false
+  },
+  {
+    "key": "karanjai2022targeted",
+    "type": "article",
+    "title": "Targeted phishing campaigns using large scale language models",
+    "author": "Karanjai, Rabimba",
+    "year": "2022",
+    "is_arxiv": true
+  },
+  {
+    "key": "zhang2025benchmarking",
+    "type": "article",
+    "title": "Benchmarking and Evaluating Large Language Models in Phishing Detection for Small and Midsize Enterprises: A Comprehensive Analysis",
+    "author": "Zhang, Jun and Wu, Peiqiao and London, Jeffrey and Tenney, Dan",
+    "year": "2025",
+    "is_arxiv": false
+  },
+  {
+    "key": "melendez2024comparative",
+    "type": "article",
+    "title": "Comparative Investigation of Traditional Machine-Learning Models and Transformer Models for Phishing Email Detection",
+    "author": "Mel{\\'e",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "chen2024peek",
+    "type": "article",
+    "title": "PEEK: Phishing Evolution Framework for Phishing Generation and Evolving Pattern Analysis using Large Language Models",
+    "author": "Chen, Fengchao and Wu, Tingmin and Nguyen, Van and Wang, Shuo and Abuadbba, Alsharif and Rudolph, Carsten",
+    "year": "2024",
+    "is_arxiv": true
+  },
+  {
+    "key": "eze2024analysis",
+    "type": "article",
+    "title": "Analysis and prevention of AI-based phishing email attacks",
+    "author": "Eze, Chibuike Samuel and Shamir, Lior",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "al2024novel",
+    "type": "article",
+    "title": "Novel interpretable and robust web-based AI platform for phishing email detection",
+    "author": "Al-Subaiey, Abdulla and Al-Thani, Mohammed and Alam, Naser Abdullah and Antora, Kaniz Fatema and Khandakar, Amith and Zaman, SM Ashfaq Uz",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "lin2025improving",
+    "type": "article",
+    "title": "Improving Phishing Email Detection Performance of Small Large Language Models",
+    "author": "Lin, Zijie and Liu, Zikang and Fan, Hanbo",
+    "year": "2025",
+    "is_arxiv": true
+  },
+  {
+    "key": "dalton2025phreshphish",
+    "type": "article",
+    "title": "PhreshPhish: A Real-World, High-Quality, Large-Scale Phishing Website Dataset and Benchmark",
+    "author": "Dalton, Thomas and Gowda, Hemanth and Rao, Girish and Pargi, Sachin and Khodabakhshi, Alireza Hadj and Rombs, Joseph and Jou, Stephan and Marwah, Manish",
+    "year": "2025",
+    "is_arxiv": true
+  },
+  {
+    "key": "mendes2025meajor",
+    "type": "article",
+    "title": "MeAJOR Corpus: A Multi-Source Dataset for Phishing Email Detection",
+    "author": "Mendes, Paulo and Maia, Eva and others",
+    "year": "2025",
+    "is_arxiv": true
+  },
+  {
+    "key": "patra2025phishing",
+    "type": "article",
+    "title": "Phishing email detection using vector similarity search leveraging transformer-based word embedding",
+    "author": "Patra, Chanchal and Giri, Debasis and Nandi, Sutanu and Das, Ashok Kumar and Alenazi, Mohammed JF",
+    "year": "2025",
+    "is_arxiv": false
+  },
+  {
+    "key": "hotouglu2025comprehensive",
+    "type": "article",
+    "title": "A Comprehensive Analysis of Adversarial Attacks against Spam Filters",
+    "author": "Hoto{\\u{g",
+    "year": "2025",
+    "is_arxiv": true
+  },
+  {
+    "key": "labonne2023spam",
+    "type": "article",
+    "title": "Spam-t5: Benchmarking large language models for few-shot email spam detection",
+    "author": "Labonne, Maxime and Moran, Sean",
+    "year": "2023",
+    "is_arxiv": true
+  },
+  {
+    "key": "hendaoui2024sentiney",
+    "type": "article",
+    "title": "SENTINEY: Securing ENcrypted mulTI-party computatIoN for Enhanced data privacY and phishing detection",
+    "author": "Hendaoui, Fatma and Hendaoui, Saloua",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "trad2024prompt",
+    "type": "article",
+    "title": "Prompt engineering or fine-tuning? a case study on phishing detection with large language models",
+    "author": "Trad, Fouad and Chehab, Ali",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "belcak2025small",
+    "type": "article",
+    "title": "Small Language Models are the Future of Agentic AI",
+    "author": "Belcak, Peter and Heinrich, Greg and Diao, Shizhe and Fu, Yonggan and Dong, Xin and Muralidharan, Saurav and Lin, Yingyan Celine and Molchanov, Pavlo",
+    "year": "2025",
+    "is_arxiv": true
+  },
+  {
+    "key": "alsubaei2024enhancing",
+    "type": "article",
+    "title": "Enhancing phishing detection: A novel hybrid deep learning framework for cybercrime forensics",
+    "author": "Alsubaei, Faisal S and Almazroi, Abdulwahab Ali and Ayub, Nasir",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "atawneh2023phishing",
+    "type": "article",
+    "title": "Phishing email detection model using deep learning",
+    "author": "Atawneh, Samer and Aljehani, Hamzah",
+    "year": "2023",
+    "is_arxiv": false
+  },
+  {
+    "key": "tang2021survey",
+    "type": "article",
+    "title": "A survey of machine learning-based solutions for phishing website detection",
+    "author": "Tang, Lizhen and Mahmoud, Qusay H",
+    "year": "2021",
+    "is_arxiv": false
+  },
+  {
+    "key": "alkhalil2021phishing",
+    "type": "article",
+    "title": "Phishing attacks: A recent comprehensive study and a new anatomy",
+    "author": "Alkhalil, Zainab and Hewage, Chaminda and Nawaf, Liqaa and Khan, Imtiaz",
+    "year": "2021",
+    "is_arxiv": false
+  },
+  {
+    "key": "nazario2006phishing",
+    "type": "misc",
+    "title": "Phishing Corpus",
+    "author": "Nazario, Jose",
+    "year": "2006",
+    "is_arxiv": false
+  },
+  {
+    "key": "cialdini2021influence",
+    "type": "article",
+    "title": "Influence, New and Expanded: The Psychology of Persuasion",
+    "author": "Cialdini, Robert B.",
+    "year": "2021",
+    "is_arxiv": false
+  },
+  {
+    "key": "fatemi2024comparative",
+    "type": "article",
+    "title": "A comparative analysis of instruction fine-tuning llms for financial text classification",
+    "author": "Fatemi, Sorouralsadat and Hu, Yuheng and Mousavi, Maryam",
+    "year": "2024",
+    "is_arxiv": true
+  },
+  {
+    "key": "wang2025comprehensive",
+    "type": "article",
+    "title": "A comprehensive survey of small language models in the era of large language models: Techniques, enhancements, applications, collaboration with llms, and trustworthiness",
+    "author": "Wang, Fali and Zhang, Zhiwei and Zhang, Xianren and Wu, Zongyu and Mo, Tzuhao and Lu, Qiuhao and Wang, Wanjing and Li, Rui and Xu, Junjie and Tang, Xianfeng and others",
+    "year": "2025",
+    "is_arxiv": false
+  },
+  {
+    "key": "trust2024study",
+    "type": "article",
+    "title": "A study on text classification in the age of large language models",
+    "author": "Trust, Paul and Minghim, Rosane",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "tarapiah2025evaluating",
+    "type": "article",
+    "title": "Evaluating the effectiveness of large language models (LLMs) versus machine learning (ML) in identifying and detecting phishing email attempts",
+    "author": "Tarapiah, Saed and Abbas, Linda and Mardawi, Oula and Atalla, Shadi and Himeur, Yassine and Mansoor, Wathiq",
+    "year": "2025",
+    "is_arxiv": false
+  },
+  {
+    "key": "bucher2024fine",
+    "type": "article",
+    "title": "Fine-tuned'small'LLMs (still) significantly outperform zero-shot generative AI models in text classification",
+    "author": "Bucher, Martin Juan Jos{\\'e",
+    "year": "2024",
+    "is_arxiv": true
+  },
+  {
+    "key": "bispo2025philder",
+    "type": "article",
+    "title": "PHILDER: Lightweight Framework for Intelligent Phishing Detection on Resource-Limited Devices",
+    "author": "Bispo, Guilherme Dantas and De Andrade, C{\\'e",
+    "year": "2025",
+    "is_arxiv": false
+  },
+  {
+    "key": "tacs2025turkcce",
+    "type": "article",
+    "title": "T{\\",
+    "author": "Ta{\\c{s",
+    "year": "2025",
+    "is_arxiv": false
+  },
+  {
+    "key": "hu2022lora",
+    "type": "article",
+    "title": "Lora: Low-rank adaptation of large language models.",
+    "author": "Hu, Edward J and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Liang and Chen, Weizhu and others",
+    "year": "2022",
+    "is_arxiv": true
+  },
+  {
+    "key": "dettmers2023qlora",
+    "type": "article",
+    "title": "Qlora: Efficient finetuning of quantized llms",
+    "author": "Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke",
+    "year": "2023",
+    "is_arxiv": true
+  },
+  {
+    "key": "warner2025smarter",
+    "type": "inproceedings",
+    "title": "Smarter, better, faster, longer: A modern bidirectional encoder for fast, memory efficient, and long context finetuning and inference",
+    "author": "Warner, Benjamin and Chaffin, Antoine and Clavi{\\'e",
+    "year": "2025",
+    "is_arxiv": true
+  },
+  {
+    "key": "gu2023mamba",
+    "type": "article",
+    "title": "Mamba: Linear-time sequence modeling with selective state spaces",
+    "author": "Gu, Albert and Dao, Tri",
+    "year": "2023",
+    "is_arxiv": true
+  },
+  {
+    "key": "qwen25",
+    "type": "misc",
+    "title": "Qwen2.5: A Party of Foundation Models",
+    "author": "Qwen Team",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "llama32",
+    "type": "misc",
+    "title": "Llama 3.2: Revolutionizing On-Device AI and Visual Understanding",
+    "author": "Meta AI",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "phi3",
+    "type": "misc",
+    "title": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone",
+    "author": "Abdin, Marah and others",
+    "year": "2024",
+    "is_arxiv": true
+  },
+  {
+    "key": "gemma2",
+    "type": "misc",
+    "title": "Gemma 2: Improving Open Language Models at a Scale of 2B to 27B Parameters",
+    "author": "Gemma Team",
+    "year": "2024",
+    "is_arxiv": true
+  },
+  {
+    "key": "smollm2024",
+    "type": "misc",
+    "title": "SmolLM - blazingly fast and remarkably powerful",
+    "author": "Loubna Ben Allal and others",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "unsloth2024",
+    "type": "misc",
+    "title": "Unsloth: Lightweight and fast LLM fine-tuning",
+    "author": "Daniel Han and Michael Han",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "paszke2019pytorch",
+    "type": "article",
+    "title": "Pytorch: An imperative style, high-performance deep learning library",
+    "author": "Paszke, Adam and Gross, Sam and Massa, Francisco and Lerer, Adam and Bradbury, James and Chanan, Gregory and Killeen, Trevor and Lin, Zeming and Gimelshein, Natalia and Antiga, Luca and others",
+    "year": "2019",
+    "is_arxiv": false
+  },
+  {
+    "key": "tabibert2023",
+    "type": "misc",
+    "title": "TabiBERT: Turkish Advanced Bidirectional Encoder Representations from Transformers",
+    "author": "Er, Yusuf and others",
+    "year": "2023",
+    "is_arxiv": false
+  },
+  {
+    "key": "sindbert2024",
+    "type": "misc",
+    "title": "SindBERT: A Highly Scalable Encoder for Turkish Language",
+    "author": "Sind Team",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "mmbert2024",
+    "type": "misc",
+    "title": "mmBERT: Multilingual Modern BERT architecture",
+    "author": "mmBERT Team",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "mdeberta2021",
+    "type": "misc",
+    "title": "mDeBERTa v3: Improving Multilingual Pre-training with Replaced Token Detection",
+    "author": "He, Pengcheng and Gao, Jianfeng and Chen, Weizhu",
+    "year": "2021",
+    "is_arxiv": true
+  },
+  {
+    "key": "xlm_roberta2019",
+    "type": "misc",
+    "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+    "author": "Conneau, Alexis and Khandelwal, Kartikay and Goyal, Naman and Chaudhary, Vishrav and Wenzek, Guillaume and Guzmán, Francisco and Grave, Edouard and Ott, Myle and Zettlemoyer, Luke and Stoyanov, Veselin",
+    "year": "2019",
+    "is_arxiv": true
+  },
+  {
+    "key": "distilbert_turkish2020",
+    "type": "misc",
+    "title": "DistilBERT base Turkish cased",
+    "author": "Stefan Schweter",
+    "year": "2020",
+    "is_arxiv": false
+  },
+  {
+    "key": "kumru2024",
+    "type": "misc",
+    "title": "Kumru-2B: A Monolingual Turkish Generative Model",
+    "author": "Kumru AI",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "lfm2024",
+    "type": "misc",
+    "title": "LFM-2.5: Liquid Foundation Models",
+    "author": "LFM Team",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "falcon_h1_2024",
+    "type": "misc",
+    "title": "Falcon-H1: Hybrid State Space Model",
+    "author": "TII",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "granite_2024",
+    "type": "misc",
+    "title": "Granite-4.0 Architecture: Advanced Modeling from IBM",
+    "author": "IBM",
+    "year": "2024",
+    "is_arxiv": false
+  },
+  {
+    "key": "tinyllama_2024",
+    "type": "misc",
+    "title": "TinyLlama: An Open-Source Small Language Model",
+    "author": "Peiyuan Liao and others",
+    "year": "2024",
+    "is_arxiv": true
+  },
+  {
+    "key": "ma2024era",
+    "type": "article",
+    "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+    "author": "Ma, Shuming and Wang, Hongyu and Ma, Lingxiao and Wang, Lei and Wang, Wenhui and Huang, Shaohuai and Dong, Li and Wang, Ruiping and Xue, Jilong and Wei, Furu",
+    "year": "2024",
+    "is_arxiv": true
+  },
+  {
+    "key": "xiao2024efficient",
+    "type": "inproceedings",
+    "title": "Efficient streaming language models with attention sinks",
+    "author": "Xiao, Guangxuan and Tian, Yuandong and Chen, Beidi and Han, Song and Lewis, Mike",
+    "year": "2024",
+    "is_arxiv": true
+  },
+  {
+    "key": "conneau2020unsupervised",
+    "type": "inproceedings",
+    "title": "Unsupervised cross-lingual representation learning at scale",
+    "author": "Conneau, Alexis and Khandelwal, Kartikay and Goyal, Naman and Chaudhary, Vishrav and Wenzek, Guillaume and Guzm{\\'a",
+    "year": "2020",
+    "is_arxiv": true
+  },
+  {
+    "key": "hu2020xtreme",
+    "type": "inproceedings",
+    "title": "Xtreme: A massively multilingual multi-task benchmark for evaluating cross-lingual generalisation",
+    "author": "Hu, Junjie and Ruder, Sebastian and Siddhant, Aditya and Neubig, Graham and Firat, Orhan and Johnson, Melvin",
+    "year": "2020",
+    "is_arxiv": true
+  },
+  {
+    "key": "vaswani2017attention",
+    "type": "inproceedings",
+    "title": "Attention is all you need",
+    "author": "Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, {\\L",
+    "year": "2017",
+    "is_arxiv": true
+  },
+  {
+    "key": "mann1947test",
+    "type": "article",
+    "title": "On a test of whether one of two random variables is stochastically larger than the other",
+    "author": "Mann, Henry B and Whitney, Donald R",
+    "year": "1947",
+    "is_arxiv": false
+  }
+]

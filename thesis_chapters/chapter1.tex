@@ -4,19 +4,19 @@
 
 Artificial intelligence has changed phishing. Instead of sending bulk spam, attackers now create highly targeted and smart messages. Traditional defenses like static rules and signatures cannot stop these social engineering tricks. Although Large Language Models (LLMs) understand text meaning very well, they are too heavy to run locally. Real-time threat detection on user devices requires faster, smaller models.
 
-This research addresses two major gaps in phishing defense. First, most datasets and detectors are built for English. Complex languages like Turkish are left with very little protection. Second, sending enterprise data to cloud APIs raises privacy concerns and increases latency. To solve these issues, we look at moving from centralized cloud AI to local edge computing.
+This research addresses two major gaps in phishing defense. First, most datasets and detectors are built for English. Complex languages like Turkish are left with very little protection. Second, sending enterprise data to cloud APIs raises privacy concerns and increases latency. To solve these issues, this research explores a transition from centralized cloud AI to local edge computing.
 
-This study evaluates whether small models (SLMs) under 3 billion parameters can run on local security gateways. We want to see if they can run directly on edge devices like browser extensions. By focusing on Turkish, we help cover an ignored language while building a fast, private defense baseline.
+This study evaluates whether small models (SLMs) under 3 billion parameters can run on local security gateways. The primary objective is to evaluate whether deployment is feasible directly on edge devices such as browser extensions. By focusing on Turkish, this work addresses an underrepresented language while establishing a fast, private defense baseline.
 
-This thesis tests encoders against decoders to see how speed relates to reasoning depth. Encoders (like ModernBERT) offer fast and stable classification. On the other hand, decoders (like the Qwen or Phi series) are better at recognizing persuasion traps. We want to find out if small, quantized decoders can run as fast and use as little memory as encoders.
+This thesis tests encoders against decoders to see how speed relates to reasoning depth. Encoders (like ModernBERT) offer fast and stable classification. On the other hand, decoders (like the Qwen or Phi series) are better at recognizing persuasion traps. The investigation aims to determine whether small, quantized decoders can match the latency and memory efficiency of standard encoders.
 
-We train and evaluate our models by combining the MeAJOR email archive and our collaboratively developed OLTA-TR dataset. The synthetic OLTA-TR corpus is based on Cialdini's principles of persuasion, teaching models to recognize psychological manipulation instead of just matching static keywords. Ultimately, this study aims to balance security and hardware costs by creating a fast, private, and local defense scanner.
+Model training and evaluation are conducted by combining the MeAJOR email archive and the collaboratively developed OLTA-TR dataset. The synthetic OLTA-TR corpus is based on Cialdini's principles of persuasion, teaching models to recognize psychological manipulation instead of just matching static keywords. Ultimately, this study aims to balance security and hardware costs by creating a fast, private, and local defense scanner.
 
 \clearpage
 
 \section{Research Questions}
 
-Running phishing detectors on local devices requires hardware-efficient models. Big LLMs understand text meaning well, but their high computational cost prevents edge deployment. We compare small encoder and decoder models to see which fits local, multilingual environments best. This work addresses the following research questions:
+Running phishing detectors on local devices requires hardware-efficient models. Big LLMs understand text meaning well, but their high computational cost prevents edge deployment. Small encoder and decoder architectures are evaluated to determine the optimal configuration for local, multilingual environments. This work addresses the following research questions:
 
 \begin{itemize}
     \item \textbf{RQ1: Comparative Performance Architectures:} How do small encoder and decoder models ($\le$ 3B parameters) compare in Macro F1-Score and accuracy when detecting phishing intent in Turkish and English emails?
@@ -34,12 +34,12 @@ Running phishing detectors on local devices requires hardware-efficient models. 
 
 \section{Contributions of the Study}
 
-This thesis makes several contributions to the implementation of natural language processing (NLP) for cybersecurity in low-resource environments:
+This thesis makes several contributions to the implementation of natural language processing (NLP) for cybersecurity in low-resource environments\footnote{To support reproducibility and future research, the open-source code, training pipelines, and evaluation scripts developed in this study are publicly available at \url{https://github.com/adigew/code}.}:
 
 \begin{itemize}
-    \item \textbf{The OLTA-TR Dataset:} We introduce over 18,000 Turkish phishing emails built around Cialdini's persuasion principles. This corpus addresses the lack of localized, psychologically realistic training data in Turkish.
-    \item \textbf{Cross-Architecture Benchmarks:} We test 25 language models across classification and generative designs. Our findings highlight the exact trade-offs in GPU memory (VRAM), latency, and F1-Score.
-    \item \textbf{API Integration Limits:} We show that generative models suffer from helpfulness bias, which causes formatting mistakes. These errors make decoders less suitable for automated, deterministic security APIs compared to encoders.
+    \item \textbf{The OLTA-TR Dataset:} A novel corpus of over 18,000 Turkish phishing emails built around Cialdini's persuasion principles is introduced. This dataset addresses the scarcity of localized, psychologically realistic training data in Turkish.
+    \item \textbf{Cross-Architecture Benchmarks:} A comprehensive evaluation of 25 language models across classification and generative designs is provided. The findings highlight exact trade-offs in GPU memory (VRAM), latency, and F1-Score.
+    \item \textbf{API Integration Limits:} Experimental evidence demonstrates that generative models suffer from helpfulness bias, resulting in formatting errors. These structural failures render decoders less suitable for automated, deterministic security APIs compared to classifiers.
     \item \textbf{Intent-Based Phishing Detection:} The 99.49\% Macro F1-Score of mmBERT shows that detecting phishing is about finding psychological intent, not language grammar. This means multilingual models are highly effective for local defense.
 \end{itemize}
 
@@ -48,11 +48,12 @@ This thesis makes several contributions to the implementation of natural languag
 The remainder of this thesis is organized into five chapters:
 
 \begin{itemize}
-    \item \textbf{Chapter 1 - Introduction:} Introduces the research problem, lists our research questions, and highlights the study's main contributions.
-    \item \textbf{Chapter 2 - Background and Literature Review:} Explains how social engineering works, traces the development of transformer models, and reviews previous studies on Turkish cyber defense and small language models.
-    \item \textbf{Chapter 3 - Research Methodology and Dataset Design:} Describes our datasets, experimental setup, and the optimization steps (like 4-bit quantization) needed to run models locally.
-    \item \textbf{Chapter 4 - Experimental Results and Analysis:}  Compares 25 models using metrics like F1-Score, latency, and memory. It also includes visual attention heatmaps to explain model decisions.
-    \item \textbf{Chapter 5 - Conclusion, Limitations, and Future Work:} Summarizes our findings, discusses the limits of this work, and suggests topics for future research.
+    \item \textbf{Chapter 1: Introduction:} Introduces the research problem, lists the core research questions, and highlights the study's main contributions.
+    \item \textbf{Chapter 2: Background and Literature Review:} Explains how social engineering works, traces the development of transformer models, and reviews previous studies on Turkish cyber defense and small language models.
+    \item \textbf{Chapter 3: Research Methodology and Dataset Design:} Details the datasets, experimental methodology, and optimization techniques (such as 4-bit quantization) required for local deployment.
+    \item \textbf{Chapter 4: Experimental Results and Analysis:} Compares 25 models using metrics like F1-Score, latency, and memory. It also includes visual attention heatmaps to explain model decisions.
+    \item \textbf{Chapter 5: Conclusion, Limitations, and Future Work:} Summarizes the main findings, discusses the limitations of the study, and identifies key avenues for future research.
 \end{itemize}
+
 
     
