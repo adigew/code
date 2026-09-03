@@ -1,0 +1,166 @@
+Attention Is All You Need : https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf
+
+A Comprehensive Survey of Small Language Models in the Era of Large Language Models: Techniques, Enhancements, Applications, Collaboration with LLMs, and Trustworthiness: https://dl.acm.org/doi/10.1145/3768165
+
+QLORA: efficient finetuning of quantized LLMs: https://dl.acm.org/doi/10.5555/3666122.3666563
+
+A Survey on Large Language Models in Phishing Detection: https://ieeexplore.ieee.org/document/11076905
+
+From Chatbots to Phishbots?: Phishing Scam Generation in Commercial Large Language Models: https://par.nsf.gov/servlets/purl/10514634
+
+Next-Generation Phishing: How LLM Agents Empower Cyber Attackers: https://ieeexplore.ieee.org/document/10825018
+
+Devising and Detecting Phishing Emails Using Large Language Models: https://ieeexplore.ieee.org/document/10466545
+
+Lateral Phishing With Large Language Models: A Large Organization Comparative Study: https://ieeexplore.ieee.org/document/10943116
+
+Targeted Phishing Campaigns using Large Scale Language Models: https://arxiv.org/abs/2301.00665
+
+A Comprehensive Analysis of Adversarial Attacks against Spam Filters: https://arxiv.org/abs/2505.03831
+
+Spam-T5: Benchmarking Large Language Models for Few-Shot Email Spam Detection : https://arxiv.org/abs/2304.01238
+
+Can AI Keep You Safe? A Study of Large Language Models for Phishing Detection: https://ieeexplore.ieee.org/document/10427626
+
+Evaluating the Efficacy of Large Language Models in Identifying Phishing Attempts: https://ieeexplore.ieee.org/document/10613528
+
+Evaluating the Effectiveness of Large Language Models (LLMs) Versus Machine Learning (ML) in Identifying and Detecting Phishing Email Attempts: https://www.mdpi.com/1999-4893/18/10/599
+
+Benchmarking and Evaluating Large Language Models in Phishing Detection for Small and Midsize Enterprises: A Comprehensive Analysis: https://ieeexplore.ieee.org/document/10878987
+
+SecureNet: A Comparative Study of DeBERTa and Large Language Models for Phishing Detection: https://ieeexplore.ieee.org/document/10692765
+
+A Study on Text Classification in the Age of Large Language Models: https://www.mdpi.com/2504-4990/6/4/129
+
+Comparative Investigation of Traditional Machine-Learning Models and Transformer Models for Phishing Email Detection: https://www.mdpi.com/2079-9292/13/24/4877
+
+Advanced BERT and CNN-Based Computational Model for Phishing Detection in Enterprise Systems: https://www.techscience.com/CMES/v141n3/58510
+
+The Application of the BERT Transformer Model for Phishing Email Classification: https://ieeexplore.ieee.org/document/10197078
+
+“Hybrid Machine Learning Model for Phishing Detection”: https://ieeexplore.ieee.org/document/10705257
+
+Science and Technology Parks: A Futuristic Approach: https://ieeexplore.ieee.org/document/9737029
+
+Enhancing Phishing Detection: A Novel Hybrid Deep Learning Framework for Cybercrime Forensics: https://ieeexplore.ieee.org/document/10384876
+
+Phishing Email Detection Model Using Deep Learning: https://www.mdpi.com/2079-9292/12/20/4261
+
+Small Language Models are Good Too: An Empirical Study of Zero-Shot Classification: https://arxiv.org/abs/2404.11122
+
+Prompt Engineering or Fine-Tuning? A Case Study on Phishing Detection with Large Language Models: https://www.mdpi.com/2504-4990/6/1/18?utm_source=researchgate.net&utm_medium=article
+
+LMs go Phishing: Adapting Pre-trained Language Models to Detect Phishing Emails: https://ieeexplore.ieee.org/document/10101955
+
+Awareness model for minimizing the effects of social engineering attacks in web applications : https://www.growingscience.com/ijds/Vol7/ijdns_2023_15.pdf
+
+A Comparative Analysis of Instruction Fine-Tuning Large Language Models for Financial Text Classification: https://dl.acm.org/doi/10.1145/3706119
+
+Fine-Tuned 'Small' LLMs (Still) Significantly Outperform Zero-Shot Generative AI Models in Text Classification: https://arxiv.org/abs/2406.08660
+
+Language Models for Text Classification: Is In-Context Learning Enough?: https://lrec.elra.info/lrec2024-main-0879
+
+Small Language Models in the Real World: Insights from Industrial Text Classification: https://aclanthology.org/2025.acl-industry.68/
+
+KnowPhish: large language models meet multimodal knowledge graphs for enhancing reference-based phishing detection: https://dl.acm.org/doi/10.5555/3698900.3698945
+
+Phishing email detection using vector similarity search leveraging transformer-based word embedding: https://dl.acm.org/doi/10.1016/j.compeleceng.2025.110403
+
+Turkish Email Phishing Detection Using Fine Tuned Large Language Models: https://ieeexplore.ieee.org/document/11185591
+
+A Lightweight Approach for Phishing Email Detection in Turkish with LLMs: https://dl.acm.org/doi/10.1007/978-3-032-02060-4_13
+
+Türkçe Oltalama E-Postalarının Anlamsal Tespiti: Doğal Dil İşleme ve Derin Öğrenme Tabanlı Bir Yaklaşım: https://dergipark.org.tr/tr/pub/cdej/article/1702075
+
+Using Transformers for Identification of Persuasion Principles in Phishing Emails: https://ieeexplore.ieee.org/document/10020452
+
+PhreshPhish: A Real-World, High-Quality, Large-Scale Phishing Website Dataset and Benchmark: https://arxiv.org/abs/2507.10854
+
+MeAJOR Corpus: A Multi-Source Dataset for Phishing Email Detection: https://arxiv.org/abs/2507.17978
+
+PEEK: Phishing Evolution Framework for Phishing Generation and Evolving Pattern Analysis using Large Language Models: https://arxiv.org/abs/2411.11389
+
+Analysis and Prevention of AI-Based Phishing Email Attacks: https://www.mdpi.com/2079-9292/13/10/1839
+
+Comparing Specialised Small and General Large Language Models on Text Classification: 100 Labelled Samples to Achieve Break-Even Performance: https://aclanthology.org/2025.emnlp-main.9/
+
+Explainable Email Spam Detection: A Transformer-based Language Modeling Approach: https://ieeexplore.ieee.org/document/11022595
+
+Utilizing Large Language Models with Human Feedback Integration for Generating Dedicated Warning for Phishing Emails: https://dl.acm.org/doi/10.1145/3665451.3665531
+
+ChatSpamDetector: Leveraging Large Language Models for Effective Phishing Email Detection: https://link.springer.com/chapter/10.1007/978-3-031-94455-0_14
+
+PHILDER: Lightweight Framework for Intelligent Phishing Detection on Resource-Limited Devices: https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11095665
+
+Novel interpretable and robust web-based AI platform for phishing email detection: https://www.sciencedirect.com/science/article/pii/S0045790624005524
+
+Improving Phishing Email Detection Performance of Small Large Language Models: https://arxiv.org/abs/2505.00034
+
+SENTINEY: : Securing ENcrypted mulTI-party computatIoN for Enhanced data privacY and phishing detection: https://dl.acm.org/doi/10.1016/j.eswa.2024.124896
+
+Small Language Models are the Future of Agentic AI: https://arxiv.org/abs/2506.02153
+
+A Survey of Machine Learning-Based Solutions for Phishing Website Detection: https://www.mdpi.com/2504-4990/3/3/34
+
+Phishing Attacks: A Recent Comprehensive Study and a New Anatomy: https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2021.563060/full
+
+TREC 2005 Spam Track Overview: https://dblp.uni-trier.de/db/conf/trec/trec2005.html#CormackL05
+
+Jose Nazario. Phishing corpus: https://monkey.org/~jose/phishing/
+
+Why do Nigerian Scammers Say They are from Nigeria? : https://www.cognitionandculture.net/wp-content/uploads/WhyFromNigeria.pdf
+
+Robert B. Cialdini. Influence, new and expanded: The psychology of persuasion. : https://dn710600.ca.archive.org/0/items/ThePsychologyOfPersuasion/The%20Psychology%20of%20Persuasion.pdf
+
+On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other: https://www.jstor.org/stable/2236101
+
+Unsupervised Cross-lingual Representation Learning at Scale: https://aclanthology.org/2020.acl-main.747/
+
+XTREME: a massively multilingual multi-task benchmark for evaluating cross-lingual generalization: https://dl.acm.org/doi/10.5555/3524938.3525348
+
+Qwen2.5 Technical Report: https://arxiv.org/abs/2412.15115
+
+Gemma 2: Improving Open Language Models at a Practical Size: https://storage.googleapis.com/deepmind-media/gemma/gemma-2-report.pdf
+
+Smollm: Blazingly fast and remarkably powerful small language models.: https://huggingface.co/HuggingFaceTB/SmolLM-135M-Instruct
+
+The Llama 3 Herd of Models: https://arxiv.org/abs/2407.21783
+
+Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone: https://arxiv.org/abs/2404.14219
+
+Mamba: Linear-Time Sequence Modeling with Selective State Spaces: https://openreview.net/forum?id=tEYskw1VY2
+
+BERTurk - BERT models for Turkish: https://zenodo.org/records/3770924
+
+Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference: https://arxiv.org/abs/2412.13663
+
+LoRA: Low-Rank Adaptation of Large Language Models: https://openreview.net/pdf?id=nZeVKeeFYf9
+
+Efficient Streaming Language Models with Attention Sinks: https://openreview.net/forum?id=NG7sS51zVF
+
+TinyLlama: An Open-Source Small Language Model: https://arxiv.org/abs/2401.02385
+
+TabiBERT: A Large-Scale ModernBERT Foundation Model and A Unified Benchmark for Turkish: https://arxiv.org/abs/2512.23065
+
+Falcon-h1: Hybrid state space and attention models. : https://falconllm.tii.ae/falcon-models.html
+
+IBM Granite Team. Granite 3.0 language models. : https://www.ibm.com/new/announcements/ibm-granite-3-0-open-state-of-the-art-enterprise-models
+
+Liquid AI Team. Lfm-2.5: Liquid foundation models architecture. : https://www.liquid.ai/models
+
+Kumru AI Team. Kumru-2b: Monolingual turkish generative language model.: https://huggingface.co/vngrs-ai/Kumru-2B
+
+mmBERT Team. mmbert: Multilingual modern bert architecture.: https://huggingface.co/blog/mmbert
+
+SindBERT Team. Sindbert: A scalable encoder architecture for turkish language security.: https://huggingface.co/SindBERT
+
+Unsupervised Cross-lingual Representation Learning at Scale: https://aclanthology.org/2020.acl-main.747/
+
+Berturk and turkish distilbert models: https://github.com/stefan-it/turkish-bert
+
+DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing: https://arxiv.org/abs/2111.09543
+
+PrismML Research. 1-bit bonsai 8b: End-to-end 1-bit llms for edge-first intelligence.: https://prismml.com/
+
+The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits: https://arxiv.org/abs/2402.17764
+
