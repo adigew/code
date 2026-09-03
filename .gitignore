@@ -7,18 +7,8 @@ venv/
 env/
 thesis/
 
-# Presentation, Speech Notes & Administrative Documents (Kept locally, excluded from Git repo)
-*.pptx
-*.ppt
-speech_notes.txt
-Tez Savunması Duyurusu.docx
-Tez Tanıtım Dökümanı.docx
-tez-checklist.doc
-OLTA-TR.docx
-Nesil Bor_Turnitin - AI Raporu.pdf
-değişiklikler.pdf
-humanize.txt
-linguistic_simplification_guide.txt
+# Extras Directory (Presentation, Speech Notes & Administrative Documents kept locally)
+extras/
 
 # Temporary Scratch Scripts & Working Artifacts
 scratch/
