@@ -1,28 +1,43 @@
-# Python
+# Python & Virtual Environments
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Virtual Environment
 .venv/
 venv/
 env/
 thesis/
 
-# IDE
+# Presentation, Speech Notes & Administrative Documents (Kept locally, excluded from Git repo)
+*.pptx
+*.ppt
+speech_notes.txt
+Tez Savunması Duyurusu.docx
+Tez Tanıtım Dökümanı.docx
+tez-checklist.doc
+OLTA-TR.docx
+Nesil Bor_Turnitin - AI Raporu.pdf
+değişiklikler.pdf
+humanize.txt
+linguistic_simplification_guide.txt
+
+# Temporary Scratch Scripts & Working Artifacts
+scratch/
+thesis_chapters/scratch/
+tmp/
+wandb/
+
+# IDE & OS Junk
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
+ehthumbs.db
 
-# Dataset Files (Exclude large raw files)
+# Dataset & Model Weights (Exclude heavy raw binaries)
 datasets/
 *.csv
 *.parquet
 *.pkl
-
-# Keep the final dataset for reproducibility (optional, but good for reference if small enough)
-# !datasets/final/meajor_clean.csv
-
-# Models & Checkpoints
 models_v3/
 *.bin
 *.pt
@@ -31,14 +46,30 @@ models_v3/
 adapter_model.bin
 adapter_config.json
 
-# Reports & Logs (Keep analysis reports, ignore temp logs)
+# LaTeX Auxiliary Build Files
+*.aux
+*.bbl
+*.blg
 *.log
-tmp/
-wandb/
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
 
-# Thesis Assets (Keep plots)
-# !thesis_assets/
-
+# MS Office Temporary & Backup Files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+* - Copy.*
+* - Kopya.*
+*.tmp
+*.bak
 
 # Environment Variables
 .env
